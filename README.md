@@ -136,6 +136,7 @@ curl "https://compabase.com/api/v1/companies/krs/0000028860" \
 | `GET` | `/ceidg/nip/{nip}/transport-licenses` | Road transport licences (KREPTD) by NIP |
 | `GET` | `/ceidg/nip/{nip}/market-environment` | Market environment of a sole proprietor's industry by NIP |
 | `GET` | `/ceidg/nip/{nip}/website-facts` | Facts from the website by NIP |
+| `GET` | `/ceidg/nip/{nip}/news` | Company news by NIP |
 | `GET` | `/ceidg/nip/{nip}/procurement-counterparties` | Public procurement counterparties by NIP |
 | `GET` | `/ceidg/nip/{nip}/nfz-queues` | NFZ waiting lists by NIP |
 | `GET` | `/news` | Latest company news feed |

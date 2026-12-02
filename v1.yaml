@@ -4338,6 +4338,70 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/news:
+    get:
+      tags:
+      - Registers
+      summary: Company news by NIP
+      description: |
+        News a sole proprietor with a public profile (or any company) published on its own website, including blog posts that report what the business does. Newest first.
+        Same data as MCP `get_company_news`. One request = one API call from the monthly quota.
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP (non-digits are stripped).
+      - name: lang
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: [pl, en, de]
+        description: Language of titles (default pl).
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Max news items (default 20, max 50).
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: News items.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: "7122620960"
+                registry_number: null
+                news_count: 6
+                news:
+                - title: Lubelskie Wieczory Gitarowe - koncert 3 - Piotr Restecki
+                  url: https://quena.pl/blog/92_lubelskie-wieczory-gitarowe-koncert-3-piotr-restecki.html
+                  published_at: "2026-10-27"
+                  description: null
+                  section: o-firmie
+                  language: pl
+                source: News published on the company's own website (and by the company on Compabase)
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /ceidg/nip/{nip}/procurement-counterparties:
     get:
       tags:
