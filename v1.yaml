@@ -574,7 +574,8 @@ paths:
       summary: Structure & People
       description: |
         Returns ownership and management structure only (without profile or financial data):
-        `roles` and `ownership`.
+        `roles` and `ownership`. `people_as_of` is the KRS state date to which this composition is
+        confirmed (date of the latest KRS extract with the same people).
       security:
       - ApiKeyAuth: []
       - BearerAuth: []
@@ -602,6 +603,8 @@ paths:
               schema:
                 type: object
               example:
+                people_as_of: "2026-07-15"
+                people_source: KRS (National Court Register), current extract
                 roles:
                 - party:
                     name: "ALEJANDRO  MARTINEZ RUIZ"
@@ -1389,13 +1392,20 @@ paths:
     get:
       tags:
       - Companies
-      summary: Corporate group (GLEIF LEI register)
+      summary: Corporate group (GLEIF LEI register and KRS ownership)
       description: |
         Corporate group of a Polish company from the global LEI register run by GLEIF, supplemented with foreign corporate
         shareholders from KRS matched to the LEI register: direct parent and ultimate parent (name, country, LEI),
         subsidiaries and other group companies (Polish ones with KRS number, foreign ones with country) and group size.
-        `direct_parent.source = "krs"` means the parent comes from the KRS shareholder list (`pct` = stake). Refreshed daily.
-        Same data as MCP `get_company_group`.
+        `direct_parent.source = "krs"` means the parent comes from the KRS shareholder list (`pct` = stake). For a branch of a
+        foreign company (`oddział zagranicznego przedsiębiorcy`) `branch_of` is the foreign company itself — the same legal
+        entity, matched by its register number and name — and the parents and group are that company's. Refreshed daily.
+
+        `krs_group` comes from KRS ownership links and also covers groups without LEI: `parents` are the company's corporate
+        shareholders or partners (including partners of general and limited partnerships), `siblings` are sister companies —
+        other active subsidiaries of the same shareholders, with `via` naming the common shareholder (up to 50,
+        `sibling_total` = all). Refreshed within minutes of a KRS change. Either `group` or `krs_group` may be null;
+        404 only when both are missing. Same data as MCP `get_company_group`.
       security:
       - ApiKeyAuth: []
       - BearerAuth: []
@@ -1430,30 +1440,37 @@ paths:
               schema:
                 type: object
                 additionalProperties: true
-              example:
-                krs: "0000183975"
-                group:
-                  lei: null
-                  direct_parent:
-                    lei: 529900WYSJTVJY4P6A81
-                    name: Viessmann Holding International GmbH
-                    country: DE
-                    pct: 100
-                    source: krs
-                  ultimate_parent:
-                    lei: 549300JE3W6CWY2NAN77
-                    name: CARRIER GLOBAL CORPORATION
-                    country: US
-                  subsidiaries: []
-                  group_members:
-                    - lei: 5493006LBXW2UPSQNI79
-                      name: Carrier Transicold Polska
-                      country: PL
-                      registry_number: "0000314148"
-                  group_size: 127
-                  members_abroad: 121
-                  members_in_poland: 6
-                source: GLEIF Golden Copy (rejestr LEI, CC0) + wspólnicy z KRS
+              examples:
+                lei_group:
+                  summary: Group from the LEI register (foreign parent)
+                  value:
+                    krs: "0000183975"
+                    group:
+                      lei: null
+                      direct_parent:
+                        lei: 529900WYSJTVJY4P6A81
+                        name: Viessmann Holding International GmbH
+                        country: DE
+                        pct: 100
+                        source: krs
+                      ultimate_parent:
+                        lei: 549300JE3W6CWY2NAN77
+                        name: CARRIER GLOBAL CORPORATION
+                        country: US
+                      subsidiaries: []
+                      group_members:
+                        - lei: 5493006LBXW2UPSQNI79
+                          name: Carrier Transicold Polska
+                          country: PL
+                          registry_number: "0000314148"
+                      group_size: 127
+                      members_abroad: 121
+                      members_in_poland: 6
+                    krs_group: null
+                    source: GLEIF Golden Copy (rejestr LEI, CC0) + wspólnicy z KRS
+                krs_group:
+                  summary: Group from KRS ownership (general partnership owned by two group companies)
+                  value: {"krs": "0000486943", "group": null, "krs_group": {"parents": [{"entity_id": "28923d61-ebb1-483f-a73d-15b1aa56b8d3", "legal_form": "SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ", "company_name": "POZ BRUK SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ", "holding_percent": null, "registry_number": "0000246844", "company_name_display": "POZ Bruk"}, {"entity_id": "fdb5dc09-9036-4d59-a019-ab85fa07bde4", "legal_form": "SPÓŁKA KOMANDYTOWO-AKCYJNA", "company_name": "POZ BRUK SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ MONOBLOK SPÓŁKA KOMANDYTOWO-AKCYJNA", "holding_percent": null, "registry_number": "0000476675", "company_name_display": "POZ Bruk Monoblok"}], "siblings": [{"via": [{"entity_id": "28923d61-ebb1-483f-a73d-15b1aa56b8d3", "registry_number": "0000246844", "company_name_display": "POZ Bruk"}, {"entity_id": "fdb5dc09-9036-4d59-a019-ab85fa07bde4", "registry_number": "0000476675", "company_name_display": "POZ Bruk Monoblok"}], "entity_id": "3a7ed87a-81c8-4805-827a-c58c2c34f401", "legal_form": "SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ", "company_name": "POZBRUK POZNAŃSKIE NIERUCHOMOŚCI SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ", "registry_number": "0001278720", "company_name_display": "Pozbruk Poznańskie Nieruchomości"}, {"via": [{"entity_id": "28923d61-ebb1-483f-a73d-15b1aa56b8d3", "registry_number": "0000246844", "company_name_display": "POZ Bruk"}, {"entity_id": "fdb5dc09-9036-4d59-a019-ab85fa07bde4", "registry_number": "0000476675", "company_name_display": "POZ Bruk Monoblok"}], "entity_id": "5c9b5156-ac66-4176-af41-ea046fb670fb", "legal_form": "SPÓŁKA JAWNA", "company_name": "POZ BRUK SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ SPÓŁKA JAWNA", "registry_number": "0000486913", "company_name_display": "POZ Bruk"}], "sibling_total": 3, "updated_at": "2026-12-01T18:58:08.770866+00:00"}, "source": "GLEIF Golden Copy (rejestr LEI, CC0) + wspólnicy z KRS"}
         '404':
           description: No corporate group data for this company.
   /companies/krs/{krs}/nfz-queues:
@@ -3222,6 +3239,199 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+  /companies/krs/{krs}/competition-decisions:
+    get:
+      tags:
+      - Registers
+      summary: Decisions of the President of UOKiK
+      description: 'Decisions of the President of the Office of Competition and Consumer Protection where the company is a party (merger control,
+        consumer
+
+        protection, competition), matched by name and seat: counts by area and the list of decisions with number, date and link to the text.
+
+        Same data as MCP `get_company_competition_decisions`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: 0000222483
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: UOKiK decisions (null when the company is not a party to any decision).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                krs: 0000222483
+                registry_number: 0000222483
+                nip: '7791011327'
+                uokik:
+                  total_count: 187
+                  consumer_count: 185
+                  competition_count: 2
+                  first_date: '2012-11-14'
+                  last_date: '2025-11-26'
+                  categories:
+                  - category_key: trade_inspection
+                    count: 177
+                  - category_key: consumer_interests
+                    count: 7
+                  items:
+                  - unid: F22ADB46422F2698C1258D5D00218F14
+                    number: RBG-5/2025
+                    date: '2025-11-26'
+                    category_key: consumer_interests
+                    year: 2025
+                    url: https://decyzje.uokik.gov.pl/bp/dec_prez.nsf/0/F22ADB46422F2698C1258D5D00218F14?OpenDocument
+                    co_parties: 0
+                    case_label: consumer_interests
+                    case_text: Nieinformowanie w przekazach reklamowych dotyczących akcji promocyjnej „Specjalna Środa” przeprowadzonej
+                      w dniu 31 stycznia 2024 r. oraz „Walentynkowa Środa” przeprowadzonej w dniu 14 lutego 2024 r., o ograniczeniach w
+                      skorzystaniu z tych promocji…
+                    outcome: practice_found
+                    amount: 104722016
+                    amount_kind: penalty
+                    first_instance: null
+                    product: null
+                    has_doc: true
+                  - unid: CD1FE5180FD7BED1C1258E0400392989
+                    number: DIH-IV-33/2025
+                    date: '2025-10-22'
+                    category_key: trade_inspection
+                    year: 2025
+                    url: https://decyzje.uokik.gov.pl/bp/dec_prez.nsf/0/CD1FE5180FD7BED1C1258E0400392989?OpenDocument
+                    co_parties: 0
+                    case_label: price_display
+                    case_text: Ponowne naruszenie obowiązków wynikających z przepisów o uwidacznianiu cen w okresie 12 miesięcy
+                    outcome: upheld
+                    amount: 6000
+                    amount_kind: penalty
+                    first_instance: Śląski WIIH
+                    product: null
+                    has_doc: true
+                  source_url: https://decyzje.uokik.gov.pl/bp/dec_prez.nsf
+                note: 'Decisions of the President of the Office of Competition and Consumer Protection where the company is a party, matched by
+                  name and seat (no NIP in the source). category_key: mergers = merger control (usually clearances, not penalties); consumer_interests,
+                  unfair_terms, product_safety, fuel_quality, conformity = consumer protection; cartels, dominance, contractual_advantage, payment_delays
+                  = competition. Open url for the decision text (penalties, if any, are stated there).'
+                source: UOKiK — baza decyzji Prezesa UOKiK
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /companies/krs/{krs}/housing-prices:
+    get:
+      tags:
+      - Registers
+      summary: Developer asking prices of flats
+      description: 'Asking prices of flats and houses that developers publish daily on dane.gov.pl: number of developments and priced units, towns,
+
+        price per m² (min / median / max) and one item per development with unit price and floor area ranges.
+
+        Same data as MCP `get_company_housing_prices`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: 0000262397
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Housing prices (null when the company publishes no price lists).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                krs: 0000262397
+                registry_number: 0000262397
+                nip: '5482487278'
+                housing:
+                  investments_count: 53
+                  units_total: 5746
+                  cities:
+                  - Gdańsk
+                  - Gdynia
+                  price_m2_median: 11984.3
+                  price_m2_min: 7974.8
+                  price_m2_max: 20107.56
+                  last_data_date: '2026-11-17'
+                  items:
+                  - investment: Szybowcowa
+                    city: Katowice
+                    city_slug: katowice
+                    units: 462
+                    area_min: 30.58
+                    area_max: 99.19
+                    price_m2_min: 8949.76
+                    price_m2_median: 10884.58
+                    price_m2_max: 13480.24
+                    price_min: 375272
+                    price_max: 1240317
+                    data_date: '2026-11-17'
+                    url: https://dane.gov.pl/pl/dataset/9884
+                  - investment: Olimpijska
+                    city: Katowice
+                    city_slug: katowice
+                    units: 418
+                    area_min: 25.18
+                    area_max: 145.18
+                    price_m2_min: 10681.86
+                    price_m2_median: 13775.19
+                    price_m2_max: 19035.5
+                    price_min: 367628
+                    price_max: 2061556
+                    data_date: '2026-11-17'
+                    url: https://dane.gov.pl/pl/dataset/9884
+                  source_url: https://dane.gov.pl/pl/dataset?institution_type=developer
+                note: 'Asking prices (PLN, gross) of flats and houses that developers must publish daily on dane.gov.pl (Developer Act). One item
+                  per development (dataset): number of priced units, price per m² (min / median / max), unit price range and floor area range, date
+                  of the price list. Asking prices, not transaction prices.'
+                source: dane.gov.pl — ceny ofertowe deweloperów
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /companies/krs/{krs}/website-facts:
     get:
       tags:
@@ -4079,6 +4289,195 @@ paths:
                   institutions where the company is the founding/running body). active = currently operating. students = number of students reported
                   to SIO.
                 source: Rejestr Aptek (Centrum e-Zdrowia); Rejestr Szkół i Placówek Oświatowych (MEN)
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/competition-decisions:
+    get:
+      tags:
+      - Registers
+      summary: Decisions of the President of UOKiK (sole proprietorship)
+      description: 'Decisions of the President of the Office of Competition and Consumer Protection where the company is a party (merger control,
+        consumer
+
+        protection, competition), matched by name and seat: counts by area and the list of decisions with number, date and link to the text.
+
+        Same data as MCP `get_company_competition_decisions`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP of a sole proprietorship (CEIDG).
+        example: '7791011327'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: UOKiK decisions (null when the company is not a party to any decision).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '7791011327'
+                uokik:
+                  total_count: 187
+                  consumer_count: 185
+                  competition_count: 2
+                  first_date: '2012-11-14'
+                  last_date: '2025-11-26'
+                  categories:
+                  - category_key: trade_inspection
+                    count: 177
+                  - category_key: consumer_interests
+                    count: 7
+                  items:
+                  - unid: F22ADB46422F2698C1258D5D00218F14
+                    number: RBG-5/2025
+                    date: '2025-11-26'
+                    category_key: consumer_interests
+                    year: 2025
+                    url: https://decyzje.uokik.gov.pl/bp/dec_prez.nsf/0/F22ADB46422F2698C1258D5D00218F14?OpenDocument
+                    co_parties: 0
+                    case_label: consumer_interests
+                    case_text: Nieinformowanie w przekazach reklamowych dotyczących akcji promocyjnej „Specjalna Środa” przeprowadzonej
+                      w dniu 31 stycznia 2024 r. oraz „Walentynkowa Środa” przeprowadzonej w dniu 14 lutego 2024 r., o ograniczeniach w
+                      skorzystaniu z tych promocji…
+                    outcome: practice_found
+                    amount: 104722016
+                    amount_kind: penalty
+                    first_instance: null
+                    product: null
+                    has_doc: true
+                  - unid: CD1FE5180FD7BED1C1258E0400392989
+                    number: DIH-IV-33/2025
+                    date: '2025-10-22'
+                    category_key: trade_inspection
+                    year: 2025
+                    url: https://decyzje.uokik.gov.pl/bp/dec_prez.nsf/0/CD1FE5180FD7BED1C1258E0400392989?OpenDocument
+                    co_parties: 0
+                    case_label: price_display
+                    case_text: Ponowne naruszenie obowiązków wynikających z przepisów o uwidacznianiu cen w okresie 12 miesięcy
+                    outcome: upheld
+                    amount: 6000
+                    amount_kind: penalty
+                    first_instance: Śląski WIIH
+                    product: null
+                    has_doc: true
+                  source_url: https://decyzje.uokik.gov.pl/bp/dec_prez.nsf
+                note: 'Decisions of the President of the Office of Competition and Consumer Protection where the company is a party, matched by
+                  name and seat (no NIP in the source). category_key: mergers = merger control (usually clearances, not penalties); consumer_interests,
+                  unfair_terms, product_safety, fuel_quality, conformity = consumer protection; cartels, dominance, contractual_advantage, payment_delays
+                  = competition. Open url for the decision text (penalties, if any, are stated there).'
+                source: UOKiK — baza decyzji Prezesa UOKiK
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/housing-prices:
+    get:
+      tags:
+      - Registers
+      summary: Developer asking prices of flats (sole proprietorship)
+      description: 'Asking prices of flats and houses that developers publish daily on dane.gov.pl: number of developments and priced units, towns,
+
+        price per m² (min / median / max) and one item per development with unit price and floor area ranges.
+
+        Same data as MCP `get_company_housing_prices`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP of a sole proprietorship (CEIDG).
+        example: '5482487278'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Housing prices (null when the company publishes no price lists).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '5482487278'
+                housing:
+                  investments_count: 53
+                  units_total: 5746
+                  cities:
+                  - Gdańsk
+                  - Gdynia
+                  price_m2_median: 11984.3
+                  price_m2_min: 7974.8
+                  price_m2_max: 20107.56
+                  last_data_date: '2026-11-17'
+                  items:
+                  - investment: Szybowcowa
+                    city: Katowice
+                    city_slug: katowice
+                    units: 462
+                    area_min: 30.58
+                    area_max: 99.19
+                    price_m2_min: 8949.76
+                    price_m2_median: 10884.58
+                    price_m2_max: 13480.24
+                    price_min: 375272
+                    price_max: 1240317
+                    data_date: '2026-11-17'
+                    url: https://dane.gov.pl/pl/dataset/9884
+                  - investment: Olimpijska
+                    city: Katowice
+                    city_slug: katowice
+                    units: 418
+                    area_min: 25.18
+                    area_max: 145.18
+                    price_m2_min: 10681.86
+                    price_m2_median: 13775.19
+                    price_m2_max: 19035.5
+                    price_min: 367628
+                    price_max: 2061556
+                    data_date: '2026-11-17'
+                    url: https://dane.gov.pl/pl/dataset/9884
+                  source_url: https://dane.gov.pl/pl/dataset?institution_type=developer
+                note: 'Asking prices (PLN, gross) of flats and houses that developers must publish daily on dane.gov.pl (Developer Act). One item
+                  per development (dataset): number of priced units, price per m² (min / median / max), unit price range and floor area range, date
+                  of the price list. Asking prices, not transaction prices.'
+                source: dane.gov.pl — ceny ofertowe deweloperów
         '404':
           $ref: '#/components/responses/NotFound'
         '400':

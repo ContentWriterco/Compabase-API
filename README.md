@@ -103,7 +103,7 @@ curl "https://compabase.com/api/v1/companies/krs/0000028860" \
 | `GET` | `/companies/krs/{krs}/gpw` | Warsaw Stock Exchange (GPW) |
 | `GET` | `/companies/krs/{krs}/status` | Legal status |
 | `GET` | `/companies/krs/{krs}/nfz-contracts` | NFZ contracts |
-| `GET` | `/companies/krs/{krs}/group` | Corporate group (GLEIF LEI register) |
+| `GET` | `/companies/krs/{krs}/group` | Corporate group (GLEIF LEI register and KRS ownership) |
 | `GET` | `/companies/krs/{krs}/nfz-queues` | NFZ waiting lists |
 | `GET` | `/companies/krs/{krs}/beneficiaries` | Beneficial owners (CRBR) |
 | `GET` | `/companies/krs/{krs}/court-gazette` | Court and Commercial Gazette notices (MSiG) |
@@ -123,6 +123,8 @@ curl "https://compabase.com/api/v1/companies/krs/0000028860" \
 | `GET` | `/companies/krs/{krs}/public-contracts` | Public contracts (CRU) |
 | `GET` | `/companies/krs/{krs}/procurement-disputes` | Procurement disputes (KIO) |
 | `GET` | `/companies/krs/{krs}/facilities` | Pharmacies and educational institutions |
+| `GET` | `/companies/krs/{krs}/competition-decisions` | Decisions of the President of UOKiK |
+| `GET` | `/companies/krs/{krs}/housing-prices` | Developer asking prices of flats |
 | `GET` | `/companies/krs/{krs}/website-facts` | Facts from the company website |
 | `GET` | `/companies/krs/{krs}/procurement-counterparties` | Public procurement counterparties |
 | `GET` | `/companies/krs/{krs}/filing-timeliness` | Financial statement filing timeliness |
@@ -133,6 +135,8 @@ curl "https://compabase.com/api/v1/companies/krs/0000028860" \
 | `GET` | `/companies/export` | Bulk company search export page |
 | `GET` | `/ceidg/nip/{nip}` | CEIDG profile by NIP |
 | `GET` | `/ceidg/nip/{nip}/facilities` | Pharmacies and educational institutions (sole proprietorship) |
+| `GET` | `/ceidg/nip/{nip}/competition-decisions` | Decisions of the President of UOKiK (sole proprietorship) |
+| `GET` | `/ceidg/nip/{nip}/housing-prices` | Developer asking prices of flats (sole proprietorship) |
 | `GET` | `/ceidg/nip/{nip}/transport-licenses` | Road transport licences (KREPTD) by NIP |
 | `GET` | `/ceidg/nip/{nip}/market-environment` | Market environment of a sole proprietor's industry by NIP |
 | `GET` | `/ceidg/nip/{nip}/website-facts` | Facts from the website by NIP |
