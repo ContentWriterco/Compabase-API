@@ -5820,12 +5820,20 @@ webhooks:
       summary: Watchlist change event
       description: |
         Sent to the webhook URL configured in the portal (Settings → Notifications) or with the MCP tool
-        `set_webhook_url`, for every company on your watchlist that changes. Choose which event types
-        you receive in the same settings (default: all).
+        `set_webhook_url`, for every company on your watchlist that changes. There is one event type
+        per data source (registers, financial statements, the VAT white list, media, stock exchange…);
+        choose which ones you receive in the same settings (default: all).
 
-        **Signature:** header `X-Compabase-Signature: t=<unix>,v1=<hex>`, where `v1` is
-        HMAC-SHA256 of the raw request body with your webhook secret.
-        Respond with any 2xx within 10 seconds; failed deliveries are retried.
+        **Idempotency:** every event has a unique `id` (also in `X-Compabase-Delivery`); a retried
+        delivery keeps it, so store the ids you have processed.
+
+        **Signature:** `X-Compabase-Signature-256: sha256=<hex>` — HMAC-SHA256 of the raw request body
+        with your webhook secret (GitHub style). The same HMAC is also sent as
+        `X-Compabase-Signature: t=<unix>,v1=<hex>` (Stripe style, with the send time).
+
+        **Delivery:** respond with any 2xx within 10 seconds. Failed deliveries are retried up to
+        6 times, after 15 min, 30 min, 1 h, 2 h and 4 h. For register counters and news sources you get
+        at most one event per company and event type per day; newer entries arrive the next day.
       parameters:
       - name: X-Compabase-Event
         in: header
@@ -5834,12 +5842,25 @@ webhooks:
         schema:
           type: string
         example: watchlist.board_changed
+      - name: X-Compabase-Signature-256
+        in: header
+        required: true
+        description: '`sha256=<HMAC-SHA256 hex of the raw body>`'
+        schema:
+          type: string
       - name: X-Compabase-Signature
         in: header
         required: true
-        description: '`t=<unix timestamp>,v1=<HMAC-SHA256 hex of the raw body>`'
+        description: '`t=<unix timestamp>,v1=<HMAC-SHA256 hex of the raw body>` (same HMAC as above)'
         schema:
           type: string
+      - name: X-Compabase-Delivery
+        in: header
+        required: true
+        description: Event id, same as `id` in the body (unchanged on retries).
+        schema:
+          type: string
+          format: uuid
       requestBody:
         required: true
         content:
@@ -5847,17 +5868,35 @@ webhooks:
             schema:
               $ref: '#/components/schemas/WatchlistWebhookEvent'
             example:
-              event: watchlist.board_changed
+              id: f81d42f9-f401-4078-8ba2-66b2f8c48ef3
+              event: watchlist.bank_accounts_changed
+              occurred_at: '2026-12-05T21:11:21Z'
+              detected_at: '2026-12-05T21:11:21Z'
               company:
                 entity_id: ad2ae683-ccbd-49c6-a85c-648024435cb5
-                name: Orlen S.A.
+                registry_number: '0000028860'
                 krs: '0000028860'
                 nip: '7740001454'
+                name: Orlen
                 city: Płock
                 is_active: true
-                revenue_total: 372000000000
-                profit_net: 5600000000
-              detected_at: '2026-11-11T07:30:00Z'
+                revenue_total: 186635000000
+                profit_net: -7918000000
+              summary_pl: Nowy rachunek w mBank na białej liście VAT
+              summary_en: New bank account at mBank on the VAT white list
+              summary_de: Neues Bankkonto bei mBank auf der USt-Whitelist
+              source: Biała lista VAT
+              source_url: https://www.podatki.gov.pl/wykaz-podatnikow-vat-wyszukiwarka
+              registry: Biała lista VAT
+              data:
+              - account: '02114010100000243195001010'
+                bank_id: '1140'
+                bank_name: mBank
+                change: added
+              items:
+              - title: mBank
+                meta: 02 1140 1010 0000 2431 9500 1010
+                tag: added
       responses:
         '200':
           description: Delivery accepted. Any 2xx response is treated as success.
@@ -5983,36 +6022,143 @@ components:
       type: object
       description: Payload POSTed to your webhook URL when a watched company changes.
       required:
+      - id
       - event
       - company
+      - occurred_at
       - detected_at
       properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique event id (also in `X-Compabase-Delivery`); unchanged on retries.
+        occurred_at:
+          type: string
+          format: date-time
+          description: When it happened in the source (date of the entry, publication, period end); `detected_at` when the source has no date.
+        summary_pl:
+          type: string
+          description: One sentence about the event in Polish, e.g. „Nowy rachunek w mBank na białej liście VAT”.
+        summary_en:
+          type: string
+          description: The same sentence in English.
+        summary_de:
+          type: string
+          description: The same sentence in German.
+        source:
+          type:
+          - string
+          - 'null'
+          description: Register or source behind the event (e.g. CRBR, UOKiK, GPW, Biała lista VAT).
+        source_url:
+          type:
+          - string
+          - 'null'
+          format: uri
+          description: Link to the source, when there is one for the event as a whole (entries carry their own `url`).
+        data:
+          type: array
+          description: |
+            The new entries in the shape of the matching `get_company_*` tool / API endpoint
+            (e.g. a UOKiK decision, an article, a licence). For removals (bank accounts, subsidiaries)
+            each entry has `change: added | removed`.
+          items:
+            type: object
+        previous:
+          type:
+          - object
+          - 'null'
+          description: Earlier state for comparisons (e.g. real estate in the previous balance sheet).
+        items:
+          type: array
+          description: The same entries as short display lines (title, meta, date, amount_pln, url, tag), used in e-mails.
+          items:
+            type: object
         event:
           type: string
-          description: Event type (also sent in the `X-Compabase-Event` header).
+          description: |
+            Event type (also sent in the `X-Compabase-Event` header), one per data source:
+            - `watchlist.company_changed` — KRS, CEIDG — name, address, PKD, legal form, capital
+            - `watchlist.contact_changed` — website, e-mail, phone
+            - `watchlist.status_changed` — liquidation, VAT status
+            - `watchlist.bank_accounts_changed` — VAT white list — bank account added or removed (`data[].change`)
+            - `watchlist.company_removed_from_registry` — KRS, CEIDG
+            - `watchlist.board_changed` — KRS — management board, proxies, supervisory board
+            - `watchlist.ownership_changed` — KRS — shareholders
+            - `watchlist.beneficiaries_changed` — CRBR — beneficial owners
+            - `watchlist.group_changed` — KRS — subsidiary added or removed
+            - `watchlist.financials_updated` — KRS (RDF) — new financial statement
+            - `watchlist.filing_overdue` — KRS (RDF) — statement not filed on time
+            - `watchlist.stock_market` — GPW — quarterly results, dividend
+            - `watchlist.real_estate` — KRS (RDF) — land, buildings and investment property in a new balance sheet (`previous` = the earlier one)
+            - `watchlist.insolvency` — KRZ — insolvency and restructuring proceedings
+            - `watchlist.court_gazette` — MSiG notices
+            - `watchlist.secured_liabilities` — pledges, mortgages from financial statements
+            - `watchlist.sanctions` — sanctions lists
+            - `watchlist.competition_decision` — UOKiK decisions
+            - `watchlist.product_recalls` — GIF decisions, GIS warnings
+            - `watchlist.financial_supervision` — KNF registers
+            - `watchlist.public_tenders` — BZP notices
+            - `watchlist.public_contracts` — CRU public contracts
+            - `watchlist.eu_tenders` — TED notices
+            - `watchlist.procurement_dispute` — KIO appeals
+            - `watchlist.purchase_inquiries` — Baza Konkurencyjności — requests for quotation published by the company
+            - `watchlist.public_aid` — SUDOP state aid, ARiMR agricultural payments
+            - `watchlist.eu_funds` — EU-funded projects, European Commission grants (FTS)
+            - `watchlist.licenses` — URE, BDO, KREPTD (road transport), UKE (telecom), RPWDL (healthcare), KRAZ (employment agencies)
+            - `watchlist.facilities` — pharmacies and schools run by the company
+            - `watchlist.nfz` — NFZ contracts
+            - `watchlist.company_news` — news from the company website
+            - `watchlist.media_mention` — articles in Polish media (`data[].event_type`: contract, investment, merger_or_acquisition, management_change, layoffs_or_restructuring, bankruptcy…)
+            - `watchlist.website_changed` — new branches or certifications on the company website
+            - `watchlist.trademarks` — UPRP trademarks
+            - `watchlist.patents` — UPRP patents and utility models (new application or grant)
+            - `watchlist.job_offers` — job offers (CBOP)
           enum:
           - watchlist.company_changed
+          - watchlist.contact_changed
+          - watchlist.status_changed
+          - watchlist.bank_accounts_changed
+          - watchlist.company_removed_from_registry
           - watchlist.board_changed
           - watchlist.ownership_changed
-          - watchlist.status_changed
-          - watchlist.company_removed_from_registry
+          - watchlist.beneficiaries_changed
+          - watchlist.group_changed
           - watchlist.financials_updated
           - watchlist.filing_overdue
+          - watchlist.stock_market
+          - watchlist.real_estate
           - watchlist.insolvency
           - watchlist.court_gazette
           - watchlist.secured_liabilities
           - watchlist.sanctions
+          - watchlist.competition_decision
+          - watchlist.product_recalls
+          - watchlist.financial_supervision
           - watchlist.public_tenders
+          - watchlist.public_contracts
+          - watchlist.eu_tenders
+          - watchlist.procurement_dispute
+          - watchlist.purchase_inquiries
           - watchlist.public_aid
+          - watchlist.eu_funds
           - watchlist.licenses
+          - watchlist.facilities
           - watchlist.nfz
-          - watchlist.trademarks
-          - watchlist.job_offers
-          - watchlist.contact_changed
           - watchlist.company_news
+          - watchlist.media_mention
+          - watchlist.website_changed
+          - watchlist.trademarks
+          - watchlist.patents
+          - watchlist.job_offers
         company:
           type: object
           properties:
+            registry_number:
+              type:
+              - string
+              - 'null'
+              description: KRS number (same as `krs`); null for sole proprietorships (CEIDG).
             entity_id:
               type:
               - string
