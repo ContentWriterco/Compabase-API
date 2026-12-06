@@ -6106,7 +6106,7 @@ components:
             - `watchlist.public_aid` — SUDOP state aid, ARiMR agricultural payments
             - `watchlist.eu_funds` — EU-funded projects, European Commission grants (FTS)
             - `watchlist.licenses` — URE, BDO, KREPTD (road transport), UKE (telecom), RPWDL (healthcare), KRAZ (employment agencies)
-            - `watchlist.facilities` — pharmacies and schools run by the company
+            - `watchlist.facilities` — new places of business in BDO (plants, warehouses, shops, depots), pharmacies and schools run by the company
             - `watchlist.nfz` — NFZ contracts
             - `watchlist.company_news` — news from the company website
             - `watchlist.media_mention` — articles in Polish media (`data[].event_type`: contract, investment, merger_or_acquisition, management_change, layoffs_or_restructuring, bankruptcy…)
