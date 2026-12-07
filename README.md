@@ -5,7 +5,7 @@
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1-orange)](v1.yaml)
 [![Free Tier](https://img.shields.io/badge/Free_Tier-100_req%2Fmo-brightgreen)](https://compabase.com/api-keys)
 
-**Compabase** is a developer-first REST API to search, filter, and analyze over **3 million Polish companies** from the **KRS (Krajowy Rejestr Sądowy – National Court Register)** and **CEIDG (Centralna Ewidencja i Informacja o Działalności Gospodarczej)**. Access normalized company profiles, multi-year financial statements (P&L, balance sheet, ratios), KRS ownership structures, management roles, peer rankings, company connections, GPW listings, and watchlists – all from a single consistent JSON API.
+**Compabase** is a developer-first REST API to search, filter, and analyze over **3 million Polish companies** from the **KRS (Krajowy Rejestr Sądowy – National Court Register)** and **CEIDG (Centralna Ewidencja i Informacja o Działalności Gospodarczej)**. Access normalized company profiles, multi-year financial statements (P&L, balance sheet, ratios), KRS ownership structures, management roles, peer rankings, company connections and watchlists, plus <!-- registers:start -->32 public-register datasets: financial filings (RDF), company news, media mentions, sanctions and PEP lists, GPW listings, NFZ contracts, capital groups (GLEIF), NFZ waiting lists, beneficial owners (CRBR), court gazette notices (MSiG), energy licences (URE), EU funds projects, EU direct-management grants (FTS), KNF licences, insolvency proceedings (KRZ), state aid (SUDOP), real estate, CIT returns (Ministry of Finance), public benefit status (OPP), rail punctuality (PKP PLK), trademarks (UPRP), articles of association (RAR), public contracts (CRU), procurement appeal rulings (KIO), places of business, UOKiK decisions, housing prices, company website facts, secured liabilities, public tenders (BZP), road transport licences (KREPTD), waste register (BDO)<!-- registers:end --> – all from a single consistent JSON API.
 
 ![Compabase API Data Flow](sankey-chart.png)
 
@@ -116,15 +116,6 @@ curl "https://compabase.com/api/v1/companies/krs/0000028860" \
 | `GET` | `/companies/krs/{krs}/public-aid` | Public aid received (SUDOP) |
 | `GET` | `/companies/krs/{krs}/real-estate` | Real estate (financial statements) |
 | `GET` | `/companies/krs/{krs}/corporate-tax` | Corporate income tax (CIT) data |
-| `GET` | `/companies/krs/{krs}/agricultural-payments` | EU agricultural payments (CAP) |
-| `GET` | `/companies/krs/{krs}/purchase-inquiries` | Requests for quotation published by the company (Baza Konkurencyjności) |
-| `GET` | `/companies/krs/{krs}/patents` | Patents and utility models (UPRP) |
-| `GET` | `/companies/krs/{krs}/product-recalls` | Product recalls (GIF, GIS) |
-| `GET` | `/companies/krs/{krs}/healthcare` | Healthcare activity (RPWDL) |
-| `GET` | `/companies/krs/{krs}/telecom-register` | Telecommunications register entry (UKE) |
-| `GET` | `/companies/krs/{krs}/penalties` | Fines imposed by KNF and UODO |
-| `GET` | `/companies/krs/{krs}/building-permits` | Building permits (GUNB) |
-| `GET` | `/companies/krs/{krs}/grant-applications` | Grant applications (EU funds, KPO) |
 | `GET` | `/companies/krs/{krs}/public-benefit` | Public benefit organisation (OPP) and 1.5% of PIT |
 | `GET` | `/companies/krs/{krs}/rail-punctuality` | Train punctuality (rail carriers) |
 | `GET` | `/companies/krs/{krs}/market-environment` | Market environment of the company's industry |
