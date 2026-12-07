@@ -116,6 +116,15 @@ curl "https://compabase.com/api/v1/companies/krs/0000028860" \
 | `GET` | `/companies/krs/{krs}/public-aid` | Public aid received (SUDOP) |
 | `GET` | `/companies/krs/{krs}/real-estate` | Real estate (financial statements) |
 | `GET` | `/companies/krs/{krs}/corporate-tax` | Corporate income tax (CIT) data |
+| `GET` | `/companies/krs/{krs}/agricultural-payments` | EU agricultural payments (CAP) |
+| `GET` | `/companies/krs/{krs}/purchase-inquiries` | Requests for quotation published by the company (Baza Konkurencyjności) |
+| `GET` | `/companies/krs/{krs}/patents` | Patents and utility models (UPRP) |
+| `GET` | `/companies/krs/{krs}/product-recalls` | Product recalls (GIF, GIS) |
+| `GET` | `/companies/krs/{krs}/healthcare` | Healthcare activity (RPWDL) |
+| `GET` | `/companies/krs/{krs}/telecom-register` | Telecommunications register entry (UKE) |
+| `GET` | `/companies/krs/{krs}/penalties` | Fines imposed by KNF and UODO |
+| `GET` | `/companies/krs/{krs}/building-permits` | Building permits (GUNB) |
+| `GET` | `/companies/krs/{krs}/grant-applications` | Grant applications (EU funds, KPO) |
 | `GET` | `/companies/krs/{krs}/public-benefit` | Public benefit organisation (OPP) and 1.5% of PIT |
 | `GET` | `/companies/krs/{krs}/rail-punctuality` | Train punctuality (rail carriers) |
 | `GET` | `/companies/krs/{krs}/market-environment` | Market environment of the company's industry |
