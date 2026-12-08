@@ -2728,6 +2728,125 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+  /companies/krs/{krs}/agricultural-payments:
+    get:
+      tags:
+      - Registers
+      summary: EU agricultural payments (CAP)
+      description: 'EU Common Agricultural Policy payments received by the company per financial year from the Ministry of Agriculture / ARiMR beneficiary
+        list (legal entities only), converted to PLN/EUR/USD, with year-on-year change and the largest CAP measures. Same data as MCP `get_company_agricultural_payments`.
+        One request = one API call from the monthly quota.
+  
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: 0000059797
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Yearly CAP payments (agricultural_payments null when the company is not on the beneficiary list).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                krs: 0000059797
+                registry_number: 0000059797
+                agricultural_payments:
+                  last_year: 2025
+                  last_amount_pln: 4017204.87
+                  change_pct: -7.6
+                  total_amount_pln: 8366158.83
+                  years:
+                  - year: 2025
+                    amount_pln: 4017204.87
+                    amount_eur: 951042.82
+                    amount_usd: 1008841
+                    change_pct: -7.6
+                    measures:
+                    - code: I.1
+                      label: Podstawowe wsparcie dochodów do celów zrównoważoności
+                      amount: 482356.43
+                    - code: I.4
+                      label: Schematy na rzecz klimatu i środowiska
+                      amount: 302970.15
+                  refreshed_at: '2026-12-05T17:08:57.159Z'
+                  source_url: https://beneficjenciwpr.minrol.gov.pl/
+  /companies/krs/{krs}/purchase-inquiries:
+    get:
+      tags:
+      - Registers
+      summary: Requests for quotation published by the company (Baza Konkurencyjności)
+      description: 'Requests for quotation the company published as a buyer in the EU-funds competitiveness database (Baza Konkurencyjności) in
+        the last two years: subject, publication date, offer deadline, state (open / resolved / closed), order type, CPV codes, place and EU project
+        number. Same data as MCP `get_company_purchase_inquiries`. One request = one API call from the monthly quota.
+  
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: 0000189762
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Requests for quotation (purchase_inquiries null when none in the last two years).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                krs: 0000189762
+                registry_number: 0000189762
+                nip: '6781010225'
+                purchase_inquiries:
+                  total: 15
+                  open: 12
+                  items:
+                  - id: 299910
+                    number: 2026-18647-299910
+                    title: Zakup materiałów do wytworzenia partii odlewów w celu przeprowadzenia badań potwierdzających słuszność założeń technologicznych
+                      - koagulator
+                    state: open
+                    publication_date: '2026-12-03'
+                    submission_deadline: 2026-12-10 23:59
+                    categories:
+                    - Dostawa
+                    cpv:
+                    - code: 14630000-6
+                      name: Żużel, popioły, odpady żelaza i złom
+                    locality: Kraków
+                    project_number: FEMP.01.01-IP.01-1681/24
+                    url: https://bazakonkurencyjnosci.funduszeeuropejskie.gov.pl/ogloszenia/299910
+                  source_url: https://bazakonkurencyjnosci.funduszeeuropejskie.gov.pl/
   /companies/krs/{krs}/public-benefit:
     get:
       tags:
