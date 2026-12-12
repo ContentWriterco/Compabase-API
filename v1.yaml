@@ -2787,6 +2787,78 @@ paths:
                       amount: 302970.15
                   refreshed_at: '2026-12-05T17:08:57.159Z'
                   source_url: https://beneficjenciwpr.minrol.gov.pl/
+  /companies/krs/{krs}/patents:
+    get:
+      tags:
+      - Registers
+      summary: Patents and utility models (UPRP)
+      description: 'Polish patents (inventions) and utility models held or applied for by the company at the Patent Office of the Republic of Poland:
+        titles in Polish and English, status group (granted / pending / inactive), technical field (IPC subclass name in PL/EN/DE), filing and grant dates,
+        end of the maximum protection term, co-owner companies, main IPC class and link to the UPRP record, plus the company''s main technical fields.
+        Same data as MCP `get_company_patents`. One request = one API call from the monthly quota.
+  
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: '0000062371'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Patents and utility models (patents null when none found).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                krs: '0000062371'
+                registry_number: '0000062371'
+                nip: '6310200794'
+                patents:
+                  total_count: 453
+                  granted_count: 233
+                  pending_count: 25
+                  first_application_date: '1991-06-25'
+                  last_application_date: '2025-05-19'
+                  top_fields:
+                  - code: E21C
+                    n: 63
+                    pl_gen: górnictwa i kopalnictwa odkrywkowego
+                    en: Mining and quarrying
+                    de: Bergbau und Steinbruchbetrieb
+                  items:
+                  - number: P.444193
+                    type: invention
+                    title_pl: Urządzenie do usuwania elementów ociosowych obudowy łukowej
+                    title_en: Device for removing the sidewall elements of the arched casing
+                    status_group: granted
+                    application_date: '2023-03-22'
+                    grant_number: '248400'
+                    grant_date: '2025-12-08'
+                    ipc: E21D 11/40
+                    kind: B1
+                    field_pl: Szyby i tunele
+                    field_en: Shafts and tunnels
+                    field_de: Schächte und Tunnel
+                    protection_until: '2043-03-22'
+                    co_owners: []
+                    url: https://ewyszukiwarka.pue.uprp.gov.pl/search/pwp-details/P.444193
+                  refreshed_at: '2026-12-05T17:51:35.520Z'
+                  source_url: https://ewyszukiwarka.pue.uprp.gov.pl/
   /companies/krs/{krs}/purchase-inquiries:
     get:
       tags:
