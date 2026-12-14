@@ -411,10 +411,10 @@ Authorization: Bearer <your_key>
 
 ## Plans & Quota
 
-Each API key has a monthly `api_requests` quota that resets with the **UTC calendar month** (`GET /usage` returns `monthUtc` / `resetsAtUtc`). Authenticated requests include **contact email** on profiles and search rows when available.
+Each account has a monthly `api_requests` quota, shared by the REST API and the [Compabase MCP server](https://github.com/ContentWriterco/Compabase-MCP) data tools, that resets with the **UTC calendar month** (`GET /usage` returns `monthUtc` / `resetsAtUtc`). Authenticated requests include **contact email** on profiles and search rows when available.
 
-| Plan | Requests / month |
-|------|-----------------|
+| Plan | API + MCP requests / month |
+|------|----------------------------|
 | Free | 100 |
 | Pro | 5 000 |
 | Scale | 100 000 |
