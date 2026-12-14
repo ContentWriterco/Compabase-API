@@ -165,6 +165,12 @@ paths:
       - $ref: '#/components/parameters/CompanyFilterTotalAssetsMax'
       - $ref: '#/components/parameters/CompanyFilterEbitdaMin'
       - $ref: '#/components/parameters/CompanyFilterEbitdaMax'
+      - $ref: '#/components/parameters/CompanyFilterFinancialDebtMin'
+      - $ref: '#/components/parameters/CompanyFilterFinancialDebtMax'
+      - $ref: '#/components/parameters/CompanyFilterNetDebtMin'
+      - $ref: '#/components/parameters/CompanyFilterNetDebtMax'
+      - $ref: '#/components/parameters/CompanyFilterNetDebtEbitdaMin'
+      - $ref: '#/components/parameters/CompanyFilterNetDebtEbitdaMax'
       - $ref: '#/components/parameters/CompanyFilterCapitalMin'
       - $ref: '#/components/parameters/CompanyFilterCapitalMax'
       - $ref: '#/components/parameters/CompanyFilterEstimatedValueMin'
@@ -265,6 +271,12 @@ paths:
       - $ref: '#/components/parameters/CompanyFilterTotalAssetsMax'
       - $ref: '#/components/parameters/CompanyFilterEbitdaMin'
       - $ref: '#/components/parameters/CompanyFilterEbitdaMax'
+      - $ref: '#/components/parameters/CompanyFilterFinancialDebtMin'
+      - $ref: '#/components/parameters/CompanyFilterFinancialDebtMax'
+      - $ref: '#/components/parameters/CompanyFilterNetDebtMin'
+      - $ref: '#/components/parameters/CompanyFilterNetDebtMax'
+      - $ref: '#/components/parameters/CompanyFilterNetDebtEbitdaMin'
+      - $ref: '#/components/parameters/CompanyFilterNetDebtEbitdaMax'
       - $ref: '#/components/parameters/CompanyFilterCapitalMin'
       - $ref: '#/components/parameters/CompanyFilterCapitalMax'
       - $ref: '#/components/parameters/CompanyFilterEstimatedValueMin'
@@ -7016,6 +7028,42 @@ components:
       in: query
       schema:
         type: number
+    CompanyFilterFinancialDebtMin:
+      name: financial_debt_min
+      in: query
+      description: Minimum **financial debt** from the latest statement (loans and borrowings, bonds, bills of exchange, other financial liabilities incl. finance leases, long-term liabilities to related entities). Same currency as other money filters.
+      schema:
+        type: number
+    CompanyFilterFinancialDebtMax:
+      name: financial_debt_max
+      in: query
+      description: Maximum financial debt.
+      schema:
+        type: number
+    CompanyFilterNetDebtMin:
+      name: net_debt_min
+      in: query
+      description: Minimum **net debt** = financial debt minus cash. Negative values mean net cash.
+      schema:
+        type: number
+    CompanyFilterNetDebtMax:
+      name: net_debt_max
+      in: query
+      description: Maximum net debt, e.g. `0` for companies with more cash than financial debt.
+      schema:
+        type: number
+    CompanyFilterNetDebtEbitdaMin:
+      name: net_debt_ebitda_min
+      in: query
+      description: Minimum **net debt / EBITDA** (leverage multiple; only companies with positive EBITDA).
+      schema:
+        type: number
+    CompanyFilterNetDebtEbitdaMax:
+      name: net_debt_ebitda_max
+      in: query
+      description: Maximum net debt / EBITDA, e.g. `3` for leverage up to 3x.
+      schema:
+        type: number
     CompanyFilterCapitalMin:
       name: capital_min
       in: query
@@ -7086,7 +7134,7 @@ components:
         '
       schema:
         type: string
-        enum: [revenue, profit_net, estimated_value, total_assets, operating_costs_total, fixed_assets, current_assets, equity, liabilities_and_provisions, capital, registration_date, revenue_growth, name, nip, regon, city, region, postal_code]
+        enum: [revenue, profit_net, estimated_value, total_assets, operating_costs_total, fixed_assets, current_assets, equity, liabilities_and_provisions, financial_debt, net_debt, net_debt_to_ebitda, capital, registration_date, revenue_growth, name, nip, regon, city, region, postal_code]
       example: registration_date
     CompanySortDir:
       name: dir
