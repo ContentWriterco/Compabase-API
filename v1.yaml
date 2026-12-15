@@ -2799,6 +2799,66 @@ paths:
                       amount: 302970.15
                   refreshed_at: '2026-12-05T17:08:57.159Z'
                   source_url: https://beneficjenciwpr.minrol.gov.pl/
+  /companies/krs/{krs}/purchase-inquiries:
+    get:
+      tags:
+      - Registers
+      summary: Requests for quotation published by the company (Baza Konkurencyjności)
+      description: 'Requests for quotation the company published as a buyer in the EU-funds competitiveness database (Baza Konkurencyjności) in
+        the last two years: subject, publication date, offer deadline, state (open / resolved / closed), order type, CPV codes, place and EU project
+        number. Same data as MCP `get_company_purchase_inquiries`. One request = one API call from the monthly quota.
+  
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: 0000189762
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Requests for quotation (purchase_inquiries null when none in the last two years).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                krs: 0000189762
+                registry_number: 0000189762
+                nip: '6781010225'
+                purchase_inquiries:
+                  total: 15
+                  open: 12
+                  items:
+                  - id: 299910
+                    number: 2026-18647-299910
+                    title: Zakup materiałów do wytworzenia partii odlewów w celu przeprowadzenia badań potwierdzających słuszność założeń technologicznych
+                      - koagulator
+                    state: open
+                    publication_date: '2026-12-03'
+                    submission_deadline: 2026-12-10 23:59
+                    categories:
+                    - Dostawa
+                    cpv:
+                    - code: 14630000-6
+                      name: Żużel, popioły, odpady żelaza i złom
+                    locality: Kraków
+                    project_number: FEMP.01.01-IP.01-1681/24
+                    url: https://bazakonkurencyjnosci.funduszeeuropejskie.gov.pl/ogloszenia/299910
+                  source_url: https://bazakonkurencyjnosci.funduszeeuropejskie.gov.pl/
   /companies/krs/{krs}/patents:
     get:
       tags:
@@ -2871,14 +2931,15 @@ paths:
                     url: https://ewyszukiwarka.pue.uprp.gov.pl/search/pwp-details/P.444193
                   refreshed_at: '2026-12-05T17:51:35.520Z'
                   source_url: https://ewyszukiwarka.pue.uprp.gov.pl/
-  /companies/krs/{krs}/purchase-inquiries:
+  /companies/krs/{krs}/product-recalls:
     get:
       tags:
       - Registers
-      summary: Requests for quotation published by the company (Baza Konkurencyjności)
-      description: 'Requests for quotation the company published as a buyer in the EU-funds competitiveness database (Baza Konkurencyjności) in
-        the last two years: subject, publication date, offer deadline, state (open / resolved / closed), order type, CPV codes, place and EU project
-        number. Same data as MCP `get_company_purchase_inquiries`. One request = one API call from the monthly quota.
+      summary: Product recalls (GIF, GIS)
+      description: 'Decisions of the Chief Pharmaceutical Inspector (GIF) on medicinal products where the company is the marketing authorisation
+        holder, and public warnings of the Chief Sanitary Inspectorate (GIS) where the company is the producer or distributor: date, product, strength/form
+        or batch, action and link, plus details read from the GIF decision PDF or GIS warning page (batch numbers and expiry dates, package,
+        GTIN, marketing authorisation number, short cause, reason and recommended actions, retail chain that sold the product). Same data as MCP `get_company_product_recalls`. One request = one API call from the monthly quota.
   
         '
       security:
@@ -2891,7 +2952,7 @@ paths:
         schema:
           type: string
         description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
-        example: 0000189762
+        example: '0000127044'
       responses:
         '200':
           headers:
@@ -2901,36 +2962,399 @@ paths:
               $ref: '#/components/headers/X-RateLimit-Remaining'
             X-RateLimit-Reset:
               $ref: '#/components/headers/X-RateLimit-Reset'
-          description: Requests for quotation (purchase_inquiries null when none in the last two years).
+          description: Recall decisions and warnings (product_recalls null when none).
           content:
             application/json:
               schema:
                 type: object
                 additionalProperties: true
               example:
-                krs: 0000189762
-                registry_number: 0000189762
-                nip: '6781010225'
-                purchase_inquiries:
-                  total: 15
-                  open: 12
+                krs: '0000127044'
+                registry_number: '0000127044'
+                nip: '5920202822'
+                product_recalls:
+                  total: 31
                   items:
-                  - id: 299910
-                    number: 2026-18647-299910
-                    title: Zakup materiałów do wytworzenia partii odlewów w celu przeprowadzenia badań potwierdzających słuszność założeń technologicznych
-                      - koagulator
-                    state: open
-                    publication_date: '2026-12-03'
-                    submission_deadline: 2026-12-10 23:59
+                  - source: gif
+                    issued_on: '2026-07-20'
+                    product: Atrodil Combo
+                    details: (0,5 mg + 0,25 mg)/ml, Roztwór do nebulizacji
+                    reason_key: withdrawal
+                    reason_text: null
+                    party_role: responsible
+                    url: https://rdg.ezdrowie.gov.pl/pobierz-decyzje/4119DEA4-DACB-431A-B4A9-FBBD94B86FFD
+                    doc_no: 37/WC/ZW/2026
+                    batches:
+                    - 'no': '60925'
+                      exp: '09.2028'
+                    - 'no': '71025'
+                      exp: '10.2028'
+                    package: 1 butelka 25 ml
+                    gtin:
+                    - 05903060632462
+                    permit_no: '29187'
+                    all_batches: false
+                    retailer_name: null
+                    retailer_krs: null
+                    why:
+                      pl: Badanie Narodowego Instytutu Leków wykazało przekroczenie górnego limitu specyfikacji dla masy dawki w serii nr 60925, stwierdzone w
+                        ramach kontroli produktu wprowadzanego po raz pierwszy do obrotu.
+                      en: Testing by the National Institute of Medicines found that the dose mass in batch no. 60925 exceeded the upper specification limit, identified
+                        during a control of the product being placed on the market for the first time.
+                      de: Eine Prüfung durch das Nationale Arzneimittelinstitut ergab, dass die Dosismasse der Charge Nr. 60925 die obere Spezifikationsgrenze
+                        überschritt; festgestellt im Rahmen der Kontrolle eines erstmals in Verkehr gebrachten Präparats.
+                    cause:
+                      pl: Przekroczona masa dawki
+                      en: Exceeded dose mass
+                      de: Überschrittene Dosismasse
+                    actions: null
+                  - source: gif
+                    issued_on: '2026-03-11'
+                    product: Medoxa
+                    details: 5 mg, Tabletki
+                    reason_key: withdrawal
+                    reason_text: null
+                    party_role: responsible
+                    url: https://rdg.ezdrowie.gov.pl/pobierz-decyzje/EA24B4AE-633C-421F-8A16-335001EB5115
+                    doc_no: 15/WC/ZW/2026
+                    batches:
+                    - 'no': E0486E
+                      exp: 31.01.2027
+                    - 'no': E0486B
+                      exp: 31.01.2027
+                    package: opakowanie 20 tabletek
+                    gtin:
+                    - 05903060627338
+                    - 05903060627345
+                    permit_no: '28196'
+                    all_batches: false
+                    retailer_name: null
+                    retailer_krs: null
+                    why:
+                      pl: Lek wstrzymano, bo Narodowy Instytut Leków wykrył niehomogenność tabletek i dodatkową linię podziału w części tabletek z serii E0486E;
+                        wada wynikła z błędu operatora przy ponownym uruchomieniu tabletkarki.
+                      en: The medicine was suspended after the National Medicines Institute found non-homogeneous tablets and an extra break line in some tablets
+                        of batch E0486E, caused by an operator error when restarting the tableting machine.
+                      de: Das Arzneimittel wurde ausgesetzt, nachdem das Nationale Arzneimittelinstitut inhomogene Tabletten und eine zusätzliche Bruchrille bei
+                        einem Teil der Tabletten der Charge E0486E festgestellt hatte; die Ursache war ein Bedienfehler beim Wiederanfahren der Tablettiermaschine.
+                    cause:
+                      pl: Niehomogenność tabletek i dodatkowa linia podziału
+                      en: Tablet inhomogeneity and extra score line
+                      de: Tabletteninhomogenität und zusätzliche Bruchrille
+                    actions: null
+                note: 'source gif = decision of the Chief Pharmaceutical Inspector (company = marketing authorisation holder); gis = public warning of the Chief
+                  Sanitary Inspectorate (party_role producer or distributor in Poland). reason_key: withdrawal, suspension, ban, readmission, ad_ban, warning.
+                  Details read from the GIF decision PDF / GIS warning page: batches (no, exp; all_batches = whole product), package, gtin, permit_no, doc_no,
+                  cause (short cause, pl/en/de), why and actions (GIS: reason and recommended steps, pl/en/de), retailer_name/retailer_krs (chain that sold the
+                  product, GIS). Parties matched by name and city.'
+                source: GIF — Rejestr Decyzji (rdg.ezdrowie.gov.pl); GIS — ostrzeżenia publiczne (gov.pl/web/gis)
+  /companies/krs/{krs}/healthcare:
+    get:
+      tags:
+      - Registers
+      summary: Healthcare activity (RPWDL)
+      description: 'The company''s entry in the register of healthcare providers (RPWDL): facilities (hospital / inpatient / outpatient) with address,
+        contact, medical units and specialties and number of beds, results of inspections (result_key positive / issues / negative / other plus
+        original text in Polish) and quality accreditations; for individual medical practices the profession, field and places of practice. Same
+        data as MCP `get_company_healthcare`. One request = one API call from the monthly quota.
+  
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: '0000024155'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: RPWDL entry (healthcare null when the company is not in the register).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                krs: '0000024155'
+                registry_number: '0000024155'
+                nip: '6751199442'
+                healthcare:
+                  kind: provider
+                  book_no: 000000018583
+                  registered_on: '1998-12-14'
+                  facilities_count: 2
+                  beds_total: 3435
+                  facilities:
+                  - name: Uniwersyteckie Lecznictwo Szpitalne
+                    kind: hospital
+                    city: Kraków
+                    address: Macieja Jakubowskiego 2
+                    postal_code: 30-688
+                    phone: 12 400 10 00
+                    email: info@su.krakow.pl
+                    www: www.su.krakow.pl
+                    start: '2012-12-28'
+                    beds: 3435
+                    specialties:
+                    - Oddział anestezjologii i intensywnej terapii
+                    - Blok operacyjny
+                  inspections:
+                  - date: '2013-08-12'
+                    result_key: positive
+                    result: Pozytywny.
+                  accreditations:
+                  - date: '2026-07-09'
+                    scope: Certyfikat w zakresie ISO 14001 Systemy Zarządzania Środowiskiem
+                  source_url: https://rpwdl.ezdrowie.gov.pl/
+  /companies/krs/{krs}/telecom-register:
+    get:
+      tags:
+      - Registers
+      summary: Telecommunications register entry (UKE)
+      description: 'The company''s entry in the register of telecommunications undertakings kept by UKE: register number, entry and removal dates,
+        services and network types (in Polish as published) and area of operation (null = all of Poland). Same data as MCP `get_company_telecom_register`.
+        One request = one API call from the monthly quota.
+  
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: 0000041649
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: UKE register entry (telecom null when not registered).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                krs: 0000041649
+                registry_number: 0000041649
+                nip: '5260205575'
+                telecom:
+                  rpt_number: '6'
+                  registered_on: '2004-09-16'
+                  deregistered_on: null
+                  is_active: true
+                  services: Stacjonarne usługi dostępu do Internetu - detal - hurt, Transmisja danych - detal - hurt
+                  networks: Światłowód, Standardowa sieć komórkowa (np. 2G, 3G, 4G, 5G)
+                  area: null
+                  website: WWW.NETIA.PL/PL
+                  source_url: https://bip.uke.gov.pl/rpt/
+  /companies/krs/{krs}/penalties:
+    get:
+      tags:
+      - Registers
+      summary: Fines imposed by KNF and UODO
+      description: 'Administrative fines imposed on the company by the Polish Financial Supervision Authority (KNF) and the President
+        of the Personal Data Protection Office (UODO): date, authority, short case description and full description, amount in PLN,
+        decision status (KNF only: first_instance / final / reduced / annulled) and source link. UOKiK decisions are available from
+        `/companies/krs/{krs}/competition-decisions`. Same data as MCP `get_company_penalties`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: '0000025237'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Fines from newest (penalties null when none found).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                krs: '0000025237'
+                registry_number: '0000025237'
+                nip: '5260215088'
+                penalties:
+                - authority: uodo
+                  source_id: uodo:3343
+                  date: '2024-09-09'
+                  year: 2024
+                  case_text: Niezawiadomienie osób poszkodowanych wyciekiem danych
+                  subject: Kara dla mBanku za niezawiadomienie osób poszkodowanych wyciekiem danych
+                  amount: 4053173
+                  status: null
+                  status_text: null
+                  url: https://uodo.gov.pl/pl/138/3343
+                note: 'status (KNF only): first_instance = decision not final (reconsideration or court appeal possible), final = final decision, reduced = fine
+                  reduced on appeal, annulled = decision annulled. UODO entries come from the authority''s announcements (decisions themselves are anonymised);
+                  the company is matched by name to KRS. date may be null when the authority list gives no exact date (some KNF fines) — year then holds the decision
+                  year.'
+                source: KNF — wykaz kar nałożonych przez KNF; UODO — komunikaty Prezesa UODO (uodo.gov.pl)
+  /companies/krs/{krs}/building-permits:
+    get:
+      tags:
+      - Registers
+      summary: Building permits (GUNB)
+      description: 'Building permits in which the company is the investor, from the central register of building permit applications
+        and decisions (RWDZ) kept by the General Office of Building Control (GUNB), since 2016: decision date, project description (Polish),
+        type of works, location with street address and cadastral parcels, building volume, issuing authority and decision number, plus totals for all time and the last 12 months.
+        Same data as MCP `get_company_building_permits`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: '0000073321'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Building permits from newest (building_permits null when none found).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                krs: '0000073321'
+                registry_number: '0000073321'
+                nip: '6110202860'
+                building_permits:
+                  nip: '6110202860'
+                  total_count: 9964
+                  last_12m_count: 676
+                  last_decided_on: '2026-12-10'
+                  items:
+                  - gunb_id: ST-DL-OS/WNIOSEK/16599/2026
+                    decided_on: '2026-12-10'
+                    filed_on: '2026-11-13'
+                    decision_no: I-647/2026
+                    authority: Starosta Powiatu Oleśnica
+                    description: Budowa elektroenergetycznej sieci kablowej SN
+                    action_key: new
+                    single_family_house: false
+                    city: Cieśle
+                    address: null
+                    parcels:
+                    - 'no': 349/4
+                      unit: '021406_2'
+                      precinct: '0005'
+                    - 'no': 46/2
+                      unit: '021406_2'
+                      precinct: '0005'
                     categories:
-                    - Dostawa
-                    cpv:
-                    - code: 14630000-6
-                      name: Żużel, popioły, odpady żelaza i złom
-                    locality: Kraków
-                    project_number: FEMP.01.01-IP.01-1681/24
-                    url: https://bazakonkurencyjnosci.funduszeeuropejskie.gov.pl/ogloszenia/299910
-                  source_url: https://bazakonkurencyjnosci.funduszeeuropejskie.gov.pl/
+                    - XXVI
+                    cubature: null
+                  - gunb_id: ST-OP-BR/WNIOSEK/4767/2026
+                    decided_on: '2026-12-09'
+                    filed_on: '2026-10-26'
+                    decision_no: 519/26
+                    authority: Starosta Powiatu Brzeg
+                    description: Budowa złącza kablowego sn i sieci kablowych sn
+                    action_key: new
+                    single_family_house: false
+                    city: Brzeg
+                    address: null
+                    parcels:
+                    - 'no': '140'
+                      unit: '160101_1'
+                      precinct: '1103'
+                    - 'no': '142'
+                      unit: '160101_1'
+                      precinct: '1103'
+                    categories:
+                    - XXVI
+                    cubature: null
+                  source_url: https://wyszukiwarka.gunb.gov.pl/
+                note: 'action_key: new = new construction, extension, superstructure = additional storey, rebuild, demolition, other_works. categories = Polish
+                  building categories (I–XXX) of the structures in the decision. address = street address of the investment, parcels = cadastral parcels (unit,
+                  precinct, no). Investors are matched by name to KRS/CEIDG; the register publishes investor names only for entities other than natural persons.
+                  Data since 2016, refreshed daily.'
+                source: Główny Urząd Nadzoru Budowlanego — Rejestr Wniosków, Decyzji i Zgłoszeń (RWDZ)
+  /companies/krs/{krs}/grant-applications:
+    get:
+      tags:
+      - Registers
+      summary: Grant applications (EU funds, KPO)
+      description: 'Applications for EU-funds and KPO grants filed by the company, from the published results lists of calls
+        (FENG, FENX, FERS, KPO and others): application number, measure, project title, evaluation status (selected, stage2, positive,
+        not_selected, negative, withdrawn), list date, total and eligible cost, requested and recommended amount, and whether the grant
+        agreement is already signed (contract_signed). Same data as MCP `get_company_grant_applications`. One request = one API call
+        from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: '0000032924'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Grant applications from newest list (grant_applications null when none found).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
   /companies/krs/{krs}/public-benefit:
     get:
       tags:
@@ -4616,6 +5040,403 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/healthcare:
+    get:
+      tags:
+      - Registers
+      summary: Healthcare activity (RPWDL) (sole proprietorship)
+      description: 'Entry in the register of healthcare providers (RPWDL): for individual medical and dental practices the profession, field of medicine,
+        specialisation and places of practice; for medical entities the facilities, inspections and quality accreditations.
+
+        Same data as MCP `get_company_healthcare`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP of a sole proprietorship (CEIDG).
+        example: '5421099671'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Healthcare register entry.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '5421099671'
+                registry_number: null
+                healthcare:
+                  kind: practice
+                  book_no: 000000028905
+                  registered_on: '1999-12-22'
+                  facilities_count: 1
+                  beds_total: 0
+                  practices:
+                  - field: Stomatologia ogólna
+                    start: '1999-12-22'
+                    places:
+                    - city: Białystok
+                      phone: '857465643'
+                      address: Kręta 3A
+                      practice: 99 - indywidualna specjalistyczna praktyka lekarska
+                      postal_code: 15-336
+                    profession: lekarz dentysta
+                    specialization: (0530, stomatologia ogólna, I stopień specjalizacji)
+                  source_url: https://rpwdl.ezdrowie.gov.pl/
+                note: kind provider = medical entity (facilities with kind hospital/inpatient/outpatient, specialties of medical units, beds; inspections with
+                  result_key positive/issues/negative/other and the original result text in Polish; quality accreditations). kind practice = individual medical
+                  or dental practice with places of practice. Active register entries only, refreshed daily.
+                source: Rejestr Podmiotów Wykonujących Działalność Leczniczą (RPWDL), Centrum e-Zdrowia
+        '404':
+          description: No data for this NIP.
+  /ceidg/nip/{nip}/telecom-register:
+    get:
+      tags:
+      - Registers
+      summary: Telecommunications register (UKE) (sole proprietorship)
+      description: 'Entry in the register of telecommunications undertakings kept by the Office of Electronic Communications (UKE): register number,
+        entry date, services, networks, area and website.
+
+        Same data as MCP `get_company_telecom_register`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP of a sole proprietorship (CEIDG).
+        example: '8221388314'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Telecom register entry.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '8221388314'
+                registry_number: null
+                telecom:
+                  rpt_number: '231'
+                  registered_on: '2004-10-15'
+                  deregistered_on: null
+                  is_active: true
+                  services: null
+                  networks: Światłowód
+                  area: null
+                  website: WWW.WIFIKOMPUTER.PL
+                  source_url: https://bip.uke.gov.pl/rpt/
+                note: Services and networks are listed in Polish as published by UKE. area null = all of Poland. Removed entries are kept for 5 years with deregistered_on.
+                source: Urząd Komunikacji Elektronicznej — rejestr przedsiębiorców telekomunikacyjnych
+        '404':
+          description: No data for this NIP.
+  /ceidg/nip/{nip}/building-permits:
+    get:
+      tags:
+      - Registers
+      summary: Building permits (GUNB) (sole proprietorship)
+      description: 'Building permits in which the business is the investor, from the GUNB register of building permit applications and decisions (RWDZ),
+        since 2016: decision date, project description (Polish), type of works, location with street address and cadastral parcels, building volume,
+        issuing authority and decision number, plus totals.
+
+        Same data as MCP `get_company_building_permits`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP of a sole proprietorship (CEIDG).
+        example: '6452543759'
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 100
+        description: Maximum number of permits returned (newest first).
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Building permits from newest.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '6452543759'
+                registry_number: null
+                building_permits:
+                  nip: '6452543759'
+                  total_count: 74
+                  last_12m_count: 1
+                  last_decided_on: '2026-09-02'
+                  items:
+                  - gunb_id: ST-SL-TG/WNIOSEK/14089/2026
+                    decided_on: '2026-09-02'
+                    filed_on: '2026-08-05'
+                    decision_no: 750/2026
+                    authority: Starosta Powiatu Tarnowskie Góry
+                    description: Budowa budynku mieszkalnego jednorodzinnego dwulokalowego w zabudowie bliźniaczej wraz z infrastrukturą towarzyszącą
+                    action_key: new
+                    single_family_house: true
+                    city: Tarnowskie Góry
+                    address: null
+                    parcels:
+                    - 'no': 3335/128
+                      unit: '241304_1'
+                      precinct: '0034'
+                    categories:
+                    - I
+                    cubature: 596
+                  - gunb_id: ST-SL-TG/WNIOSEK/24948/2024
+                    decided_on: '2025-02-21'
+                    filed_on: '2024-12-20'
+                    decision_no: 194/25
+                    authority: Starosta Powiatu Tarnowskie Góry
+                    description: Budynek mieszkalny jednorodzinny - segment 2
+                    action_key: new
+                    single_family_house: true
+                    city: Tarnowskie Góry
+                    address: ul. Lwa Tołstoja
+                    parcels:
+                    - 'no': 2717/102
+                      unit: '241304_1'
+                      precinct: '0033'
+                    categories:
+                    - I
+                    cubature: 250
+                  source_url: https://wyszukiwarka.gunb.gov.pl/
+                note: 'action_key: new = new construction, extension, superstructure = additional storey, rebuild, demolition, other_works. categories = Polish
+                  building categories (I–XXX) of the structures in the decision. address = street address of the investment, parcels = cadastral parcels (unit,
+                  precinct, no). Investors are matched by name to KRS/CEIDG; the register publishes investor names only for entities other than natural persons.
+                  Data since 2016, refreshed daily.'
+                source: Główny Urząd Nadzoru Budowlanego — Rejestr Wniosków, Decyzji i Zgłoszeń (RWDZ)
+        '404':
+          description: No data for this NIP.
+  /ceidg/nip/{nip}/patents:
+    get:
+      tags:
+      - Registers
+      summary: Patents and utility models (UPRP) (sole proprietorship)
+      description: 'Polish patents and utility models held or applied for, from the Patent Office of the Republic of Poland (UPRP): counts, main technical
+        fields (IPC) and the list with number, title, status, application and grant dates, protection term and co-owners.
+
+        Same data as MCP `get_company_patents`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP of a sole proprietorship (CEIDG).
+        example: '1130020266'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Patents and utility models.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '1130020266'
+                registry_number: null
+                patents:
+                  nip: '1130020266'
+                  total_count: 7
+                  granted_count: 1
+                  pending_count: 0
+                  first_application_date: '2011-07-06'
+                  last_application_date: '2019-04-08'
+                  top_fields:
+                  - n: 4
+                    de: Tierhaltung und Fischerei
+                    en: Animal husbandry and fishing
+                    code: A01K
+                    pl_gen: hodowli zwierząt i rybołówstwa
+                  - n: 2
+                    de: Gartenbau und Forstwirtschaft
+                    en: Horticulture and forestry
+                    code: A01G
+                    pl_gen: ogrodnictwa i leśnictwa
+                  items:
+                  - number: W.128182
+                    type: utility_model
+                    title_pl: Ogranicznik półek dla małych zwierząt
+                    title_en: Shelf stopper for small animals
+                    status_group: granted
+                    application_date: '2019-04-08'
+                    grant_number: 071932
+                    grant_date: '2021-05-17'
+                    ipc: A01G 13/10
+                    kind: Y1
+                    field_pl: Ogrodnictwo i leśnictwo
+                    field_en: Horticulture and forestry
+                    field_de: Gartenbau und Forstwirtschaft
+                    protection_until: '2029-04-08'
+                    co_owners: []
+                    url: https://ewyszukiwarka.pue.uprp.gov.pl/search/pwp-details/W.128182
+                  - number: W.122915
+                    type: utility_model
+                    title_pl: Płytowy płotek naprowadzający dla małych zwierząt zabezpieczający skarpę
+                    title_en: Slope protecting wildlife tiled channeling fence for small animals
+                    status_group: inactive
+                    application_date: '2014-03-15'
+                    grant_number: 068494
+                    grant_date: '2016-07-29'
+                    ipc: A01G 13/10
+                    kind: Y1
+                    field_pl: Ogrodnictwo i leśnictwo
+                    field_en: Horticulture and forestry
+                    field_de: Gartenbau und Forstwirtschaft
+                    protection_until: null
+                    co_owners: []
+                    url: https://ewyszukiwarka.pue.uprp.gov.pl/search/pwp-details/W.122915
+                  refreshed_at: '2026-12-12T13:01:13.622Z'
+                  source_url: https://ewyszukiwarka.pue.uprp.gov.pl/
+                note: 'status_group: granted = granted and within the maximum protection term (20 years for patents, 10 for utility models; renewal fees not checked),
+                  pending = application without a grant filed within the last 6 years, inactive = other. Holders matched by name to KRS/CEIDG. European patents
+                  validated in Poland are not included.'
+                source: Urząd Patentowy RP — e-Wyszukiwarka (BUP/WUP)
+        '404':
+          description: No data for this NIP.
+  /ceidg/nip/{nip}/purchase-inquiries:
+    get:
+      tags:
+      - Registers
+      summary: Requests for quotation (Baza Konkurencyjności) (sole proprietorship)
+      description: 'Requests for quotation published by the business as buyer in Baza Konkurencyjności (EU-funded projects, competitiveness principle),
+        last two years: title, state, publication date, submission deadline, categories, place and project number.
+
+        Same data as MCP `get_company_purchase_inquiries`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP of a sole proprietorship (CEIDG).
+        example: '9481075558'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Requests for quotation from newest.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '9481075558'
+                registry_number: null
+                purchase_inquiries:
+                  nip: '9481075558'
+                  total: 3
+                  open: 1
+                  closed: 2
+                  items:
+                  - id: 1000001
+                    number: 2026-132315-299635
+                    title: Linia do cynkowania ogniowego wysokotemperaturowego
+                    title_i18n:
+                      en: High-temperature hot-dip galvanizing line
+                      de: Linie zum Hochtemperatur-Feuerverzinken
+                    state: open
+                    publication_date: '2026-12-01'
+                    submission_deadline: 2026-12-16 12:00
+                    categories:
+                    - Dostawa
+                    cpv: []
+                    locality: Owadów
+                    project_number: FENG.03.01-IP.03-2370/26
+                    url: https://bazakonkurencyjnosci.funduszeeuropejskie.gov.pl/ogloszenia/299635
+                    parts: []
+                  - id: 1
+                    number: 2026-132315-299558
+                    title: Instalacja fotowoltaiczna 0,4 MW dla ocynkowni
+                    title_i18n:
+                      en: Photovoltaic installation 0.4 MW for a galvanizing plant
+                      de: Photovoltaikanlage 0,4 MW für eine Verzinkerei
+                    state: closed
+                    publication_date: '2026-11-30'
+                    submission_deadline: 2026-12-15 12:00
+                    categories:
+                    - Dostawa
+                    cpv: []
+                    locality: Owadów
+                    project_number: FENG.03.01-IP.03-2370/26
+                    url: https://bazakonkurencyjnosci.funduszeeuropejskie.gov.pl/ogloszenia/299558
+                    parts: []
+                  source_url: https://bazakonkurencyjnosci.funduszeeuropejskie.gov.pl/
+                note: 'Requests for quotation published under the EU-funds competitiveness principle by the company as buyer. state: open = accepting offers (deadline
+                  not passed), resolved = awarded, closed = closed/expired. Titles are shown without the inquiry number; subject in Polish as published.'
+                source: Baza Konkurencyjności — Ministerstwo Funduszy i Polityki Regionalnej
+        '404':
+          description: No data for this NIP.
   /ceidg/nip/{nip}/competition-decisions:
     get:
       tags:
