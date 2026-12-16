@@ -587,7 +587,8 @@ paths:
       description: |
         Returns ownership and management structure only (without profile or financial data):
         `roles` and `ownership`. `people_as_of` is the KRS state date to which this composition is
-        confirmed (date of the latest KRS extract with the same people).
+        confirmed (date of the latest KRS extract with the same people). `roles[].email` is the verified
+        business e-mail address of a management board member or proxy (confirmed by the company's mail server), or null.
       security:
       - ApiKeyAuth: []
       - BearerAuth: []
@@ -1698,6 +1699,7 @@ paths:
       description: |
         Beneficial owners of a KRS company from the Central Register of Beneficial Owners (CRBR) — name, nationality,
         country of residence and nature/extent of control. PESEL is never returned (birth year only). Sole proprietors are not in CRBR.
+        `crbr.beneficiaries[].email` is the verified business e-mail address of the beneficial owner (confirmed by the company's mail server), or null.
         Same data as MCP `get_company_beneficiaries`. One request = one API call from the monthly quota.
       security:
       - ApiKeyAuth: []
