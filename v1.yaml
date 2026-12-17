@@ -3348,20 +3348,20 @@ paths:
                 current_reports:
                   total: 222
                   items:
-                  - id: 9241777
+                  - id: 744626
                     published_at: 2026-12-15T11:20
                     kind: espi
                     title: Rejestracja w Krajowym Depozycie Papierów Wartościowych obligacji na okaziciela Develia S.A.
-                    url: https://www.bankier.pl/wiadomosc/DEVELIA-Rejestracja-w-Krajowym-Depozycie-Papierow-Wartosciowych-obligacji-na-okaziciela-Develia-S-A-9241777.html
-                  - id: 9241241
+                    url: https://espiebi.pap.pl/node/744626
+                  - id: 744420
                     published_at: 2026-12-11T13:54
                     kind: espi
                     title: Nabycie nieruchomości przez spółkę zależną od Emitenta
-                    url: https://www.bankier.pl/wiadomosc/DEVELIA-Nabycie-nieruchomosci-przez-spoke-zalezna-od-Emitenta-9241241.html
+                    url: https://espiebi.pap.pl/node/744420
                 note: 'Current reports of a listed company from the last two years, newest first: publication time (Europe/Warsaw), kind (espi = regulated reports
                   under MAR and the Offering Act; ebi = NewConnect / Catalyst reports), title in Polish as published, link to the full text. total = number of
                   reports in the last two years.'
-                source: ESPI/EBI — current reports as published on bankier.pl
+                source: ESPI/EBI — current reports as published by PAP (espiebi.pap.pl)
   /companies/krs/{krs}/building-permits:
     get:
       tags:
