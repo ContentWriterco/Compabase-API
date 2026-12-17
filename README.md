@@ -169,6 +169,19 @@ curl "https://compabase.com/api/v1/companies/krs/0000028860" \
 | `GET` | `/persons/search` | Search persons by name |
 | `GET` | `/persons/{personId}/connections` | Company connections for a person |
 | `GET` | `/usage` | Monthly quota usage for this API key |
+| `GET` | `/companies/krs/{krs}/rankings` | Company rankings |
+| `GET` | `/financial-stats` | Financial benchmarks |
+| `GET` | `/ceidg/nip/{nip}/public-aid` | Public aid (SUDOP) (by NIP) |
+| `GET` | `/ceidg/nip/{nip}/eu-funds` | EU funds (by NIP) |
+| `GET` | `/ceidg/nip/{nip}/energy-licenses` | Energy licences (URE) (by NIP) |
+| `GET` | `/ceidg/nip/{nip}/waste-registry` | Waste register (BDO) (by NIP) |
+| `GET` | `/ceidg/nip/{nip}/trademarks` | Trademarks (by NIP) |
+| `GET` | `/ceidg/nip/{nip}/public-contracts` | Public contracts (CRU) (by NIP) |
+| `GET` | `/ceidg/nip/{nip}/tenders` | Public tenders (BZP) (by NIP) |
+| `GET` | `/ceidg/nip/{nip}/eu-tenders` | EU tenders (TED) (by NIP) |
+| `GET` | `/ceidg/nip/{nip}/court-gazette` | Court gazette (MSiG) (by NIP) |
+| `GET` | `/ceidg/nip/{nip}/nfz-contracts` | NFZ contracts (by NIP) |
+| `GET` | `/ceidg/nip/{nip}/procurement-disputes` | Procurement disputes (KIO) (by NIP) |
 <!-- endpoints:end -->
 
 ---

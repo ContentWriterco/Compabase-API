@@ -65,6 +65,8 @@ tags:
   description: Financial statements, original filings and financial statistics of one company.
 - name: Registers
   description: Public-register data of one company (CRBR, MSiG, KRZ, URE, BDO, SUDOP, KNF, FE, FTS, BZP/TED, NFZ contracts and waiting lists, sanctions and PEP lists, Warsaw Stock Exchange, real estate, secured liabilities, website facts).
+- name: Statistics
+  description: Market statistics across companies — industry and regional benchmarks.
 - name: Tenders
 - name: News
 - name: Watchlist
@@ -185,6 +187,54 @@ paths:
       - $ref: '#/components/parameters/CompanyFilterLegalForm'
       - $ref: '#/components/parameters/CompanyFilterHasEmail'
       - $ref: '#/components/parameters/CompanyFilterHasWebsite'
+      - $ref: '#/components/parameters/CompanyFilterHasPhone'
+      - $ref: '#/components/parameters/CompanyFilterEmployeesMin'
+      - $ref: '#/components/parameters/CompanyFilterEmployeesMax'
+      - $ref: '#/components/parameters/CompanyFilterRevenueGrowthMin'
+      - $ref: '#/components/parameters/CompanyFilterRevenueGrowthMax'
+      - $ref: '#/components/parameters/CompanyFilterRoeMin'
+      - $ref: '#/components/parameters/CompanyFilterRoeMax'
+      - $ref: '#/components/parameters/CompanyFilterCurrentRatioMin'
+      - $ref: '#/components/parameters/CompanyFilterCurrentRatioMax'
+      - $ref: '#/components/parameters/CompanyFilterDebtRatioMin'
+      - $ref: '#/components/parameters/CompanyFilterDebtRatioMax'
+      - $ref: '#/components/parameters/CompanyFilterEstonianCit'
+      - $ref: '#/components/parameters/CompanyFilterVatStatus'
+      - $ref: '#/components/parameters/CompanyFilterHasLogo'
+      - $ref: '#/components/parameters/CompanyFilterBoardMin'
+      - $ref: '#/components/parameters/CompanyFilterBoardMax'
+      - $ref: '#/components/parameters/CompanyFilterSupervisoryBoard'
+      - $ref: '#/components/parameters/CompanyFilterProkura'
+      - $ref: '#/components/parameters/CompanyFilterOwnershipStructure'
+      - $ref: '#/components/parameters/CompanyFilterFamilyBusiness'
+      - $ref: '#/components/parameters/CompanyFilterNaics'
+      - $ref: '#/components/parameters/CompanyFilterService'
+      - $ref: '#/components/parameters/CompanyFilterPublicTenders'
+      - $ref: '#/components/parameters/CompanyFilterTendersValueMin'
+      - $ref: '#/components/parameters/CompanyFilterTendersValueMax'
+      - $ref: '#/components/parameters/CompanyFilterEuFunds'
+      - $ref: '#/components/parameters/CompanyFilterEuValueMin'
+      - $ref: '#/components/parameters/CompanyFilterEuValueMax'
+      - $ref: '#/components/parameters/CompanyFilterPublicAid'
+      - $ref: '#/components/parameters/CompanyFilterAidValueMin'
+      - $ref: '#/components/parameters/CompanyFilterAidValueMax'
+      - $ref: '#/components/parameters/CompanyFilterNfz'
+      - $ref: '#/components/parameters/CompanyFilterNfzValueMin'
+      - $ref: '#/components/parameters/CompanyFilterNfzValueMax'
+      - $ref: '#/components/parameters/CompanyFilterGpw'
+      - $ref: '#/components/parameters/CompanyFilterGpwCapMin'
+      - $ref: '#/components/parameters/CompanyFilterGpwCapMax'
+      - $ref: '#/components/parameters/CompanyFilterKrz'
+      - $ref: '#/components/parameters/CompanyFilterLiquidation'
+      - $ref: '#/components/parameters/CompanyFilterSanctions'
+      - $ref: '#/components/parameters/CompanyFilterFilingsOverdue'
+      - $ref: '#/components/parameters/CompanyFilterFilingsLate'
+      - $ref: '#/components/parameters/CompanyFilterAudited'
+      - $ref: '#/components/parameters/CompanyFilterEcommerce'
+      - $ref: '#/components/parameters/CompanyFilterWebTech'
+      - $ref: '#/components/parameters/CompanyFilterOfferCpv'
+      - $ref: '#/components/parameters/CompanyFilterEmailStatus'
+      - $ref: '#/components/parameters/CompanyFilterWebsiteStatus'
       - $ref: '#/components/parameters/CompanySort'
       - $ref: '#/components/parameters/CompanySortDir'
       responses:
@@ -207,22 +257,93 @@ paths:
                 $ref: '#/components/schemas/CompanyListResponse'
               example:
                 data:
-                - entity_id: ad2ae683-ccbd-49c6-a85c-648024435cb5
-                  company_name: ORLEN SPÓŁKA AKCYJNA
-                  company_name_display: Orlen
-                  nip: null
-                  regon: null
-                  registry_number: "0000028860"
-                  legal_form: SPÓŁKA AKCYJNA
+                - entity_id: e630ab5b-6f97-41b5-832b-353423ab0504
+                  company_name: '"SII SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ"'
+                  company_name_display: SII
+                  registry_number: '0000249203'
+                  latest_snapshot_id: 09b2f64e-9a86-42ec-bd9d-52e1789a2f9d
+                  nip: '5252352907'
+                  regon: '140381516'
+                  legal_form: SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ
+                  city: Warszawa
+                  postal_code: '02-626'
+                  county: M.st. Warszawa
+                  municipality: M.st. Warszawa
+                  region: Mazowieckie
+                  primary_pkd: 62.10.B
+                  all_pkd_codes:
+                  - 62.10.B
                   is_active: true
-                  latest_snapshot_id: 1956bcf0-34f4-4ab1-98af-eddf75c0d40a
-                  extracted_at: '2026-03-19T13:41:20.998732+00:00'
-                  state_date: null
-                  postal_code: "09-411"
+                  revenue_total: 2214834000
+                  revenue_total_usd: 598280388.98
+                  revenue_total_eur: 533437861.27
+                  revenue_operating: 2214834000
+                  profit_operating: 278926000
+                  profit_net: 252133000
+                  profit_net_usd: 68107239.33
+                  profit_net_eur: 60725674.37
+                  operating_costs_total: 1901084000
+                  operating_costs_total_usd: 513528903.3
+                  operating_costs_total_eur: 457871868.98
+                  income_tax: 47036000
+                  cost_wages: 427895000
+                  cost_amortization: 16882000
+                  total_assets: 935740000
+                  total_assets_usd: 252766072.39
+                  total_assets_eur: 225370905.59
+                  ebitda: 303649000
+                  ebitda_usd: 82022960.56
+                  ebitda_eur: 73133188.82
+                  ownership_structure: foreign_group
+                  is_family_business: false
+                  niche_pl: Dostarczanie oprogramowania i usługi IT
+                  fixed_assets: 62024000
+                  fixed_assets_usd: 16754186.93
+                  fixed_assets_eur: 14938342.97
+                  current_assets: 873716000
+                  current_assets_usd: 236011885.47
+                  current_assets_eur: 210432562.62
+                  equity: 681844000
+                  equity_usd: 184182604.0
+                  equity_eur: 164220616.57
+                  liabilities_and_provisions: 253896000
+                  liabilities_and_provisions_usd: 68583468.4
+                  liabilities_and_provisions_eur: 61150289.02
+                  financial_debt: 738000
+                  financial_debt_usd: 199351.7
+                  financial_debt_eur: 177745.66
+                  net_debt: -90828000
+                  net_debt_usd: -24534846.03
+                  net_debt_eur: -21875722.54
+                  net_debt_to_ebitda: -0.3
+                  estimated_value: 1614893684
+                  estimated_value_usd: 436221956.78
+                  estimated_value_eur: 388943565.51
+                  capital_total: 400000
+                  state_date: '2026-11-30'
+                  extracted_at: '2026-12-05T09:53:30.091432+00:00'
+                  registration_date: '2006-01-17'
+                  revenue_prev: 2155886000
+                  revenue_growth_pct: 2.7
+                  has_email: true
+                  has_website: true
+                  has_logo: true
+                  full_address: 02-626 Warszawa, Poland
+                  email: contact@sii.pl
+                  website: sii.pl
+                  logo_url: https://img.compabase.com/storage/v1/object/public/company-logos/SII.webp
+                  show_logo: true
+                  logo_stored_priority: false
+                  currency: PLN
+                  period_to: null
+                  phone: '+48224863737'
+                  has_phone: true
+                  employees_avg: 2656
+                  employees_year: 2026
                 pagination:
-                  limit: 3
+                  limit: 1
                   offset: 0
-                  total: 1045904
+                  total: 2
                   hasMore: true
         '401':
           $ref: '#/components/responses/Unauthorized'
@@ -291,6 +412,54 @@ paths:
       - $ref: '#/components/parameters/CompanyFilterLegalForm'
       - $ref: '#/components/parameters/CompanyFilterHasEmail'
       - $ref: '#/components/parameters/CompanyFilterHasWebsite'
+      - $ref: '#/components/parameters/CompanyFilterHasPhone'
+      - $ref: '#/components/parameters/CompanyFilterEmployeesMin'
+      - $ref: '#/components/parameters/CompanyFilterEmployeesMax'
+      - $ref: '#/components/parameters/CompanyFilterRevenueGrowthMin'
+      - $ref: '#/components/parameters/CompanyFilterRevenueGrowthMax'
+      - $ref: '#/components/parameters/CompanyFilterRoeMin'
+      - $ref: '#/components/parameters/CompanyFilterRoeMax'
+      - $ref: '#/components/parameters/CompanyFilterCurrentRatioMin'
+      - $ref: '#/components/parameters/CompanyFilterCurrentRatioMax'
+      - $ref: '#/components/parameters/CompanyFilterDebtRatioMin'
+      - $ref: '#/components/parameters/CompanyFilterDebtRatioMax'
+      - $ref: '#/components/parameters/CompanyFilterEstonianCit'
+      - $ref: '#/components/parameters/CompanyFilterVatStatus'
+      - $ref: '#/components/parameters/CompanyFilterHasLogo'
+      - $ref: '#/components/parameters/CompanyFilterBoardMin'
+      - $ref: '#/components/parameters/CompanyFilterBoardMax'
+      - $ref: '#/components/parameters/CompanyFilterSupervisoryBoard'
+      - $ref: '#/components/parameters/CompanyFilterProkura'
+      - $ref: '#/components/parameters/CompanyFilterOwnershipStructure'
+      - $ref: '#/components/parameters/CompanyFilterFamilyBusiness'
+      - $ref: '#/components/parameters/CompanyFilterNaics'
+      - $ref: '#/components/parameters/CompanyFilterService'
+      - $ref: '#/components/parameters/CompanyFilterPublicTenders'
+      - $ref: '#/components/parameters/CompanyFilterTendersValueMin'
+      - $ref: '#/components/parameters/CompanyFilterTendersValueMax'
+      - $ref: '#/components/parameters/CompanyFilterEuFunds'
+      - $ref: '#/components/parameters/CompanyFilterEuValueMin'
+      - $ref: '#/components/parameters/CompanyFilterEuValueMax'
+      - $ref: '#/components/parameters/CompanyFilterPublicAid'
+      - $ref: '#/components/parameters/CompanyFilterAidValueMin'
+      - $ref: '#/components/parameters/CompanyFilterAidValueMax'
+      - $ref: '#/components/parameters/CompanyFilterNfz'
+      - $ref: '#/components/parameters/CompanyFilterNfzValueMin'
+      - $ref: '#/components/parameters/CompanyFilterNfzValueMax'
+      - $ref: '#/components/parameters/CompanyFilterGpw'
+      - $ref: '#/components/parameters/CompanyFilterGpwCapMin'
+      - $ref: '#/components/parameters/CompanyFilterGpwCapMax'
+      - $ref: '#/components/parameters/CompanyFilterKrz'
+      - $ref: '#/components/parameters/CompanyFilterLiquidation'
+      - $ref: '#/components/parameters/CompanyFilterSanctions'
+      - $ref: '#/components/parameters/CompanyFilterFilingsOverdue'
+      - $ref: '#/components/parameters/CompanyFilterFilingsLate'
+      - $ref: '#/components/parameters/CompanyFilterAudited'
+      - $ref: '#/components/parameters/CompanyFilterEcommerce'
+      - $ref: '#/components/parameters/CompanyFilterWebTech'
+      - $ref: '#/components/parameters/CompanyFilterOfferCpv'
+      - $ref: '#/components/parameters/CompanyFilterEmailStatus'
+      - $ref: '#/components/parameters/CompanyFilterWebsiteStatus'
       responses:
         '200':
           headers:
@@ -452,6 +621,12 @@ paths:
         year and scope (standalone or consolidated) — and `metric_summaries` — the sentences next to
         each statement line on the profile (`revenue_total`, `ebitda`, `equity`, `cash_and_equivalents`, …:
         value, y/y change and structure). Plain text in `lang`, amounts in `currency`; empty when none.
+
+        `notes` — additional information from the latest analysed statement (same as the profile and MCP
+        `get_financials`): average employment (`employees_avg`, `employees_avg_prev`), income tax reconciliation,
+        parent and ultimate parent, related-party transactions, shareholdings, guarantees and contingent liabilities,
+        loans, auditor and audit fee, profit distribution and dividend, domestic/export revenue and revenue segments,
+        capex, R&D costs, management remuneration. Amounts in `currency` (PLN, EUR or USD); `null` when not available.
       security:
       - ApiKeyAuth: []
       - BearerAuth: []
@@ -463,7 +638,7 @@ paths:
           type: string
         description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
           After normalization, KRS must contain exactly 10 digits; otherwise request fails with `400 INVALID_KRS`.
-        example: "0000028860"
+        example: "0000040605"
       - name: lang
         in: query
         required: false
@@ -497,80 +672,670 @@ paths:
               example:
                 financials:
                   years:
-                  - "2024"
-                  - "2023"
+                  - '2025'
                   byYear:
-                    "2024":
-                    - sf_period_from: "2024-01-01"
-                      sf_period_to: "2024-12-31"
+                    '2025':
+                    - id: 004c2078-cbab-4c01-92a1-200709b5fa14
+                      financial_document_id: 716a1faa-aec3-448b-84ec-262a83d907bd
+                      entity_id: a864f84e-f2fe-405a-b1c9-7dd9c2f48ffa
+                      krs: '0000040605'
                       currency: PLN
-                      ebit: 2484000000
-                      ebitda: 0
-                      roa: 0.5415713793427525
-                      net_margin: 0.4538198626668145
-                      asset_turnover: 1.1930547288618778
-                      revenue_operating: 303192000000
-                      revenue_total: 304668000000
-                      operating_costs_total: 301809000000
-                      financial_income: 1476000000
-                      financial_costs: 1908000000
-                      profit_gross: 1571000000
-                      income_tax: null
-                      revenue_total_usd: 76338762214.98372
-                      revenue_total_eur: 70672233820.45929
-                      revenue_operating_usd: 75969071685.3297
-                      revenue_operating_eur: 70329936094.86815
-                      operating_costs_total_usd: 75622400400.90202
-                      operating_costs_total_eur: 70009128857.56822
-                      profit_net: 1383000000
-                      profit_net_usd: 346529691.80656475
-                      profit_net_eur: 320807237.2999304
-                      financial_income_usd: 369869938.4584869
-                      financial_income_eur: 342297725.591141
-                      financial_costs_usd: 478544714.9568987
-                      financial_costs_eur: 442881221.5274784
-                      total_assets: 255368000000
-                      total_assets_usd: 63985968428.96517
-                      total_assets_eur: 59236372071.44514
-                      fixed_assets_eur: 43321967061.00673
-                      current_assets_eur: 15914405010.438414
-                      equity_eur: 34026675945.25632
-                      liabilities_and_provisions_eur: 25209696126.18882
-                      metric_summaries:
-                        revenue_total:
-                        - "In 2024, the revenue of Orlen amounted to PLN 216bn (-20.1% y/y, versus PLN 270bn in 2023)."
-                        - "Sales revenue amounted to PLN 201bn (93.4% of the total). Other inflows (operating and financial) were PLN 14.2bn."
-                        - "Operating costs absorbed 88.9% of generated revenue over that period."
+                      sf_period_from: null
+                      sf_period_to: '2025-12-31'
+                      revenue_total: '2527180686.29'
+                      revenue_net_sales_products: '2507081124.35'
+                      revenue_change_inventories: '0.0'
+                      revenue_own_products_cost: '0.0'
+                      operating_costs_total: '2277021438.55'
+                      cost_amortization: '21685346.91'
+                      cost_materials_energy: '50140146.36'
+                      cost_external_services: '289752513.99'
+                      cost_taxes_fees: '155894.2'
+                      cost_wages: '1490428051.68'
+                      cost_social_security_other: '386487669.54'
+                      profit_sales: '230059685.8'
+                      other_oper_income: '852220.53'
+                      other_oper_costs: '348577.43'
+                      financial_income: '19247341.41'
+                      financial_costs: '4313488.72'
+                      profit_gross: '245497181.59'
+                      income_tax: '676528.77'
+                      profit_net: '244820652.82'
+                      extracted_at: '2026-05-25T10:48:45.735Z'
+                      import_key: rdf_ms_gov_pl:0000040605:0iynKgE0X8tfylGik_1Wlg==
+                      total_assets: '836099920.28'
+                      cost_other_generic: '38371815.87'
+                      cogs: '0.0'
+                      ebit: '230563328.9'
+                      ebitda: '252248675.81'
+                      revenue_operating: '2527180686.29'
+                      roa: '29.28126733202085'
+                      net_margin: '9.687500943171827'
+                      asset_turnover: '3.022582139995513'
+                      revenue_total_usd: '634651101.52938222'
+                      revenue_net_sales_products_usd: '629603496.82320442'
+                      revenue_change_inventories_usd: '0.00000000000000000000'
+                      revenue_own_products_cost_usd: '0.00000000000000000000'
+                      revenue_operating_usd: '634651101.52938222'
+                      operating_costs_total_usd: '571828588.28478152'
+                      cost_amortization_usd: '5445843.021094927172'
+                      cost_materials_energy_usd: '12591699.236564540432'
+                      cost_external_services_usd: '72765573.578603716725'
+                      cost_taxes_fees_usd: '39149.723756906077'
+                      cost_wages_usd: '374291323.87744852'
+                      cost_social_security_other_usd: '97058681.451531893521'
+                      cost_other_generic_usd: '9636317.395781014566'
+                      cogs_usd: '0.00000000000000000000'
+                      profit_sales_usd: '57774908.538422903064'
+                      other_oper_income_usd: '214018.214465092918'
+                      other_oper_costs_usd: '87538.279758915118'
+                      financial_income_usd: '4833586.491712707182'
+                      financial_costs_usd: '1083246.790557508790'
+                      profit_gross_usd: '61651728.174284279257'
+                      income_tax_usd: '169896.727774987443'
+                      profit_net_usd: '61481831.446509291813'
+                      total_assets_usd: '209969844.36966349'
+                      ebit_usd: '57901388.473129080864'
+                      ebitda_usd: '63347231.494224008036'
+                      fixed_assets_usd: '21723273.410346559518'
+                      current_assets_usd: '188246570.95931693'
+                      equity_usd: '131852249.12104470'
+                      liabilities_and_provisions_usd: '78117595.248618784530'
+                      revenue_total_eur: '598290882.17092803'
+                      revenue_net_sales_products_eur: '593532463.15104167'
+                      revenue_change_inventories_eur: '0.00000000000000000000'
+                      revenue_own_products_cost_eur: '0.00000000000000000000'
+                      revenue_operating_eur: '598290882.17092803'
+                      operating_costs_total_eur: '539067575.41429924'
+                      cost_amortization_eur: '5133841.598011363636'
+                      cost_materials_energy_eur: '11870299.801136363636'
+                      cost_external_services_eur: '68596712.592329545455'
+                      cost_taxes_fees_eur: '36906.770833333333'
+                      cost_wages_eur: '352847550.11363636'
+                      cost_social_security_other_eur: '91498027.826704545455'
+                      cost_other_generic_eur: '9084236.711647727273'
+                      cogs_eur: '0.00000000000000000000'
+                      profit_sales_eur: '54464887.736742424242'
+                      other_oper_income_eur: '201756.754261363636'
+                      other_oper_costs_eur: '82523.065814393939'
+                      financial_income_eur: '4556662.265625000000'
+                      financial_costs_eur: '1021185.776515151515'
+                      profit_gross_eur: '58119597.914299242424'
+                      income_tax_eur: '160163.061079545455'
+                      profit_net_eur: '57959434.853219696970'
+                      total_assets_eur: '197940322.03598485'
+                      ebit_eur: '54584121.425189393939'
+                      ebitda_eur: '59717963.023200757576'
+                      fixed_assets_eur: '20478710.871212121212'
+                      current_assets_eur: '177461611.16477273'
+                      equity_eur: '124298214.01515152'
+                      liabilities_and_provisions_eur: '73642108.020833333333'
+                      fixed_assets: '86502074.72'
+                      current_assets: '749597845.56'
+                      short_term_receivables: '408918531.41'
+                      cash_and_equivalents: '325090006.0'
+                      inventories: '0.0'
+                      equity: '525035656.0'
+                      liabilities_and_provisions: '311064264.28'
+                      long_term_liabilities: '273787.76'
+                      short_term_liabilities: '84676830.1'
+                      short_term_receivables_usd: '102691745.70818684'
+                      short_term_receivables_eur: '96808364.443655303030'
+                      cash_and_equivalents_usd: '81639880.964339527875'
+                      cash_and_equivalents_eur: '76962596.117424242424'
+                      inventories_usd: '0.00000000000000000000'
+                      inventories_eur: '0.00000000000000000000'
+                      long_term_liabilities_usd: '68756.343545956806'
+                      long_term_liabilities_eur: '64817.178030303030'
+                      short_term_liabilities_usd: '21264899.573078854847'
+                      short_term_liabilities_eur: '20046598.035037878788'
+                      ebitda_margin: '9.98142622640532'
+                      roe: '46.62933841201824967100'
+                      current_ratio: '8.852455207342487'
+                      cash_ratio: '3.8391848822881247'
+                      liabilities_to_total_assets: '37.20419733754169566900'
+                      cash_to_total_assets: '0.3888171713868017'
+                      receivables_to_total_assets: '0.4890785437140791'
+                      short_term_prepayments: '15589308.15'
+                      short_term_prepayments_usd: '3914944.286790557509'
+                      short_term_prepayments_eur: '3690650.603693181818'
+                      called_up_share_capital: '16403320.0'
+                      called_up_share_capital_usd: '4119367.152184831743'
+                      called_up_share_capital_eur: '3883361.742424242424'
+                      own_shares: '0.0'
+                      own_shares_usd: '0.00000000000000000000'
+                      own_shares_eur: '0.00000000000000000000'
+                      reserves_liabilities: '148553462.68'
+                      reserves_liabilities_usd: '37306243.766951280763'
+                      reserves_liabilities_eur: '35168906.884469696970'
+                      passive_accruals: '77560183.74'
+                      passive_accruals_usd: '19477695.565042692115'
+                      passive_accruals_eur: '18361785.923295454545'
+                      revenue_goods_materials: '0.0'
+                      revenue_goods_materials_usd: '0.00000000000000000000'
+                      revenue_goods_materials_eur: '0.00000000000000000000'
+                      esf_extraction_status: ok
+                      esf_extraction_detail:
+                        at: '2026-05-25T10:48:45.597045+00:00'
+                        krs: '0000040605'
+                        code: ok
+                        parser_keys: 70
+                        sf_period_to: '2025-12-31'
+                        financial_document_id: 716a1faa-aec3-448b-84ec-262a83d907bd
+                      esf_extraction_at: '2026-05-25T10:48:45.820Z'
+                      fixed_assets_ppe_component_1: '35188294.6'
+                      fixed_assets_ppe_component_1_usd: '8836839.427423405324'
+                      fixed_assets_ppe_component_1_eur: '8330562.168560606061'
+                      fixed_assets_ppe_component_2: '6190463.56'
+                      fixed_assets_ppe_component_2_usd: '1554611.642390758413'
+                      fixed_assets_ppe_component_2_eur: '1465545.350378787879'
+                      subscribed_capital: '16403320.0'
+                      subscribed_capital_usd: '4119367.152184831743'
+                      subscribed_capital_eur: '3883361.742424242424'
+                      reserve_capital: '390857969.61'
+                      reserve_capital_usd: '98156195.281265695630'
+                      reserve_capital_eur: '92532663.259943181818'
+                      other_reserves: '0.0'
+                      other_reserves_usd: '0.00000000000000000000'
+                      other_reserves_eur: '0.00000000000000000000'
+                      equity_net_income: '244820652.82'
+                      equity_net_income_usd: '61481831.446509291813'
+                      equity_net_income_eur: '57959434.853219696970'
+                      liabilities_borrowings: null
+                      liabilities_borrowings_usd: null
+                      liabilities_borrowings_eur: null
+                      liabilities_supplies_and_services: null
+                      liabilities_supplies_and_services_usd: null
+                      liabilities_supplies_and_services_eur: null
+                      interest_expense: null
+                      interest_expense_usd: null
+                      interest_expense_eur: null
+                      interest_income: '0.0'
+                      interest_income_usd: '0.00000000000000000000'
+                      interest_income_eur: '0.00000000000000000000'
+                      esf_statement_lines:
+                        rzis:
+                          A: 2507081124.35
+                          B: 2277021438.55
+                          C: 230059685.8
+                          D: 852220.53
+                          E: 348577.43
+                          F: 230563328.9
+                          G: 19247341.41
+                          H: 4313488.72
+                          I: 245497181.59
+                          J: 676528.77
+                          K: 0
+                          L: 244820652.82
+                          A_I: 2507081124.35
+                          A_J: 2288543361.41
+                          B_I: 21685346.91
+                          B_V: 1490428051.68
+                          D_I: 51117.5
+                          E_I: 0
+                          G_I: 0
+                          G_V: 0
+                          H_I: 1109.67
+                          A_II: 0
+                          A_IV: 0
+                          B_II: 50140146.36
+                          B_IV: 155894.2
+                          B_VI: 386487669.54
+                          D_II: 0
+                          D_IV: 801103.03
+                          E_II: 0
+                          G_II: 19247341.41
+                          G_IV: 0
+                          H_II: 0
+                          H_IV: 4312379.05
+                          A_III: 0
+                          B_III: 289752513.99
+                          B_VII: 38371815.87
+                          D_III: 0
+                          E_III: 348577.43
+                          G_III: 0
+                          G_I_A: 0
+                          G_I_B: 0
+                          H_III: 0
+                          H_I_J: 0
+                          B_IV_1: 0
+                          B_VIII: 0
+                          B_VI_1: 274754070.88
+                          G_II_J: 0
+                          H_II_J: 0
+                          G_III_J: 0
+                          G_I_A_1: 0
+                          G_I_B_1: 0
+                        rzis_key_order:
+                        - A
+                        - A_J
+                        bilans:
+                          Aktywa: 836099920.28
+                          Pasywa: 836099920.28
+                          Aktywa_A: 86502074.72
+                          Aktywa_B: 749597845.56
+                          Aktywa_C: 0
+                          Aktywa_D: 0
+                          Pasywa_A: 525035656
+                          Pasywa_B: 311064264.28
+                          Aktywa_A_I: 4865399.57
+                          Aktywa_A_V: 39257160.38
+                          Aktywa_B_I: 0
+                          Pasywa_A_I: 16403320
+                          Pasywa_A_V: 261702.4
+                          Pasywa_B_I: 148553462.68
+                          Aktywa_A_II: 41378758.16
+                          Aktywa_A_IV: 1000756.61
+                          Aktywa_B_II: 408918531.41
+                          Aktywa_B_IV: 15589308.15
+                          Pasywa_A_II: 390857969.61
+                          Pasywa_A_IV: 0
+                          Pasywa_A_VI: 244820652.82
+                          Pasywa_B_II: 273787.76
+                          Pasywa_B_IV: 77560183.74
+                          Aktywa_A_III: 0
+                          Aktywa_A_I_1: 0
+                          Aktywa_A_I_2: 0
+                          Aktywa_A_I_3: 4865399.57
+                          Aktywa_A_I_4: 0
+                          Aktywa_A_V_1: 39221611.14
+                          Aktywa_A_V_2: 35549.24
+                          Aktywa_B_III: 325090006
+                          Aktywa_B_I_1: 0
+                          Aktywa_B_I_2: 0
+                          Aktywa_B_I_3: 0
+                          Aktywa_B_I_4: 0
+                          Aktywa_B_I_5: 0
+                          Pasywa_A_III: -307988.83
+                          Pasywa_A_VII: -127000000
+                          Pasywa_B_III: 84676830.1
+                          Pasywa_B_I_1: 39285.41
+                          Pasywa_B_I_2: 148514177.27
+                          Pasywa_B_I_3: 0
+                          Aktywa_A_II_1: 35188294.6
+                          Aktywa_A_II_2: 6190463.56
+                          Aktywa_A_II_3: 0
+                          Aktywa_A_IV_1: 0
+                          Aktywa_A_IV_2: 0
+                          Aktywa_A_IV_3: 1000756.61
+                          Aktywa_A_IV_4: 0
+                          Aktywa_B_II_1: 358801052.03
+                          Aktywa_B_II_2: 0
+                          Aktywa_B_II_3: 50117479.38
+                          Pasywa_A_II_1: 0
+                          Pasywa_A_IV_1: 0
+                          Pasywa_A_IV_2: 0
+                          Pasywa_B_II_1: 273787.76
+                          Pasywa_B_II_2: 0
+                          Pasywa_B_II_3: 0
+                          Pasywa_B_IV_1: 0
+                          Pasywa_B_IV_2: 77560183.74
+                          Aktywa_A_III_1: 0
+                          Aktywa_A_III_2: 0
+                          Aktywa_A_III_3: 0
+                          Aktywa_B_III_1: 325090006
+                          Aktywa_B_III_2: 0
+                          Pasywa_A_III_1: 0
+                          Pasywa_B_III_1: 16995267.04
+                          Pasywa_B_III_2: 0
+                          Pasywa_B_III_3: 60746802.51
+                          Pasywa_B_III_4: 6934760.55
+                          Pasywa_B_I_2_1: 6933075
+                          Pasywa_B_I_2_2: 141581102.27
+                          Pasywa_B_I_3_1: 0
+                          Pasywa_B_I_3_2: 0
+                          Aktywa_A_II_1_A: 0
+                          Aktywa_A_II_1_B: 18173976.97
+                          Aktywa_A_II_1_C: 5739937.12
+                          Aktywa_A_II_1_D: 0
+                          Aktywa_A_II_1_E: 11274380.51
+                          Aktywa_A_IV_3_A: 1000756.61
+                          Aktywa_A_IV_3_B: 0
+                          Aktywa_A_IV_3_C: 0
+                          Aktywa_B_II_1_A: 358801052.03
+                          Aktywa_B_II_1_B: 0
+                          Aktywa_B_II_2_A: 0
+                          Aktywa_B_II_2_B: 0
+                          Aktywa_B_II_3_A: 34003134.92
+                          Aktywa_B_II_3_B: 16048990.07
+                          Aktywa_B_II_3_C: 65354.39
+                          Aktywa_B_II_3_D: 0
+                          Pasywa_B_II_3_A: 0
+                          Pasywa_B_II_3_B: 0
+                          Pasywa_B_II_3_C: 0
+                          Pasywa_B_II_3_D: 0
+                          Pasywa_B_II_3_E: 0
+                          Pasywa_B_IV_2_1: 0
+                          Pasywa_B_IV_2_2: 77560183.74
+                          Aktywa_B_III_1_A: 1763133.59
+                          Aktywa_B_III_1_B: 0
+                          Aktywa_B_III_1_C: 323326872.41
+                          Pasywa_B_III_1_A: 16576026.04
+                          Pasywa_B_III_1_B: 419241
+                          Pasywa_B_III_2_A: 0
+                          Pasywa_B_III_2_B: 0
+                          Pasywa_B_III_3_A: 0
+                          Pasywa_B_III_3_B: 0
+                          Pasywa_B_III_3_C: 0
+                          Pasywa_B_III_3_D: 8805675.14
+                          Pasywa_B_III_3_E: 0
+                          Pasywa_B_III_3_F: 0
+                          Pasywa_B_III_3_G: 51119611.17
+                          Pasywa_B_III_3_H: 623640.78
+                          Pasywa_B_III_3_I: 197875.42
+                          Aktywa_A_IV_3_A_1: 0
+                          Aktywa_A_IV_3_A_2: 0
+                          Aktywa_A_IV_3_A_3: 0
+                          Aktywa_A_IV_3_A_4: 1000756.61
+                          Aktywa_A_IV_3_B_1: 0
+                          Aktywa_A_IV_3_B_2: 0
+                          Aktywa_A_IV_3_B_3: 0
+                          Aktywa_A_IV_3_B_4: 0
+                          Aktywa_A_IV_3_C_1: 0
+                          Aktywa_A_IV_3_C_2: 0
+                          Aktywa_A_IV_3_C_3: 0
+                          Aktywa_A_IV_3_C_4: 0
+                          Aktywa_B_II_1_A_1: 358801052.03
+                          Aktywa_B_II_1_A_2: 0
+                          Aktywa_B_II_2_A_1: 0
+                          Aktywa_B_II_2_A_2: 0
+                          Aktywa_B_II_3_A_1: 34003134.92
+                          Aktywa_B_II_3_A_2: 0
+                          Aktywa_B_III_1_A_1: 0
+                          Aktywa_B_III_1_A_2: 0
+                          Aktywa_B_III_1_A_3: 0
+                          Aktywa_B_III_1_A_4: 1763133.59
+                          Aktywa_B_III_1_B_1: 0
+                          Aktywa_B_III_1_B_2: 0
+                          Aktywa_B_III_1_B_3: 0
+                          Aktywa_B_III_1_B_4: 0
+                          Aktywa_B_III_1_C_1: 323326872.41
+                          Aktywa_B_III_1_C_2: 0
+                          Aktywa_B_III_1_C_3: 0
+                          Pasywa_B_III_1_A_1: 16576026.04
+                          Pasywa_B_III_1_A_2: 0
+                          Pasywa_B_III_2_A_1: 0
+                          Pasywa_B_III_2_A_2: 0
+                          Pasywa_B_III_3_D_1: 8805675.14
+                          Pasywa_B_III_3_D_2: 0
+                        bilans_key_order:
+                        - Aktywa
+                        - Aktywa_A
+                        statement_profile:
+                          bilans_form: pelny
+                          rzis_layout: ogolny
+                          rzis_variant: por
+                      short_term_investments: null
+                      long_term_investments: '1000756.61'
+                      financial_assets: null
+                      legal_title_assets: null
+                      retained_earnings: '261702.40'
+                      share_premium: null
+                      revaluation_surplus: null
+                      provisions: null
+                      long_term_liabilities_detailed: null
+                      intangible_assets: '4865399.57'
+                      tangible_assets_land: '0.00'
+                      tangible_assets_buildings: '18173976.97'
+                      tangible_assets_machinery: '5739937.12'
+                      tangible_assets_equipment: null
+                      tangible_assets_in_progress: '6190463.56'
+                      current_assets_receivables_trade: null
+                      current_assets_shares: null
+                      current_assets_cash_equivalents: null
+                      equity_share_capital: null
+                      equity_current_year_profit: null
+                      long_term_liabilities_loans: null
+                      long_term_liabilities_lease: null
+                      short_term_liabilities_trade: null
+                      short_term_liabilities_loans: '0.00'
+                      short_term_liabilities_payables: '8805675.14'
+                      short_term_liabilities_tax: '51119611.17'
+                      short_term_liabilities_salaries: '623640.78'
+                      short_term_investments_usd: null
+                      short_term_investments_eur: null
+                      long_term_investments_usd: '251320.09'
+                      long_term_investments_eur: '236921.55'
+                      retained_earnings_usd: '65721.35'
+                      retained_earnings_eur: '61956.06'
+                      financial_assets_usd: null
+                      financial_assets_eur: null
+                      legal_title_assets_usd: null
+                      legal_title_assets_eur: null
+                      share_premium_usd: null
+                      share_premium_eur: null
+                      revaluation_surplus_usd: null
+                      revaluation_surplus_eur: null
+                      provisions_usd: null
+                      provisions_eur: null
+                      long_term_liabilities_detailed_usd: null
+                      long_term_liabilities_detailed_eur: null
+                      intangible_assets_usd: '1221848.21'
+                      tangible_assets_machinery_usd: '1441470.90'
+                      tangible_assets_equipment_usd: null
+                      tangible_assets_in_progress_usd: '1554611.64'
+                      intangible_assets_eur: '1151846.49'
+                      tangible_assets_machinery_eur: '1358886.63'
+                      tangible_assets_equipment_eur: null
+                      tangible_assets_in_progress_eur: '1465545.35'
+                      social_security_liabilities: null
+                      social_security_liabilities_usd: null
+                      social_security_liabilities_eur: null
+                      environmental_liabilities: null
+                      environmental_liabilities_usd: null
+                      environmental_liabilities_eur: null
+                      long_term_liabilities_related: null
+                      long_term_liabilities_related_usd: null
+                      long_term_liabilities_related_eur: null
+                      special_funds: '6934760.55'
+                      special_funds_usd: '1741527.009040683074'
+                      special_funds_eur: '1641752.024147727273'
+                      short_term_liabilities_other: '197875.42'
+                      short_term_liabilities_other_usd: '49692.471120040181'
+                      short_term_liabilities_other_eur: '46845.506628787879'
+                      long_term_liabilities_other: '0.0'
+                      long_term_liabilities_other_usd: '0.00000000000000000000'
+                      long_term_liabilities_other_eur: '0.00000000000000000000'
+                      cash_other: '0.0'
+                      cash_other_usd: '0.00000000000000000000'
+                      cash_other_eur: '0.00000000000000000000'
+                      special_funds_repair_fund: null
+                      special_funds_repair_fund_usd: null
+                      special_funds_repair_fund_eur: null
+                      property_deficit: null
+                      property_deficit_usd: null
+                      property_deficit_eur: null
+                      contract_deposits: null
+                      contract_deposits_eur: null
+                      contract_deposits_usd: null
+                      contract_valuations: null
+                      contract_valuations_eur: null
+                      contract_valuations_usd: null
+                      other_financial_assets_current: null
+                      other_financial_assets_current_eur: null
+                      other_financial_assets_current_usd: null
+                      cost_selling: null
+                      cost_selling_eur: null
+                      cost_selling_usd: null
+                      cost_admin: null
+                      cost_admin_eur: null
+                      cost_admin_usd: null
+                      esf_consistency_warnings: []
+                      revenue_other_sales: null
+                      revenue_other_sales_usd: null
+                      revenue_other_sales_eur: null
+                      cost_goods_sold_total: null
+                      cost_goods_sold_total_usd: null
+                      cost_goods_sold_total_eur: null
+                      cost_statutory: null
+                      cost_statutory_usd: null
+                      cost_statutory_eur: null
+                      cost_commercial: null
+                      cost_commercial_usd: null
+                      cost_commercial_eur: null
+                      fee_commission_revenue: null
+                      fee_commission_expense: null
+                      fee_commission_revenue_usd: null
+                      fee_commission_revenue_eur: null
+                      fee_commission_expense_usd: null
+                      fee_commission_expense_eur: null
+                      equity_method_income: null
+                      equity_method_income_usd: null
+                      equity_method_income_eur: null
+                      estonian_cit_status: null
+                      estonian_cit_amount: null
+                      estonian_cit_labels: null
+                      estimated_value_nav: '525035656.0'
+                      estimated_value_nav_usd: '131852249.12104470'
+                      estimated_value_nav_eur: '124298214.01515152'
+                      estimated_value_ohlson: '1243505501.05263158'
+                      estimated_value_ohlson_usd: '312281642.65510587'
+                      estimated_value_ohlson_eur: '294390506.87799043'
+                      estimated_value_gordon: '1416214598.42105263'
+                      estimated_value_gordon_usd: '355654093.02387058'
+                      estimated_value_gordon_eur: '335278077.27771132'
+                      estimated_value_years_used: 3
+                      investment_property: '0.00'
+                      unavailable_reason: null
+                      unavailable_detail: null
+                      esf_correction: null
+                      debt_loans: '0.0'
+                      debt_securities: '0.0'
+                      debt_other_financial: '0.0'
+                      debt_related_long_term: '273787.76'
+                      financial_debt: '693028.76'
+                      financial_debt_eur: '164069.31'
+                      financial_debt_usd: '174040.37'
+                      trade_payables: '25381701.18'
+                      trade_payables_eur: '6008925.47'
+                      trade_payables_usd: '6374108.78'
+                      net_debt: '-322633843.65'
+                      net_debt_eur: '-76381118.29'
+                      net_debt_usd: '-81023064.70'
+                      net_debt_to_ebitda: '-1.28'
+                      debt_related_short_term: '419241.0'
+                      period_from_resolved: '2025-01-01'
+                      period_to_resolved: '2025-12-31'
+                      document_type_ui: Dokument RDF (rodzaj 18)
+                      document_name_ui: null
+                      consolidation_scope: standalone
+                      has_esf_xml: true
                       insights:
-                      - "Minimal cash position: At an operating scale of around PLN 216bn in revenue, the company holds just PLN 1.37bn in cash (0.6% of turnover). Day-to-day servicing of liabilities (PLN 41.0bn) therefore rests almost entirely on timely inventory turnover and collection of receivables from counterparties."
-                      - "Capital-intensive profile: Fixed assets make up 77% of total assets (PLN 152bn) – the predominance of fixed over current assets ties up capital long term and entails lower asset turnover than in capital-light models."
-                    "2023":
-                    - sf_period_from: "2023-01-01"
-                      sf_period_to: "2023-12-31"
-                      currency: PLN
-                      roa: 7.845846361165577
-                      asset_turnover: 1.4862592645867558
-                      revenue_operating: 389584000000
-                      revenue_total: 392637000000
-                      operating_costs_total: 362463000000
-                      profit_gross: 26365000000
-                      income_tax: null
-                      revenue_total_usd: 93438280859.57022
-                      revenue_total_eur: 86430615479.43999
-                      revenue_operating_usd: 92711915658.9751
-                      revenue_operating_eur: 85758485784.99783
-                      operating_costs_total_usd: 86223593016.49176
-                      operating_costs_total_eur: 79759037499.87363
-                      profit_net: 20727000000
-                      profit_net_usd: 4932533733.133433
-                      profit_net_eur: 4562604561.063662
-                      total_assets: 264178000000
-                      total_assets_usd: 62868089764.64149
-                      total_assets_eur: 58153121422.91098
-                      fixed_assets_eur: 37596856564.23351
-                      current_assets_eur: 20556264858.677467
-                      equity_eur: 33719292066.566875
-                      liabilities_and_provisions_eur: 24433829356.344105
+                      - 'Głęboka integracja wewnątrzgrupowa: Kapitał obrotowy opiera się w znacznej części na rozliczeniach z jednostkami powiązanymi – przypada na nie 88% należności krótkoterminowych (359 mln zł). Wskazuje to, że spółka…'
+                      - 'Rezerwa gotówkowa: Firma trzyma 325 mln zł środków pieniężnych, które pokrywają bieżące zobowiązania ponad 3-krotnie (84,7 mln zł), zapewniając bardzo silny bufor płynnościowy.'
+                      metric_summaries:
+                        ebitda:
+                        - W 2025 r. wynik EBITDA firmy Capgemini Polska wyniósł 252 mln PLN (+1,4% r/r, wobec 249 mln PLN w 2024 r.), co przełożyło się na marżę EBITDA na poziomie 10,0%.
+                        - W powyższej kwocie uwzględniono koszty amortyzacji w wysokości 21,7 mln PLN.
+                        equity:
+                        - W 2025 r. kapitał własny firmy Capgemini Polska wyniósł 525 mln PLN (-31,3% r/r, w porównaniu do 765 mln PLN w 2024 r.).
+                        - W jego strukturze kluczową rolę odegrał zysk z lat ubiegłych (262 tys. PLN), podczas gdy wpłacony kapitał podstawowy to 16,4 mln PLN.
+                        cost_wages:
+                        - W 2025 r. koszty wynagrodzeń w firmie Capgemini Polska wyniosły 1,49 mld PLN (+1,5% r/r, wobec 1,47 mld PLN w 2024 r.).
+                        - Wydatki te stanowiły 65,5% całkowitych kosztów operacyjnych podmiotu w analizowanym okresie.
+                        income_tax:
+                        - W 2025 r. podatek dochodowy obciążający wynik firmy Capgemini Polska wyniósł 677 tys. PLN (-93,3% r/r, wobec 10,2 mln PLN w 2024 r.).
+                        - Obciążenie to odpowiadało 0,3% zysku brutto (przed opodatkowaniem).
+                        profit_net:
+                        - W 2025 r. zysk netto firmy Capgemini Polska wyniósł 245 mln PLN (-7,6% r/r, wobec 265 mln PLN zysku w 2024 r.), notując marżę netto na poziomie 9,7%.
+                        - Na poziomie działalności podstawowej zysk ze sprzedaży wyniósł 230 mln PLN (+2,0% r/r, wobec 226 mln PLN zysku w 2024 r.).
+                        total_assets:
+                        - Na koniec 2025 r. całkowita wartość aktywów firmy Capgemini Polska wyniosła 836 mln PLN (-22,0% r/r, wobec 1,07 mld PLN w 2024 r.).
+                        - W strukturze majątku dominowały aktywa obrotowe na poziomie 750 mln PLN, podczas gdy wartość aktywów trwałych wyniosła 86,5 mln PLN.
+                        revenue_total:
+                        - W 2025 r. przychody firmy Capgemini Polska wyniosły 2,53 mld PLN (+0,7% r/r, wobec 2,51 mld PLN w 2024 r.).
+                        - Przychody ze sprzedaży wyniosły 2,51 mld PLN (99,2% całości). Pozostałe wpływy (operacyjne i finansowe) to 20,1 mln PLN.
+                        cost_amortization:
+                        - W 2025 r. koszty amortyzacji w firmie Capgemini Polska wyniosły 21,7 mln PLN (-6,3% r/r, wobec 23,2 mln PLN w 2024 r.).
+                        - Stanowiły one 1,0% całkowitych kosztów operacyjnych podmiotu.
+                        cash_and_equivalents:
+                        - Na koniec 2025 r. wartość środków pieniężnych firmy Capgemini Polska wyniosła 325 mln PLN (-37,7% r/r, wobec 522 mln PLN w 2024 r.).
+                        - Stanowiły one 43,4% aktywów obrotowych podmiotu.
+                        cost_materials_energy:
+                        - W 2025 r. koszty zużycia materiałów i energii w firmie Capgemini Polska wyniosły 50,1 mln PLN (+18,5% r/r, wobec 42,3 mln PLN w 2024 r.).
+                        - Stanowiły one 2,2% całkowitych kosztów operacyjnych podmiotu.
+                        operating_costs_total:
+                        - W 2025 r. koszty operacyjne firmy Capgemini Polska wyniosły 2,28 mld PLN (+1,1% r/r, wobec 2,25 mld PLN w 2024 r.).
+                        - Największą składową były wynagrodzenia na poziomie 1,49 mld PLN (65,5% całości).
+                        cost_external_services:
+                        - W 2025 r. wydatki na usługi obce w firmie Capgemini Polska ukształtowały się na poziomie 290 mln PLN (-2,2% r/r, wobec 296 mln PLN w 2024 r.).
+                        - Obciążenia z tego tytułu odpowiadały za 12,7% łącznych kosztów operacyjnych podmiotu.
+                        cost_social_security_other:
+                        - W 2025 r. koszty ubezpieczeń społecznych i innych świadczeń w firmie Capgemini Polska wyniosły 386 mln PLN (+3,0% r/r, wobec 375 mln PLN w 2024 r.).
+                        - Wydatki te stanowiły 17,0% całkowitych kosztów operacyjnych podmiotu.
+                        liabilities_and_provisions:
+                        - Na koniec 2025 r. łączne zobowiązania firmy Capgemini Polska wzrosły do 85,0 mln PLN (+9,7% r/r, wobec 77,4 mln PLN w 2024 r.). Przekłada się to na wskaźnik zadłużenia aktywów rzędu 10,2%.
+                        - Większość zadłużenia stanowiły zobowiązania krótkoterminowe na poziomie 84,7 mln PLN, podczas gdy zobowiązania długoterminowe wyniosły 274 tys. PLN.
+                notes:
+                  period_from: '2025-01-01'
+                  period_to: '2025-12-31'
+                  tax:
+                    profit_gross: 245497181.59
+                    exempt_income: 7201496.26
+                    non_taxable_income: -6565087.55
+                    prior_years_income: 0
+                    nondeductible_costs: 27795798.04
+                    deferred_costs: -15630739.02
+                    prior_years_costs: 2271643775.82
+                    loss_deducted: 0
+                    other_changes: 0
+                    base: 258298649.32
+                    income_tax: 49076743
+                  employees_avg: 11357
+                  employees_avg_prev: 11371
+                  employees_unit: osoby
+                  parent:
+                    name: CAPGEMINI SE
+                    krs: null
+                    country: FR
+                  ultimate_parent:
+                    name: CAPGEMINI SE
+                    krs: null
+                    country: FR
+                  related_parties: []
+                  shareholdings: []
+                  contingent_liabilities_total: null
+                  guarantees_given_total: null
+                  contingent_items: []
+                  profit_distribution: dywidenda
+                  dividend_amount: 127000000
+                  retained_amount: null
+                  profit_distribution_note: null
+                  going_concern_risk: false
+                  going_concern_note: null
+                  subsequent_events_material: null
+                  subsequent_events_note: null
+                  has_litigation: null
+                  litigation_note: null
+                  revenue_domestic: 112860018.54
+                  revenue_export: 2394221105.81
+                  revenue_export_share: 95.5
+                  revenue_segments: []
+                  revenue_top_segment_share: null
+                  auditor: null
+                  auditor_fee_audit: null
+                  auditor_fee_total: null
+                  lease_commitments: null
+                  subsidies_received: null
+                  subsidies_note: null
+                  management_remuneration: null
+                  supervisory_remuneration: null
+                  deferred_tax_asset: 39178388.62
+                  deferred_tax_liability: null
+                  shareholders:
+                  - name: CAPGEMINI SE
+                    krs: null
+                    share_pct: 100
+                  loans: []
+                  loans_total: null
+                  liabilities_over_5y: null
+                  capex_incurred: 10800000
+                  capex_planned: 8900000
+                  capex_environment: 288000
+                  receivables_write_downs: null
+                  rd_costs: 331000000
+                  restructuring_note: null
+                  currency: PLN
         '404':
           $ref: '#/components/responses/NotFound'
         '400':
@@ -3477,7 +4242,7 @@ paths:
         schema:
           type: string
         description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
-        example: '0000032924'
+        example: '0000788644'
       responses:
         '200':
           headers:
@@ -3493,6 +4258,39 @@ paths:
               schema:
                 type: object
                 additionalProperties: true
+              example:
+                krs: '0000788644'
+                registry_number: '0000788644'
+                nip: '5512640426'
+                grant_applications:
+                - application_no: FENG.01.01-IP.01-A1O8/26
+                  programme: FENG
+                  measure: FENG.01.01
+                  project_title: System profilowania surowca ogórkowego oraz adaptacyjnego sterowania procesem kiszenia i konserwowania dla stabilizacji jakości produktu
+                  status: not_selected
+                  status_text: Niewybrany do dofinansowania
+                  status_on: '2026-12-08'
+                  total_cost: 7606488.41
+                  eligible_cost: 7238638.29
+                  requested_amount: 4383074.31
+                  recommended_amount: null
+                  source_url: https://www.gov.pl/attachment/9240eaa5-a3ba-4827-8567-76100aeb70b9
+                  contract_signed: false
+                - application_no: FENG.01.01-IP.01-A1NI/26
+                  programme: FENG
+                  measure: FENG.01.01
+                  project_title: Selektywne prowadzenie procesu produkcji makaronu z zastosowaniem modeli AI/ML reagujących na zmienność składu surowca i parametrów procesu.
+                  status: selected
+                  status_text: Wybrany do dofinansowania
+                  status_on: '2026-12-08'
+                  total_cost: 7682215.62
+                  eligible_cost: 7478123.89
+                  requested_amount: 4845073.04
+                  recommended_amount: 4845073.04
+                  source_url: https://www.gov.pl/attachment/9240eaa5-a3ba-4827-8567-76100aeb70b9
+                  contract_signed: false
+                note: 'status: selected = selected for funding, stage2 = advanced to stage II of evaluation, positive = evaluated positively (decision pending), not_selected = positive but no funds left (reserve list), negative = evaluated…'
+                source: 'Listy wyników naborów publikowane przez instytucje (NCBR, NFOŚiGW i inne, gov.pl); umowy: lista projektów FE 2021–2027'
   /companies/krs/{krs}/public-benefit:
     get:
       tags:
@@ -4954,6 +5752,54 @@ paths:
       - $ref: '#/components/parameters/CompanyFilterPrimaryOnly'
       - $ref: '#/components/parameters/CompanyFilterHasEmail'
       - $ref: '#/components/parameters/CompanyFilterHasWebsite'
+      - $ref: '#/components/parameters/CompanyFilterHasPhone'
+      - $ref: '#/components/parameters/CompanyFilterEmployeesMin'
+      - $ref: '#/components/parameters/CompanyFilterEmployeesMax'
+      - $ref: '#/components/parameters/CompanyFilterRevenueGrowthMin'
+      - $ref: '#/components/parameters/CompanyFilterRevenueGrowthMax'
+      - $ref: '#/components/parameters/CompanyFilterRoeMin'
+      - $ref: '#/components/parameters/CompanyFilterRoeMax'
+      - $ref: '#/components/parameters/CompanyFilterCurrentRatioMin'
+      - $ref: '#/components/parameters/CompanyFilterCurrentRatioMax'
+      - $ref: '#/components/parameters/CompanyFilterDebtRatioMin'
+      - $ref: '#/components/parameters/CompanyFilterDebtRatioMax'
+      - $ref: '#/components/parameters/CompanyFilterEstonianCit'
+      - $ref: '#/components/parameters/CompanyFilterVatStatus'
+      - $ref: '#/components/parameters/CompanyFilterHasLogo'
+      - $ref: '#/components/parameters/CompanyFilterBoardMin'
+      - $ref: '#/components/parameters/CompanyFilterBoardMax'
+      - $ref: '#/components/parameters/CompanyFilterSupervisoryBoard'
+      - $ref: '#/components/parameters/CompanyFilterProkura'
+      - $ref: '#/components/parameters/CompanyFilterOwnershipStructure'
+      - $ref: '#/components/parameters/CompanyFilterFamilyBusiness'
+      - $ref: '#/components/parameters/CompanyFilterNaics'
+      - $ref: '#/components/parameters/CompanyFilterService'
+      - $ref: '#/components/parameters/CompanyFilterPublicTenders'
+      - $ref: '#/components/parameters/CompanyFilterTendersValueMin'
+      - $ref: '#/components/parameters/CompanyFilterTendersValueMax'
+      - $ref: '#/components/parameters/CompanyFilterEuFunds'
+      - $ref: '#/components/parameters/CompanyFilterEuValueMin'
+      - $ref: '#/components/parameters/CompanyFilterEuValueMax'
+      - $ref: '#/components/parameters/CompanyFilterPublicAid'
+      - $ref: '#/components/parameters/CompanyFilterAidValueMin'
+      - $ref: '#/components/parameters/CompanyFilterAidValueMax'
+      - $ref: '#/components/parameters/CompanyFilterNfz'
+      - $ref: '#/components/parameters/CompanyFilterNfzValueMin'
+      - $ref: '#/components/parameters/CompanyFilterNfzValueMax'
+      - $ref: '#/components/parameters/CompanyFilterGpw'
+      - $ref: '#/components/parameters/CompanyFilterGpwCapMin'
+      - $ref: '#/components/parameters/CompanyFilterGpwCapMax'
+      - $ref: '#/components/parameters/CompanyFilterKrz'
+      - $ref: '#/components/parameters/CompanyFilterLiquidation'
+      - $ref: '#/components/parameters/CompanyFilterSanctions'
+      - $ref: '#/components/parameters/CompanyFilterFilingsOverdue'
+      - $ref: '#/components/parameters/CompanyFilterFilingsLate'
+      - $ref: '#/components/parameters/CompanyFilterAudited'
+      - $ref: '#/components/parameters/CompanyFilterEcommerce'
+      - $ref: '#/components/parameters/CompanyFilterWebTech'
+      - $ref: '#/components/parameters/CompanyFilterOfferCpv'
+      - $ref: '#/components/parameters/CompanyFilterEmailStatus'
+      - $ref: '#/components/parameters/CompanyFilterWebsiteStatus'
       - $ref: '#/components/parameters/CompanyFilterStatusActive'
       - $ref: '#/components/parameters/CompanyFilterRevenueMin'
       - $ref: '#/components/parameters/CompanyFilterRevenueMax'
@@ -5954,6 +6800,7 @@ paths:
         required: true
         schema:
           type: string
+        example: '5223233873'
         description: 10-digit NIP (non-digits are stripped).
       responses:
         '200':
@@ -6032,6 +6879,7 @@ paths:
         required: true
         schema:
           type: string
+        example: '7122620960'
         description: 10-digit NIP (non-digits are stripped).
       - name: lang
         in: query
@@ -6974,6 +7822,1528 @@ paths:
                 resetsAtUtc: '2026-11-27T10:35:13.734189+00:00'
         '401':
           $ref: '#/components/responses/Unauthorized'
+  /companies/krs/{krs}/rankings:
+    get:
+      tags:
+      - Financials
+      summary: Company rankings
+      description: 'Positions of the company in revenue and profit rankings for its industry (PKD), city, voivodeship and Poland, by year, plus the peer benchmark. Same data as MCP `get_company_rankings`. One request = one API call from the monthly quota.'
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: '0000040605'
+      - name: scope_type
+        in: query
+        required: false
+        schema:
+          type: string
+        description: 'Only one scope: pkd, city, voivodeship or country.'
+      - name: currency
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - PLN
+          - EUR
+          - USD
+        description: 'Amounts currency.'
+      - name: lang
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - pl
+          - en
+          - de
+        description: 'Language of text fields.'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Rankings and benchmark.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                entity_id: a864f84e-f2fe-405a-b1c9-7dd9c2f48ffa
+                company_name: Capgemini Polska
+                registry_number: '0000040605'
+                rankings:
+                - entity_id: a864f84e-f2fe-405a-b1c9-7dd9c2f48ffa
+                  registry_number: '0000040605'
+                  company_name: CAPGEMINI POLSKA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ
+                  scope_type: country
+                  scope_key: PL
+                  revenue_total: 2527180686.29
+                  revenue_total_eur: 598290882.17
+                  revenue_total_usd: 634651101.53
+                  period_to: '2025-12-31'
+                  rank_position: 311
+                  total_in_scope: 497651
+                  top_percent: 0.06
+                  updated_at: '2026-12-17T03:30:01.706045+00:00'
+                - entity_id: a864f84e-f2fe-405a-b1c9-7dd9c2f48ffa
+                  registry_number: '0000040605'
+                  company_name: CAPGEMINI POLSKA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ
+                  scope_type: pkd_division
+                  scope_key: '62'
+                  revenue_total: 2527180686.29
+                  revenue_total_eur: 598290882.17
+                  revenue_total_usd: 634651101.53
+                  period_to: '2025-12-31'
+                  rank_position: 1
+                  total_in_scope: 3026
+                  top_percent: 0.03
+                  updated_at: '2026-12-17T03:30:01.706045+00:00'
+                benchmark:
+                  currency: PLN
+                  company:
+                    registry_number: '0000040605'
+                    primary_pkd: 62.20.B
+                    region: Mazowieckie
+                    period_to: '2025-12-31'
+                    revenue_total: 2527180686.29
+                    profit_net: 244820652.82
+                    total_assets: 836099920.28
+                    operating_costs_total: 2277021438.55
+                  scopes:
+                  - scope_type: pkd_full
+                    scope_key: 62.20.B
+                    label: Pozostała działalność związana z doradztwem w zakresie informatyki oraz zarządzaniem urządzeniami informatycznymi
+                    rank_position: 1
+                    total_in_scope: 420
+                    top_percent: 0.24
+                    period_to: '2025-12-31'
+                    ranking_path: /rankings/industries/62-20-b
+                    label_natural: doradztwa informatycznego
+                    label_natural_nom: Doradztwo informatyczne
+                  - scope_type: pkd_division
+                    scope_key: '62'
+                    label: Działalność związana z oprogramowaniem, doradztwem w zakresie informatyki i działalności powiązane
+                    rank_position: 1
+                    total_in_scope: 2646
+                    top_percent: 0.04
+                    period_to: '2025-12-31'
+                    ranking_path: /rankings/industries/division-62
+                    label_natural: informatycznej
+                    label_natural_nom: Usługi informatyczne
+                  peers:
+                    city::warszawa:
+                      label: Warszawa
+                      metrics:
+                        operating_costs_total:
+                          n_companies: 107483
+                          median: 465014.82
+                          mean: 17917282.53
+                          winsor_mean: 5599539.05
+                          p25: 71163.96
+                          p75: 2747635.02
+                          p90: 12401412.52
+                        profit_net:
+                          n_companies: 108472
+                          median: 5827.85
+                          mean: 1269151.16
+                          winsor_mean: 327949.71
+                          p25: -36212.8
+                          p75: 170328.78
+                          p90: 1051832.34
+                        revenue_total:
+                          n_companies: 108480
+                          median: 557487.85
+                          mean: 21555324.28
+                          winsor_mean: 6751609.95
+                          p25: 69755.8
+                          p75: 3340369.26
+                          p90: 15157731.03
+                        total_assets:
+                          n_companies: 107123
+                          median: 624508.02
+                          mean: 50119239.72
+                          winsor_mean: 9581590.69
+                          p25: 98388.44
+                          p75: 3650958.02
+                          p90: 20569081.19
+                    country::PL:
+                      label: Polska
+                      metrics:
+                        operating_costs_total:
+                          n_companies: 493503
+                          median: 599105.08
+                          mean: 15713640.7
+                          winsor_mean: 5995818.59
+                          p25: 97384.09
+                          p75: 3400676.92
+                          p90: 14717829.91
+                        profit_net:
+                          n_companies: 497631
+                          median: 15086.98
+                          mean: 761761.9
+                          winsor_mean: 344205.61
+                          p25: -19138.95
+                          p75: 210507.23
+                          p90: 1075205.88
+                        revenue_total:
+                          n_companies: 497651
+                          median: 701177.3
+                          mean: 17599528.3
+                          winsor_mean: 6777639.21
+                          p25: 105760.26
+                          p75: 3957191.67
+                          p90: 16772736.05
+                        total_assets:
+                          n_companies: 492415
+                          median: 654941.08
+                          mean: 23465146.14
+                          winsor_mean: 6550623.6
+                          p25: 110802.21
+                          p75: 3420633.95
+                          p90: 15085855.46
+                    pkd_division::62:
+                      label: Działalność związana z oprogramowaniem, doradztwem w zakresie informatyki i działalności powiązane
+                      metrics:
+                        operating_costs_total:
+                          n_companies: 3010
+                          median: 525276.95
+                          mean: 14090202.37
+                          winsor_mean: 7912695.46
+                          p25: 81234.4
+                          p75: 4098619.09
+                          p90: 19145256.11
+                        profit_net:
+                          n_companies: 3026
+                          median: 20305.06
+                          mean: 1505761.75
+                          winsor_mean: 563730.44
+                          p25: -10357.24
+                          p75: 275021.03
+                          p90: 1589865.3
+                        revenue_total:
+                          n_companies: 3026
+                          median: 569706.56
+                          mean: 16018882.27
+                          winsor_mean: 8756321.55
+                          p25: 89229.0
+                          p75: 4616439.83
+                          p90: 21775395.59
+                        total_assets:
+                          n_companies: 3024
+                          median: 347707.33
+                          mean: 12167321.02
+                          winsor_mean: 4923202.22
+                          p25: 57301.07
+                          p75: 2751112.07
+                          p90: 12584368.76
+                    pkd_full::62:
+                      label: Działalność związana z oprogramowaniem, doradztwem w zakresie informatyki i działalności powiązane
+                      metrics:
+                        operating_costs_total:
+                          n_companies: 26
+                          median: 277700.43
+                          mean: 2173450.84
+                          winsor_mean: 2017860.86
+                          p25: 56925.61
+                          p75: 2158490.43
+                          p90: 7073528.97
+                        profit_net:
+                          n_companies: 26
+                          median: 2439.85
+                          mean: 67906.7
+                          winsor_mean: 62647.44
+                          p25: -2467.27
+                          p75: 74829.9
+                          p90: 195545.74
+                        revenue_total:
+                          n_companies: 26
+                          median: 295608.12
+                          mean: 2294040.61
+                          winsor_mean: 2140835.15
+                          p25: 68309.29
+                          p75: 2207848.4
+                          p90: 7755556.25
+                        total_assets:
+                          n_companies: 26
+                          median: 209947.2
+                          mean: 1017005.96
+                          winsor_mean: 997405.88
+                          p25: 55687.2
+                          p75: 853094.03
+                          p90: 3163678.85
+                    pkd_full::62.20.B:
+                      label: Pozostała działalność związana z doradztwem w zakresie informatyki oraz zarządzaniem urządzeniami informatycznymi
+                      metrics:
+                        operating_costs_total:
+                          n_companies: 475
+                          median: 475065.53
+                          mean: 15955527.12
+                          winsor_mean: 7182676.33
+                          p25: 86624.23
+                          p75: 3375998.79
+                          p90: 18182357.95
+                        profit_net:
+                          n_companies: 476
+                          median: 32868.93
+                          mean: 1182956.22
+                          winsor_mean: 438907.57
+                          p25: -1819.65
+                          p75: 256380.22
+                          p90: 1284006.56
+                        revenue_total:
+                          n_companies: 476
+                          median: 567081.76
+                          mean: 17538321.46
+                          winsor_mean: 7809621.31
+                          p25: 119235.71
+                          p75: 3859431.19
+                          p90: 19348056.15
+                        total_assets:
+                          n_companies: 475
+                          median: 307621.4
+                          mean: 8207317.12
+                          winsor_mean: 3862508.45
+                          p25: 72494.7
+                          p75: 1855976.82
+                          p90: 10215136.85
+                    pkd_section::K:
+                      label: Działalność usługowa w zakresie telekomunikacji, programowania komputerowego, doradztwa, infrastruktury obliczeniowej oraz pozostała działalność usługowa w zakresie informacji
+                      metrics:
+                        operating_costs_total:
+                          n_companies: 3536
+                          median: 551470.9
+                          mean: 20848062.31
+                          winsor_mean: 8673738.64
+                          p25: 82038.25
+                          p75: 4158135.99
+                          p90: 19476461.91
+                        profit_net:
+                          n_companies: 3554
+                          median: 20374.74
+                          mean: 2152096.83
+                          winsor_mean: 598283.39
+                          p25: -11594.86
+                          p75: 287105.98
+                          p90: 1661612.04
+                        revenue_total:
+                          n_companies: 3554
+                          median: 614621.9
+                          mean: 24552616.45
+                          winsor_mean: 9686525.4
+                          p25: 88714.91
+                          p75: 4733319.22
+                          p90: 22230339.25
+                        total_assets:
+                          n_companies: 3552
+                          median: 386958.72
+                          mean: 31824367.11
+                          winsor_mean: 5791831.44
+                          p25: 58172.75
+                          p75: 3019048.98
+                          p90: 14344006.96
+                    region::Mazowieckie:
+                      label: Mazowieckie
+                      metrics:
+                        operating_costs_total:
+                          n_companies: 141352
+                          median: 524119.59
+                          mean: 18675099.2
+                          winsor_mean: 5957271.35
+                          p25: 82666.35
+                          p75: 3007810.08
+                          p90: 13626282.28
+                        profit_net:
+                          n_companies: 142581
+                          median: 9745.02
+                          mean: 1128567.87
+                          winsor_mean: 357133.1
+                          p25: -29009.6
+                          p75: 187390.11
+                          p90: 1107854.01
+                        revenue_total:
+                          n_companies: 142593
+                          median: 623177.66
+                          mean: 21907609.62
+                          winsor_mean: 7003131.98
+                          p25: 86501.41
+                          p75: 3587896.98
+                          p90: 16309196.63
+                        total_assets:
+                          n_companies: 140997
+                          median: 650151.22
+                          mean: 43362057.29
+                          winsor_mean: 8775772.62
+                          p25: 106195.42
+                          p75: 3612004.82
+                          p90: 18948683.22
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /financial-stats:
+    get:
+      tags:
+      - Statistics
+      summary: Financial benchmarks
+      description: 'Industry and regional benchmarks from financial statements (median, mean, percentiles, number of companies) per dimension: PKD section/division/class, voivodeship, county and NAICS niche. Same data as MCP `get_financial_stats`. One request = one API call from the monthly quota.'
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: dimension_type
+        in: query
+        required: false
+        schema:
+          type: string
+        description: 'Dimension: pkd_section, pkd_division, pkd_class, pkd_full, region (voivodeship), county, naics_sector, naics_subsector, naics_group, naics_code.'
+      - name: dimension_key
+        in: query
+        required: false
+        schema:
+          type: string
+        description: 'Dimension value (prefix match), e.g. 62 for pkd_division, Mazowieckie for region, 541511 for naics_code.'
+      - name: metric
+        in: query
+        required: false
+        schema:
+          type: string
+        description: 'Metric: revenue_total, profit_net, total_assets or operating_costs_total.'
+      - name: currency
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - PLN
+          - EUR
+          - USD
+        description: 'Amounts currency.'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Benchmarks (up to 50 rows).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                stats:
+                - dimension_type: pkd_division
+                  dimension_key: '62'
+                  dimension_label: Działalność związana z oprogramowaniem, doradztwem w zakresie informatyki i działalności powiązane
+                  metric: revenue_total
+                  currency: PLN
+                  n_companies: 3026
+                  total: 48473137743.08
+                  mean: 16018882.27
+                  winsor_mean: 8756321.55
+                  median: 569706.56
+                  p25: 89229.0
+                  p75: 4616439.83
+                  p90: 21775395.59
+                  min_val: 0.01
+                  max_val: 2527180686.29
+                  updated_at: '2026-12-17T03:30:01.706045+00:00'
+                returned_count: 1
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/public-aid:
+    get:
+      tags:
+      - Registers
+      summary: Public aid (SUDOP) (by NIP)
+      description: 'Public aid received, from SUDOP. Same data as MCP `get_company_public_aid`. Works for sole proprietorships (CEIDG) and any company by NIP. One request = one API call from the monthly quota.'
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP (sole proprietorship from CEIDG, or any company).
+        example: '1130000453'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Public aid (SUDOP).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '1130000453'
+                registry_number: null
+                sudop:
+                  checked_at: '2026-08-06T12:46:57.285Z'
+                  has_aid: true
+                  cases_count: 4
+                  total_nominal_pln: 23742.16
+                  total_gross_pln: 23742.16
+                  total_nominal_usd: 6088.05
+                  total_gross_usd: 6088.05
+                  total_nominal_eur: 5341.56
+                  total_gross_eur: 5301.83
+                  beneficiary_name: MARPOL
+                  source_url: https://sudop.uokik.gov.pl
+                  cases:
+                  - content_hash: f849a0fddd5a4929e6f18e96e45a60a8c6c5ab55
+                    granted_at: '2020-06-26'
+                    grantor_nip: '5252248481'
+                    grantor_name: Prezydent Miasta Stołecznego Warszawy
+                    grantor_krs: null
+                    grantor_ceidg: false
+                    measure_number: SA.56922(2020/N)
+                    measure_name: Polskie środki antykryzysowe - COVID-19 - dopłaty do wynagrodzeń, ulgi podatkowe i w zakresie składek na ubezpieczenia społeczne oraz inne środki
+                    measure_name_i18n:
+                      en: Polish anti-crisis measures - COVID-19 - wage subsidies, tax relief and relief on social security contributions, and other measures
+                      de: Polnische Krisenmaßnahmen - COVID-19 - Lohnzuschüsse, Steuererleichterungen und Erleichterungen bei Sozialversicherungsbeiträgen sowie weitere Maßnahmen
+                    legal_basis_i18n:
+                      en: Act of 2 March 2020 on specific solutions related to the prevention, counteraction and combating of COVID-19, other infectious diseases and crisis situations caused by them
+                      de: Gesetz vom 2. März 2020 über besondere Lösungen im Zusammenhang mit der Prävention, Bekämpfung und Eindämmung von COVID-19, anderen Infektionskrankheiten sowie dadurch verursachten Krisensituationen
+                    sector_name_i18n:
+                      en: Tyre retreading
+                      de: Runderneuerung von Reifen
+                    purpose_code: a18.1
+                    purpose_name: pomoc rekompensująca negatywne konsekwencje ekonomiczne związane z COVID-19, udzielana w ramach limitu 800 000 euro na przedsiębiorcę
+                    form_code: C1.4
+                    form_name: pożyczki warunkowo umorzone
+                    sector_code: '25.12'
+                    sector_name: Produkcja metalowych elementów stolarki budowlanej
+                    municipality_code: '1465148'
+                    municipality_name: WAWER
+                    beneficiary_size_code: '0'
+                    beneficiary_size_name: mikroprzedsiębiorca
+                    legal_basis_2a_code: '2.33'
+                    legal_basis_2a_name: ustawa z dnia 2 marca 2020 r. o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych
+                    legal_basis_2c: Art. 15zzd
+                    act_symbol: 2020 №1
+                    sector_pkd_slug: '25-12'
+                    source_url: https://sudop.uokik.gov.pl/search/aidBeneficiary
+                    nominal_pln: 5000
+                    gross_pln: 5000
+                    gross_eur: 1120.67
+                    nominal_usd: 1282.12
+                    gross_usd: 1282.12
+                    nominal_eur: 1124.91
+                  - content_hash: 92bf8261819c08576db29cd76dd64bc1b23c4426
+                    granted_at: '2020-06-20'
+                    grantor_nip: '5213017228'
+                    grantor_name: Prezes Zakładu Ubezpieczeń Społecznych
+                    grantor_krs: null
+                    grantor_ceidg: false
+                    measure_number: SA.56922(2020/N)
+                    measure_name: Polskie środki antykryzysowe - COVID-19 - dopłaty do wynagrodzeń, ulgi podatkowe i w zakresie składek na ubezpieczenia społeczne oraz inne środki
+                    measure_name_i18n:
+                      en: Polish anti-crisis measures - COVID-19 - wage subsidies, tax relief and relief on social security contributions, and other measures
+                      de: Polnische Krisenmaßnahmen - COVID-19 - Lohnzuschüsse, Steuererleichterungen und Erleichterungen bei Sozialversicherungsbeiträgen sowie weitere Maßnahmen
+                    legal_basis_i18n:
+                      en: Act of 2 March 2020 on specific solutions related to the prevention, counteraction and combating of COVID-19, other infectious diseases and crisis situations caused by them
+                      de: Gesetz vom 2. März 2020 über besondere Lösungen im Zusammenhang mit der Prävention, Bekämpfung und Eindämmung von COVID-19, anderen Infektionskrankheiten sowie dadurch verursachten Krisensituationen
+                    sector_name_i18n:
+                      en: Tyre retreading
+                      de: Runderneuerung von Reifen
+                    purpose_code: a18.1
+                    purpose_name: pomoc rekompensująca negatywne konsekwencje ekonomiczne związane z COVID-19, udzielana w ramach limitu 800 tys. euro / 1,8 mln euro na przedsiębiorcę
+                    form_code: A2.5
+                    form_name: zwolnienie z opłaty
+                    sector_code: '25.12'
+                    sector_name: Produkcja metalowych elementów stolarki budowlanej
+                    municipality_code: '1465011'
+                    municipality_name: M.ST.WARSZAWA
+                    beneficiary_size_code: '0'
+                    beneficiary_size_name: mikroprzedsiębiorstwo
+                    legal_basis_2a_code: '2.33'
+                    legal_basis_2a_name: ustawa z dnia 2 marca 2020 r. o szczególnych rozwiązaniach związanych z zapobieganiem, przeciwdziałaniem i zwalczaniem COVID-19, innych chorób zakaźnych oraz wywołanych nimi sytuacji kryzysowych
+                    legal_basis_2c: art. 31zo
+                    act_symbol: 2020/6/3387189
+                    sector_pkd_slug: '25-12'
+                    source_url: https://sudop.uokik.gov.pl/search/aidBeneficiary
+                    nominal_pln: 6445.64
+                    gross_pln: 6445.64
+                    gross_eur: 1446.09
+                    nominal_usd: 1652.81
+                    gross_usd: 1652.81
+                    nominal_eur: 1450.15
+                cases_list:
+                  returned: 4
+                  total: 4
+                  truncated: false
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/eu-funds:
+    get:
+      tags:
+      - Registers
+      summary: EU funds (by NIP)
+      description: 'EU funds projects where the business is the beneficiary. Same data as MCP `get_company_eu_funds`. Works for sole proprietorships (CEIDG) and any company by NIP. One request = one API call from the monthly quota.'
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP (sole proprietorship from CEIDG, or any company).
+        example: '6321876963'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: EU funds.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '6321876963'
+                registry_number: null
+                fe:
+                  checked_at: '2026-08-31T12:54:07.477Z'
+                  projects_count: 27
+                  total_eu_pln: 48529441.41
+                  total_project_pln: 56580834.01
+                  total_eu_usd: 12422390.79
+                  total_eu_eur: 11162715.48
+                  first_start_date: '2017-02-01'
+                  last_end_date: '2027-08-31'
+                  source_url: https://funduszeuropejskie.gov.pl/raporty-i-analizy/lista-projektow-realizowanych-z-funduszy-europejskich-w-polsce-w-latach-2021-2027/
+                  source_as_of: '2026-08-03'
+                  projects:
+                  - content_hash: 2a25e198c1aba5d4ac49aed598f2c017b882ec7d69de5eccf81faa7c80963ada
+                    period: '2021-2027'
+                    contract_number: FESL.10.19-IP.02-0C97/24
+                    project_name: Przepis na Nową Karierę
+                    project_name_i18n:
+                      en: Recipe for a new career
+                      de: Rezept für eine neue Karriere
+                    programme_i18n:
+                      en: European Funds for Śląskie 2021-2027
+                      de: Europäische Fonds für Śląskie 2021-2027
+                    measure_i18n:
+                      en: 10.19. Outplacement FST
+                      de: 10.19. Outplacement FST
+                    project_summary: 'Cel główny: Poprawa sytuacji na rynku pracy w okr. od 01.09.2025 do 31.08.2027 przez min. 80% osób z grupy 240 os.(w tym 140K i 100M) zagroż., przewidz. do zwolnienia lub zwoln. po 28.05.2021 r. z przyczyn niedot.…'
+                    has_original_summary: false
+                    programme: Fundusze Europejskie dla Śląskiego 2021-2027
+                    fund: FST
+                    measure: 10.19.-Outplacement FST
+                    location: 'WOJ.: ŚLĄSKIE, POW.: Bielsko-Biała | WOJ.: ŚLĄSKIE, POW.: Bytom | WOJ.: ŚLĄSKIE, POW.: Chorzów | WOJ.: ŚLĄSKIE, POW.: Dąbrowa Górnicza | WOJ.: ŚLĄSKIE, POW.: Gliwice | WOJ.: ŚLĄSKIE, POW.: Jastrzębie-Zdrój | WOJ.:…'
+                    start_date: '2025-09-01'
+                    end_date: '2027-08-31'
+                    project_value_pln: 3044307.6
+                    eu_cofinancing_pln: 2739876.84
+                    eu_cofinancing_usd: 688065.5
+                    eu_cofinancing_eur: 648645.09
+                    project_value_usd: 764517.23
+                    project_value_eur: 720716.76
+                    eu_cofinancing_rate: 90
+                    source_url: https://funduszeuropejskie.gov.pl/raporty-i-analizy/lista-projektow-realizowanych-z-funduszy-europejskich-w-polsce-w-latach-2021-2027/
+                    match_method: full_unique_nip
+                    sort_rank: 1
+                  - content_hash: 93492c3e275f525ec49135fd9434176474856b92c54d0d9a0289b34afe6b2fb3
+                    period: '2021-2027'
+                    contract_number: FESL.05.16-IP.02-0C8C/24
+                    project_name: Twój Zawodowy Upgrade
+                    project_name_i18n:
+                      en: Your career upgrade
+                      de: Dein berufliches Upgrade
+                    programme_i18n:
+                      en: European Funds for Śląskie 2021-2027
+                      de: Europäische Fonds für Śląskie 2021-2027
+                    measure_i18n:
+                      en: 5.16.-Outplacement EFS+
+                      de: 5.16.-Outplacement EFS+
+                    project_summary: 'Cel główny: Poprawa sytuacji na rynku pracy w okresie od 01.09.2025 do 31.08.2027 przez min. 80% osób z grupy 270 osób (w tym 160K i 110M) zagrożonych, przewidzianych do zwolnienia lub zwolnionych w ciągu 6 miesięcy…'
+                    has_original_summary: false
+                    programme: Fundusze Europejskie dla Śląskiego 2021-2027
+                    fund: EFS+
+                    measure: 5.16.-Outplacement EFS+
+                    location: 'WOJ.: ŚLĄSKIE'
+                    start_date: '2025-09-01'
+                    end_date: '2027-08-31'
+                    project_value_pln: 3041892.6
+                    eu_cofinancing_pln: 2737703.34
+                    eu_cofinancing_usd: 687519.67
+                    eu_cofinancing_eur: 648130.53
+                    project_value_usd: 763910.75
+                    project_value_eur: 720145.03
+                    eu_cofinancing_rate: 90
+                    source_url: https://funduszeuropejskie.gov.pl/raporty-i-analizy/lista-projektow-realizowanych-z-funduszy-europejskich-w-polsce-w-latach-2021-2027/
+                    match_method: full_unique_nip
+                    sort_rank: 2
+                projects_list:
+                  returned: 27
+                  total: 27
+                  truncated: false
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/energy-licenses:
+    get:
+      tags:
+      - Registers
+      summary: Energy licences (URE) (by NIP)
+      description: 'Energy licences and registers of the Energy Regulatory Office. Same data as MCP `get_company_energy_licenses`. Works for sole proprietorships (CEIDG) and any company by NIP. One request = one API call from the monthly quota.'
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP (sole proprietorship from CEIDG, or any company).
+        example: '1130000453'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Energy licences (URE).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '1130000453'
+                registry_number: null
+                ure:
+                  checked_at: '2026-08-16T15:40:02.849Z'
+                  has_concessions: false
+                  concessions_count: 0
+                  applications_count: 0
+                  active_count: 0
+                  items_count: 0
+                  dkn: null
+                  company_name: null
+                  source_url: https://www.ure.gov.pl
+                  items: []
+                items_list:
+                  returned: 0
+                  total: 0
+                  truncated: false
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/waste-registry:
+    get:
+      tags:
+      - Registers
+      summary: Waste register (BDO) (by NIP)
+      description: 'Entries in the waste database BDO. Same data as MCP `get_company_waste_registry`. Works for sole proprietorships (CEIDG) and any company by NIP. One request = one API call from the monthly quota.'
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP (sole proprietorship from CEIDG, or any company).
+        example: '1130000737'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Waste register (BDO).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '1130000737'
+                registry_number: null
+                bdo:
+                  checked_at: '2026-08-20T15:26:51.060Z'
+                  details_fetched_at: '2026-08-20T15:26:51.060Z'
+                  has_entry: true
+                  bdo_number: '000036248'
+                  company_name: EURO-IMAGE BIERNACKI MACIEJ
+                  application_id: 9c02351d-e562-4f21-8d4c-2fcf7e29002e
+                  eup_count: 1
+                  decisions_count: 0
+                  activity_flags: []
+                  source_url: https://rejestr-bdo.mos.gov.pl/Registry/Index
+                  items: []
+                items_list:
+                  returned: 0
+                  total: 0
+                  truncated: false
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/trademarks:
+    get:
+      tags:
+      - Registers
+      summary: Trademarks (by NIP)
+      description: 'Trademarks (UPRP, EUIPO). Same data as MCP `get_company_trademarks`. Works for sole proprietorships (CEIDG) and any company by NIP. One request = one API call from the monthly quota.'
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP (sole proprietorship from CEIDG, or any company).
+        example: '1130000737'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Trademarks.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '1130000737'
+                registry_number: null
+                trademarks:
+                  total_count: 2
+                  active_count: 0
+                  pending_count: 0
+                  first_application_date: '1993-12-02'
+                  last_application_date: '2004-08-20'
+                  items:
+                  - number: Z.284585
+                    name: EURO - IMAGE
+                    feature: Word, Figurative
+                    status: Unieważnienie prawa ochronnego
+                    status_group: inactive
+                    application_date: '2004-08-20'
+                    registration_date: '2007-10-24'
+                    expiry_date: null
+                    classes:
+                    - 6
+                    - 10
+                    url: https://ewyszukiwarka.pue.uprp.gov.pl/search/pwp-details/Z.284585
+                  - number: Z.127276
+                    name: EURO-IMAGE
+                    feature: Word, Figurative
+                    status: Wygaśnięcie prawa ochronnego
+                    status_group: inactive
+                    application_date: '1993-12-02'
+                    registration_date: '1999-01-21'
+                    expiry_date: '2003-12-02'
+                    classes:
+                    - 0
+                    - 6
+                    url: https://ewyszukiwarka.pue.uprp.gov.pl/search/pwp-details/Z.127276
+                  refreshed_at: '2026-10-11T03:51:28.260Z'
+                  source_url: https://ewyszukiwarka.pue.uprp.gov.pl/
+                source: Urząd Patentowy RP (e-Wyszukiwarka)
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/public-contracts:
+    get:
+      tags:
+      - Registers
+      summary: Public contracts (CRU) (by NIP)
+      description: 'Contracts with public sector units from Centralny Rejestr Umów. Same data as MCP `get_company_public_contracts`. Works for sole proprietorships (CEIDG) and any company by NIP. One request = one API call from the monthly quota.'
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP (sole proprietorship from CEIDG, or any company).
+        example: '1130000737'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Public contracts (CRU).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '1130000737'
+                registry_number: null
+                cru:
+                  agreements_count: 2
+                  active_count: 2
+                  total_value_pln: 11285
+                  total_value_usd: 3048.35
+                  total_value_eur: 2717.97
+                  buyers_count: 1
+                  first_concluded_on: '2026-08-13'
+                  last_concluded_on: '2026-08-29'
+                  refreshed_at: '2026-12-17T04:38:30.065Z'
+                  source_url: https://rejestrumow.gov.pl/
+                  top_buyers:
+                  - name: Szkoła Podstawowa z Oddziałami Integracyjnymi Nr 41 Im. Żołnierzy Armii Krajowej Grupy Bojowej Krybar w Warszawie
+                    nip: '5252313758'
+                    count: 2
+                    value_pln: 11285
+                    value_usd: 3048.35
+                    value_eur: 2717.97
+                  agreements:
+                  - agreement_id: ce9b3f7e-2387-4a9f-b9be-c2bcb9e13381
+                    concluded_on: '2026-08-29'
+                    subject: biurko nauczycielskie do s.5
+                    subject_i18n:
+                      en: Teacher’s desk for room 5
+                      de: Lehrerpult für Raum 5
+                    value_pln: 1850
+                    value_usd: 499.73
+                    value_eur: 445.57
+                    buyer_name: Szkoła Podstawowa z Oddziałami Integracyjnymi Nr 41 Im. Żołnierzy Armii Krajowej Grupy Bojowej Krybar w Warszawie
+                    status: Aktywna
+                    source_url: https://rejestrumow.gov.pl/umowa/ce9b3f7e-2387-4a9f-b9be-c2bcb9e13381
+                  - agreement_id: 722f9221-be39-47fe-aaf8-232563cdda4c
+                    concluded_on: '2026-08-13'
+                    subject: 'wyposażenie: lada recepcyjna na poziom - 1, ławki uczniowskie sala'
+                    subject_i18n:
+                      en: 'Equipment: reception desk for level -1, classroom student benches'
+                      de: 'Ausstattung: Empfangstresen für Ebene -1, Schülerbänke für den Klassenraum'
+                    value_pln: 9435
+                    value_usd: 2548.62
+                    value_eur: 2272.4
+                    buyer_name: Szkoła Podstawowa z Oddziałami Integracyjnymi Nr 41 Im. Żołnierzy Armii Krajowej Grupy Bojowej Krybar w Warszawie
+                    status: Aktywna
+                    source_url: https://rejestrumow.gov.pl/umowa/722f9221-be39-47fe-aaf8-232563cdda4c
+                source: Centralny Rejestr Umów JSFP, Ministerstwo Finansów (rejestrumow.gov.pl)
+                items_list:
+                  returned: 2
+                  total: 2
+                  truncated: false
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/tenders:
+    get:
+      tags:
+      - Registers
+      summary: Public tenders (BZP) (by NIP)
+      description: 'Public tenders won and announced, from Biuletyn Zamówień Publicznych. Same data as MCP `get_company_public_tenders`. Works for sole proprietorships (CEIDG) and any company by NIP. One request = one API call from the monthly quota.'
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP (sole proprietorship from CEIDG, or any company).
+        example: '6681870939'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Public tenders (BZP).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '6681870939'
+                registry_number: null
+                bzp:
+                  checked_at: '2026-12-06T10:10:59.825Z'
+                  as_contractor_awards_count: 9
+                  as_contractor_notices_count: 9
+                  as_buyer_notices_count: 0
+                  as_contractor_award_notices_count: 9
+                  as_contractor_awards_total_pln: 26074854.2
+                  as_contractor_awards_total_usd: 6478086.57
+                  as_contractor_awards_total_eur: 5932848.73
+                  first_publication_date: '2021-09-21'
+                  last_publication_date: '2026-06-09'
+                  source_url: https://ezamowienia.gov.pl/
+                  recent_awards:
+                  - object_id: 08dec660-aca5-cff2-5fad-9500015c8009
+                    lot_index: 0
+                    lots_count: 1
+                    lot_amounts:
+                    - lot_index: 0
+                      award_value_pln: 5145000
+                      award_value_usd: 1389789.3
+                      award_value_eur: 1239161.85
+                    notice_type: TenderResultNotice
+                    notice_number: 2026/BZP 00281965/01
+                    bzp_number: 2026/BZP 00281965
+                    publication_date: '2026-06-09T19:52:44.874Z'
+                    order_object: Termomodernizacja budynków Niepublicznej Szkoły Podstawowej im. Tadeusza Kościuszki
+                    title_i18n:
+                      en: Thermal modernisation of the buildings of Niepubliczna Szkoła Podstawowa im. Tadeusza Kościuszki
+                      de: Energetische Modernisierung der Gebäude von Niepubliczna Szkoła Podstawowa im. Tadeusza Kościuszki
+                    cpv_code: 45000000-7 (Roboty budowlane), 45421100-5 (Instalowanie drzwi i okien, i podobnych elementów), 45443000-4 (Roboty elewacyjne), 09331200-0 (Słoneczne moduły fotoelektryczne), 09332000-5 (Instalacje słoneczne), 45331100-7…
+                    procedure_result: zawarcieUmowy
+                    role: contractor
+                    is_award: true
+                    award_value_pln: 5145000
+                    award_value_usd: 1389789.3
+                    award_value_eur: 1239161.85
+                    estimated_value_pln: 4921982.29
+                    estimated_value_usd: 1329546.81
+                    estimated_value_eur: 1185448.53
+                    offer_min_pln: 5145000
+                    offer_max_pln: 5578617.81
+                    amounts_currency: PLN
+                    counterparty_name: Gmina Jarocin
+                    counterparty_name_raw: GMINA JAROCIN
+                    counterparty_nip: '6170006401'
+                    counterparty_krs: null
+                    counterparty_ceidg: false
+                    buyer_city: Jarocin
+                    buyer_province: PL30
+                    order_type: Works
+                    tender_type: '1.1.1'
+                    client_type: '1.1.2'
+                    is_below_eu: true
+                    submitting_offers_date: null
+                    tender_id: ocds-148610-34e3abf3-80d1-46a3-b464-c7df65b83709
+                    source_url: https://ezamowienia.gov.pl/mp-client/search/list/ocds-148610-34e3abf3-80d1-46a3-b464-c7df65b83709
+                  - object_id: 08ddf752-0182-56ff-d903-3900014f000a
+                    lot_index: 0
+                    lots_count: 1
+                    lot_amounts:
+                    - lot_index: 0
+                      award_value_pln: 1429684.99
+                      award_value_usd: 359036.91
+                      award_value_eur: 338467.09
+                    notice_type: TenderResultNotice
+                    notice_number: 2025/BZP 00431843/01
+                    bzp_number: 2025/BZP 00431843
+                    publication_date: '2025-09-19T07:56:14.097Z'
+                    order_object: Modernizacja Oddziału Onkologii w Pleszewskim Centrum Medycznym w Pleszewie Sp. z o.o.
+                    title_i18n:
+                      en: Modernization of the Oncology Department at Pleszewskie Centrum Medyczne w Pleszewie Sp. z o.o.
+                      de: Modernisierung der Onkologieabteilung bei Pleszewskie Centrum Medyczne w Pleszewie Sp. z o.o.
+                    cpv_code: 45000000-7 (Roboty budowlane), 45330000-9 (Roboty instalacyjne wodno-kanalizacyjne i sanitarne), 45215140-0 (Roboty budowlane w zakresie obiektów szpitalnych), 45400000-1 (Roboty wykończeniowe w zakresie obiektów…
+                    procedure_result: zawarcieUmowy
+                    role: contractor
+                    is_award: true
+                    award_value_pln: 1429684.99
+                    award_value_usd: 359036.91
+                    award_value_eur: 338467.09
+                    estimated_value_pln: null
+                    estimated_value_usd: null
+                    estimated_value_eur: null
+                    offer_min_pln: 1429684.99
+                    offer_max_pln: 1685999.99
+                    amounts_currency: PLN
+                    counterparty_name: Pleszewskie Centrum Medyczne w Pleszewie sp. z o.o.
+                    counterparty_name_raw: '"PLESZEWSKIE CENTRUM MEDYCZNE W PLESZEWIE" SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ'
+                    counterparty_nip: '6080074563'
+                    counterparty_krs: '0000303091'
+                    counterparty_ceidg: false
+                    buyer_city: Pleszew
+                    buyer_province: PL30
+                    order_type: Works
+                    tender_type: '1.1.1'
+                    client_type: '1.4'
+                    is_below_eu: true
+                    submitting_offers_date: null
+                    tender_id: ocds-148610-5eec9068-52f6-4df8-a010-790a86da5fa2
+                    source_url: https://ezamowienia.gov.pl/mp-client/search/list/ocds-148610-5eec9068-52f6-4df8-a010-790a86da5fa2
+                  recent_as_buyer: []
+                awards_list:
+                  returned: 9
+                  total: 9
+                  truncated: false
+                buyer_list:
+                  returned: 0
+                  total: 0
+                  truncated: false
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/eu-tenders:
+    get:
+      tags:
+      - Registers
+      summary: EU tenders (TED) (by NIP)
+      description: 'EU public tenders from TED. Same data as MCP `get_company_eu_tenders`. Works for sole proprietorships (CEIDG) and any company by NIP. One request = one API call from the monthly quota.'
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP (sole proprietorship from CEIDG, or any company).
+        example: '6572249637'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: EU tenders (TED).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '6572249637'
+                registry_number: null
+                ted:
+                  checked_at: '2026-10-26T21:48:48.049Z'
+                  as_winner_awards_count: 1
+                  as_winner_notices_count: 1
+                  as_buyer_notices_count: 0
+                  as_winner_award_notices_count: 1
+                  as_winner_awards_total_pln: 8100
+                  as_winner_awards_total_usd: 2034.15
+                  as_winner_awards_total_eur: 1917.61
+                  first_publication_date: '2025-10-14'
+                  last_publication_date: '2025-10-14'
+                  source_url: https://ted.europa.eu/
+                  recent_awards:
+                  - publication_number: '676418-2025'
+                    notice_type: can-standard
+                    form_type: result
+                    publication_date: '2025-10-15'
+                    title: Polska – Usługi w zakresie napraw i konserwacji urządzeń medycznych i precyzyjnych – Świadczenie usług serwisowych aparatury medycznej i laboratoryjnej
+                    title_i18n:
+                      en: Servicing of medical and laboratory equipment
+                      de: Wartung medizinischer und labortechnischer Geräte
+                    category_i18n:
+                      en: Medical and precision equipment repair and maintenance services
+                      de: Reparatur und Wartung von medizinischen und Präzisionsgeräten
+                    cpv_code: '50400000'
+                    procedure_type: open
+                    contract_nature: services
+                    role: winner
+                    is_award: true
+                    award_value: 8100
+                    estimated_value: null
+                    award_value_usd: 2034.15
+                    award_value_eur: 1917.61
+                    award_value_pln: 8100
+                    framework_value: null
+                    framework_value_usd: null
+                    framework_value_eur: null
+                    framework_value_pln: null
+                    framework_max_winners: null
+                    framework_lots: null
+                    consortium_size: null
+                    is_consortium_leader: null
+                    consortium_leader_name: null
+                    estimated_value_usd: null
+                    estimated_value_eur: null
+                    estimated_value_pln: null
+                    amounts_currency: PLN
+                    counterparty_name: Narodowy Instytut Onkologii Im. Marii Skłodowskiej-Curie - Państwowy Instytut Badawczy
+                    counterparty_name_raw: Narodowy Instytut Onkologii im. Marii Skłodowskiej-Curie - Państwowy Instytut Badawczy
+                    counterparty_nip: '5250008057'
+                    counterparty_krs: '0000144803'
+                    counterparty_ceidg: false
+                    buyer_city: Warszawa
+                    buyer_country: POL
+                    source_url: https://ted.europa.eu/pl/notice/-/detail/676418-2025
+                  recent_as_buyer: []
+                awards_list:
+                  returned: 1
+                  total: 1
+                  truncated: false
+                buyer_list:
+                  returned: 0
+                  total: 0
+                  truncated: false
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/court-gazette:
+    get:
+      tags:
+      - Registers
+      summary: Court gazette (MSiG) (by NIP)
+      description: 'Announcements in Monitor Sądowy i Gospodarczy. Same data as MCP `get_company_court_gazette`. Works for sole proprietorships (CEIDG) and any company by NIP. One request = one API call from the monthly quota.'
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP (sole proprietorship from CEIDG, or any company).
+        example: '1250013866'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Court gazette (MSiG).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '1250013866'
+                registry_number: null
+                msig:
+                  checked_at: '2026-08-27T02:29:25.877Z'
+                  notices_count: 11
+                  first_publication_date: '2018-09-10'
+                  last_publication_date: '2022-11-22'
+                  source_url: https://wyszukiwarka-msig.ms.gov.pl/
+                  items:
+                  - id: 10828543
+                    issue_id: 6867
+                    sequence_number: 7
+                    notice_number: '59813'
+                    publication_date: '2022-11-22'
+                    monitor_number: 225/2022
+                    chapter_name: III. OGŁOSZENIA WYMAGANE PRZEZ PRAWO UPADŁOŚCIOWE/9. Inne
+                    notice_type: bankruptcy
+                    entity_name: Nasiłowski Stanisław prowadzący działalność gospodarczą pod nazwą STD Nasiłowski Stanisław Nasiłowski w upadłości w Zielonce
+                    krs: null
+                    nip: '1250013866'
+                    signature_of_case: XIX GUp 665/19.
+                    page: 60
+                    title: Poz. 59813. Nasiłowski Stanisław prowadzący działalność gospodarczą pod nazwą STD Nasiłowski Stanisław Nasiłowski w upadłości w Zielonce. Sąd Rejonowy dla m.st. Warszawy w Warszawie, XIX Wydział Gospodarczy dla spraw…
+                    body_text: Syndyk masy upadłości Stanisława Nasiłowskiego prowadzącego działalność gospodarczą pod nazwą STD Nasiłowski Stanisław Nasiłowski w upadłości z siedzibą w Zielonce (05-220 Zielonka), ul. Poniatowskiego nr 63H, NIP…
+                    source_url: https://wyszukiwarka-msig.ms.gov.pl/?notice=10828543
+                    pdf_url: https://wyszukiwarka-msig.ms.gov.pl/api/Monitor/Download?id=6867&fileId=true
+                    facts:
+                    - key: issue
+                      value: 225/2022
+                    - key: court
+                      value: Sąd Rejonowy dla m.st. Warszawy w Warszawie, XIX Wydział Gospodarczy dla spraw Upadłościowych i Restrukturyzacyjnych
+                    facts_linked: null
+                    body_paragraphs:
+                    - Syndyk masy upadłości Stanisława Nasiłowskiego prowadzącego działalność gospodarczą pod nazwą STD Nasiłowski Stanisław Nasiłowski w upadłości z siedzibą w Zielonce (05-220 Zielonka), ul. Poniatowskiego nr 63H, NIP…
+                    has_original_body: true
+                  - id: 10828542
+                    issue_id: 6867
+                    sequence_number: 6
+                    notice_number: '59812'
+                    publication_date: '2022-11-22'
+                    monitor_number: 225/2022
+                    chapter_name: III. OGŁOSZENIA WYMAGANE PRZEZ PRAWO UPADŁOŚCIOWE/9. Inne
+                    notice_type: bankruptcy
+                    entity_name: Nasiłowski Stanisław prowadzący działalność gospodarczą pod nazwą STD Nasiłowski Stanisław Nasiłowski w upadłości w Zielonce
+                    krs: null
+                    nip: '1250013866'
+                    signature_of_case: XIX GUp 665/19.
+                    page: 59
+                    title: Poz. 59812. Nasiłowski Stanisław prowadzący działalność gospodarczą pod nazwą STD Nasiłowski Stanisław Nasiłowski w upadłości w Zielonce. Sąd Rejonowy dla m.st. Warszawy w Warszawie, XIX Wydział Gospodarczy dla spraw…
+                    body_text: Syndyk masy upadłości Stanisława Nasiłowskiego prowadzącego działalność gospodarczą pod nazwą STD Nasiłowski Stanisław Nasiłowski w upadłości z siedzibą w Zielonce (05-220 Zielonka), ul. Poniatowskiego nr 63H, NIP…
+                    source_url: https://wyszukiwarka-msig.ms.gov.pl/?notice=10828542
+                    pdf_url: https://wyszukiwarka-msig.ms.gov.pl/api/Monitor/Download?id=6867&fileId=true
+                    facts:
+                    - key: issue
+                      value: 225/2022
+                    - key: court
+                      value: Sąd Rejonowy dla m.st. Warszawy w Warszawie, XIX Wydział Gospodarczy dla spraw Upadłościowych i Restrukturyzacyjnych
+                    facts_linked: null
+                    body_paragraphs:
+                    - Syndyk masy upadłości Stanisława Nasiłowskiego prowadzącego działalność gospodarczą pod nazwą STD Nasiłowski Stanisław Nasiłowski w upadłości z siedzibą w Zielonce (05-220 Zielonka), ul. Poniatowskiego nr 63H, NIP…
+                    has_original_body: true
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/nfz-contracts:
+    get:
+      tags:
+      - Registers
+      summary: NFZ contracts (by NIP)
+      description: 'Contracts with the National Health Fund (NFZ). Same data as MCP `get_company_nfz_contracts`. Works for sole proprietorships (CEIDG) and any company by NIP. One request = one API call from the monthly quota.'
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP (sole proprietorship from CEIDG, or any company).
+        example: '1130018111'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: NFZ contracts.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '1130018111'
+                registry_number: null
+                nfz:
+                  first_year: 2008
+                  last_year: 2026
+                  last_year_amount_pln: 9498367.6
+                  last_year_amount_eur: 2287660.78
+                  last_year_amount_usd: 2565739.5
+                  last_year_agreements: 5
+                  total_amount_pln: 58645246.44
+                  total_amount_eur: 13669080.67
+                  total_amount_usd: 15513363.72
+                  by_year:
+                  - year: 2008
+                    amount_pln: 965900.9
+                    amount_eur: 275020.9
+                    amount_usd: 400539.46
+                    agreements: 1
+                  - year: 2009
+                    amount_pln: 1084084
+                    amount_eur: 250522.03
+                    amount_usd: 347886.53
+                    agreements: 1
+                  services:
+                  - service_name: Leczenie stomatologiczne
+                    service_name_i18n:
+                      en: Dental treatment
+                      de: Zahnärztliche Behandlung
+                    service_type: '07'
+                    branch: '07'
+                    branch_name: mazowieckie
+                    amount_pln: 7776468.54
+                    amount_eur: 1872945.21
+                    amount_usd: 2100612.79
+                    agreements: 2
+                  - service_name: Rehabilitacja lecznicza
+                    service_name_i18n:
+                      en: Medical rehabilitation
+                      de: Medizinische Rehabilitation
+                    service_type: '05'
+                    branch: '07'
+                    branch_name: mazowieckie
+                    amount_pln: 1184389.09
+                    amount_eur: 285257.49
+                    amount_usd: 319932.22
+                    agreements: 1
+                  agreements:
+                  - agreement_id: dc70d01c-3f99-2ed7-9921-608084a4d44a
+                    code: '070060621260604'
+                    year: 2026
+                    branch: '07'
+                    branch_name: mazowieckie
+                    service_name: Leczenie stomatologiczne
+                    service_name_i18n:
+                      en: Dental treatment
+                      de: Zahnärztliche Behandlung
+                    amount_pln: 5847754.45
+                    provider_name: LECZNICA "GOCŁAW" MARIA KAMELA
+                    provider_place: WARSZAWA
+                  - agreement_id: 9708fa23-d00b-1e49-b273-a1aa711545a7
+                    code: '070060621260605'
+                    year: 2026
+                    branch: '07'
+                    branch_name: mazowieckie
+                    service_name: Leczenie stomatologiczne
+                    service_name_i18n:
+                      en: Dental treatment
+                      de: Zahnärztliche Behandlung
+                    amount_pln: 1928714.09
+                    provider_name: LECZNICA "GOCŁAW" MARIA KAMELA
+                    provider_place: WARSZAWA
+                  refreshed_at: '2026-12-17T04:39:04.162Z'
+                  source_url: https://aplikacje.nfz.gov.pl/umowy/
+                  queues_count: 11
+                source: Informator o umowach NFZ (api.nfz.gov.pl)
+                see_also: get_company_nfz_queues — NFZ waiting lists with forecast waiting times
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /ceidg/nip/{nip}/procurement-disputes:
+    get:
+      tags:
+      - Registers
+      summary: Procurement disputes (KIO) (by NIP)
+      description: 'Appeals before the National Appeal Chamber (KIO). Same data as MCP `get_company_procurement_disputes`. Works for sole proprietorships (CEIDG) and any company by NIP. One request = one API call from the monthly quota.'
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP (sole proprietorship from CEIDG, or any company).
+        example: '1131860519'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Procurement disputes (KIO).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '1131860519'
+                registry_number: null
+                kio:
+                  appeals_count: 0
+                  appeals_upheld: 0
+                  appeals_dismissed: 0
+                  appeals_discontinued: 0
+                  appeals_rejected: 0
+                  participant_count: 1
+                  buyer_count: 0
+                  first_on: '2022-02-28'
+                  last_on: '2022-02-28'
+                  items:
+                  - doc_id: 19138
+                    signature: KIO 387/23
+                    issued_on: '2022-02-28'
+                    doc_type: wyrok
+                    role: participant_buyer_side
+                    outcome: upheld
+                    outcome_text: uwzględnione
+                    counterparty: Skarb Państwa – 22 Wojskowy Oddział Gospodarczy w Olsztynie
+                    purchaser: Skarb Państwa – 22 Wojskowy Oddział Gospodarczy w Olsztynie
+                    topics: "podmiotowe środki dowodowe \r\n ;\r\n tajemnica przedsiębiorstwa \r\n ;\r\n TP"
+                    topic: Podmiotowe środki dowodowe
+                    topic_i18n:
+                      en: Subject-related means of evidence
+                      de: Unternehmensbezogene Nachweismittel
+                    url: https://orzeczenia.uzp.gov.pl/Home/Details/19138
+                  refreshed_at: '2026-12-17T04:41:14.805Z'
+                  source_url: https://orzeczenia.uzp.gov.pl/
+                source: Krajowa Izba Odwoławcza (orzeczenia.uzp.gov.pl)
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
 webhooks:
   watchlistEvent:
     post:
@@ -7574,6 +9944,217 @@ components:
         website:
           type: string
           nullable: true
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number shown on the profile (KRS companies — from the company website; sole proprietors — from CEIDG).
+        has_phone:
+          type: boolean
+          description: '`true` when `phone` is present.'
+        employees_avg:
+          type:
+          - number
+          - 'null'
+          description: Average employment (FTE) from the notes to the latest financial statement; KRS companies that disclose it.
+        employees_year:
+          type:
+          - integer
+          - 'null'
+          description: Fiscal year of `employees_avg`.
+        revenue_total_eur:
+          type:
+          - number
+          - 'null'
+          description: '`revenue_total` in EUR (annual average rate).'
+        profit_net_eur:
+          type:
+          - number
+          - 'null'
+          description: '`profit_net` in EUR (annual average rate).'
+        operating_costs_total_usd:
+          type:
+          - number
+          - 'null'
+          description: '`operating_costs_total` in USD (annual average rate).'
+        operating_costs_total_eur:
+          type:
+          - number
+          - 'null'
+          description: '`operating_costs_total` in EUR (annual average rate).'
+        total_assets_usd:
+          type:
+          - number
+          - 'null'
+          description: '`total_assets` in USD (annual average rate).'
+        total_assets_eur:
+          type:
+          - number
+          - 'null'
+          description: '`total_assets` in EUR (annual average rate).'
+        ebitda:
+          type:
+          - number
+          - 'null'
+        ebitda_usd:
+          type:
+          - number
+          - 'null'
+          description: '`ebitda` in USD (annual average rate).'
+        ebitda_eur:
+          type:
+          - number
+          - 'null'
+          description: '`ebitda` in EUR (annual average rate).'
+        ownership_structure:
+          type:
+          - string
+          - 'null'
+          description: foreign_group | pl_group | pl_independent (see `ownership_structure` filter).
+        is_family_business:
+          type:
+          - boolean
+          - 'null'
+          description: People sharing a surname hold at least 50% of shares together.
+        niche_pl:
+          type:
+          - string
+          - 'null'
+          description: Detailed niche (NAICS) name in Polish.
+        fixed_assets:
+          type:
+          - number
+          - 'null'
+        fixed_assets_usd:
+          type:
+          - number
+          - 'null'
+          description: '`fixed_assets` in USD (annual average rate).'
+        fixed_assets_eur:
+          type:
+          - number
+          - 'null'
+          description: '`fixed_assets` in EUR (annual average rate).'
+        current_assets:
+          type:
+          - number
+          - 'null'
+        current_assets_usd:
+          type:
+          - number
+          - 'null'
+          description: '`current_assets` in USD (annual average rate).'
+        current_assets_eur:
+          type:
+          - number
+          - 'null'
+          description: '`current_assets` in EUR (annual average rate).'
+        equity:
+          type:
+          - number
+          - 'null'
+        equity_usd:
+          type:
+          - number
+          - 'null'
+          description: '`equity` in USD (annual average rate).'
+        equity_eur:
+          type:
+          - number
+          - 'null'
+          description: '`equity` in EUR (annual average rate).'
+        liabilities_and_provisions:
+          type:
+          - number
+          - 'null'
+        liabilities_and_provisions_usd:
+          type:
+          - number
+          - 'null'
+          description: '`liabilities_and_provisions` in USD (annual average rate).'
+        liabilities_and_provisions_eur:
+          type:
+          - number
+          - 'null'
+          description: '`liabilities_and_provisions` in EUR (annual average rate).'
+        financial_debt:
+          type:
+          - number
+          - 'null'
+          description: Loans, borrowings and other financial liabilities (PLN).
+        financial_debt_usd:
+          type:
+          - number
+          - 'null'
+          description: '`financial_debt` in USD (annual average rate).'
+        financial_debt_eur:
+          type:
+          - number
+          - 'null'
+          description: '`financial_debt` in EUR (annual average rate).'
+        net_debt:
+          type:
+          - number
+          - 'null'
+          description: Financial debt minus cash (PLN; negative = net cash).
+        net_debt_usd:
+          type:
+          - number
+          - 'null'
+          description: '`net_debt` in USD (annual average rate).'
+        net_debt_eur:
+          type:
+          - number
+          - 'null'
+          description: '`net_debt` in EUR (annual average rate).'
+        net_debt_to_ebitda:
+          type:
+          - number
+          - 'null'
+          description: Net financial debt / EBITDA (multiple).
+        estimated_value:
+          type:
+          - number
+          - 'null'
+          description: Estimated company value (PLN).
+        estimated_value_usd:
+          type:
+          - number
+          - 'null'
+          description: '`estimated_value` in USD (annual average rate).'
+        estimated_value_eur:
+          type:
+          - number
+          - 'null'
+          description: '`estimated_value` in EUR (annual average rate).'
+        registration_date:
+          type:
+          - string
+          - 'null'
+        revenue_prev:
+          type:
+          - number
+          - 'null'
+          description: Revenue in the previous fiscal year (PLN).
+        revenue_growth_pct:
+          type:
+          - number
+          - 'null'
+          description: Revenue growth year over year, in percent.
+        has_logo:
+          type:
+          - boolean
+          - 'null'
+        show_logo:
+          type:
+          - boolean
+          - 'null'
+          description: Whether the logo may be shown.
+        logo_stored_priority:
+          type:
+          - boolean
+          - 'null'
+          description: Internal logo source priority.
         logo_url:
           type: string
           nullable: true
@@ -8175,3 +10756,351 @@ components:
         '
       schema:
         type: boolean
+    CompanyFilterHasPhone:
+      name: has_phone
+      in: query
+      description: 'Only companies with a phone number on the profile (`true`). KRS companies: phone from the company website; sole proprietors: phone from CEIDG. `false` = only companies without a phone.'
+      schema:
+        type: boolean
+    CompanyFilterEmployeesMin:
+      name: employees_min
+      in: query
+      description: 'Minimum average employment (full-time equivalents) from the notes to the latest financial statement. Only KRS companies that disclose it (~59k); sole proprietors are excluded when set.'
+      schema:
+        type: number
+    CompanyFilterEmployeesMax:
+      name: employees_max
+      in: query
+      description: 'Maximum average employment (see `employees_min`).'
+      schema:
+        type: number
+    CompanyFilterRevenueGrowthMin:
+      name: revenue_growth_min
+      in: query
+      description: 'Minimum revenue growth year over year, in percent (e.g. `20` = +20%). KRS companies only.'
+      schema:
+        type: number
+    CompanyFilterRevenueGrowthMax:
+      name: revenue_growth_max
+      in: query
+      description: 'Maximum revenue growth year over year, in percent.'
+      schema:
+        type: number
+    CompanyFilterRoeMin:
+      name: roe_min
+      in: query
+      description: 'Minimum return on equity, in percent.'
+      schema:
+        type: number
+    CompanyFilterRoeMax:
+      name: roe_max
+      in: query
+      description: 'Maximum return on equity, in percent.'
+      schema:
+        type: number
+    CompanyFilterCurrentRatioMin:
+      name: current_ratio_min
+      in: query
+      description: 'Minimum current ratio (current assets / current liabilities).'
+      schema:
+        type: number
+    CompanyFilterCurrentRatioMax:
+      name: current_ratio_max
+      in: query
+      description: 'Maximum current ratio.'
+      schema:
+        type: number
+    CompanyFilterDebtRatioMin:
+      name: debt_ratio_min
+      in: query
+      description: 'Minimum ratio of liabilities and provisions to total assets, in percent.'
+      schema:
+        type: number
+    CompanyFilterDebtRatioMax:
+      name: debt_ratio_max
+      in: query
+      description: 'Maximum ratio of liabilities and provisions to total assets, in percent.'
+      schema:
+        type: number
+    CompanyFilterEstonianCit:
+      name: estonian_cit
+      in: query
+      description: '`certain` = companies taxed with the Estonian CIT according to their latest financial statement.'
+      schema:
+        type: string
+        enum:
+        - certain
+    CompanyFilterVatStatus:
+      name: vat_status
+      in: query
+      description: 'VAT status from the White List (Wykaz podatników VAT).'
+      schema:
+        type: string
+        enum:
+        - Czynny
+        - Zwolniony
+        - Niezarejestrowany
+    CompanyFilterHasLogo:
+      name: has_logo
+      in: query
+      description: '`true` = only companies with a logo on the profile.'
+      schema:
+        type: boolean
+    CompanyFilterBoardMin:
+      name: board_min
+      in: query
+      description: 'Minimum number of management board members (KRS).'
+      schema:
+        type: number
+    CompanyFilterBoardMax:
+      name: board_max
+      in: query
+      description: 'Maximum number of management board members (KRS).'
+      schema:
+        type: number
+    CompanyFilterSupervisoryBoard:
+      name: supervisory_board
+      in: query
+      description: 'Company has a supervisory board. `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterProkura:
+      name: prokura
+      in: query
+      description: 'Company has a registered commercial proxy (prokura). `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterOwnershipStructure:
+      name: ownership_structure
+      in: query
+      description: 'Ownership: `foreign_group` (controlled from abroad), `pl_group` (part of a Polish group), `pl_independent` (independent Polish company), `polish` = both Polish categories.'
+      schema:
+        type: string
+        enum:
+        - foreign_group
+        - pl_group
+        - pl_independent
+        - polish
+    CompanyFilterFamilyBusiness:
+      name: family_business
+      in: query
+      description: 'Family business: people sharing a surname hold at least 50% of shares together. `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterNaics:
+      name: naics
+      in: query
+      description: 'Detailed niche: comma-separated 6-digit NAICS codes, a company matches any of them.'
+      schema:
+        type: string
+    CompanyFilterService:
+      name: service
+      in: query
+      description: 'Services offered, from the company website: comma-separated service slugs.'
+      schema:
+        type: string
+    CompanyFilterPublicTenders:
+      name: public_tenders
+      in: query
+      description: 'Company has won public tenders (BZP). `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterTendersValueMin:
+      name: tenders_value_min
+      in: query
+      description: 'Minimum total value of won public tenders, in `currency`.'
+      schema:
+        type: number
+    CompanyFilterTendersValueMax:
+      name: tenders_value_max
+      in: query
+      description: 'Maximum total value of won public tenders, in `currency`.'
+      schema:
+        type: number
+    CompanyFilterEuFunds:
+      name: eu_funds
+      in: query
+      description: 'Company is a beneficiary of EU funds projects. `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterEuValueMin:
+      name: eu_value_min
+      in: query
+      description: 'Minimum total value of EU funds projects, in `currency`.'
+      schema:
+        type: number
+    CompanyFilterEuValueMax:
+      name: eu_value_max
+      in: query
+      description: 'Maximum total value of EU funds projects, in `currency`.'
+      schema:
+        type: number
+    CompanyFilterPublicAid:
+      name: public_aid
+      in: query
+      description: 'Company has received public aid (SUDOP). `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterAidValueMin:
+      name: aid_value_min
+      in: query
+      description: 'Minimum total public aid, in `currency`.'
+      schema:
+        type: number
+    CompanyFilterAidValueMax:
+      name: aid_value_max
+      in: query
+      description: 'Maximum total public aid, in `currency`.'
+      schema:
+        type: number
+    CompanyFilterNfz:
+      name: nfz
+      in: query
+      description: 'Company has NFZ (National Health Fund) contracts. `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterNfzValueMin:
+      name: nfz_value_min
+      in: query
+      description: 'Minimum total value of NFZ contracts, in `currency`.'
+      schema:
+        type: number
+    CompanyFilterNfzValueMax:
+      name: nfz_value_max
+      in: query
+      description: 'Maximum total value of NFZ contracts, in `currency`.'
+      schema:
+        type: number
+    CompanyFilterGpw:
+      name: gpw
+      in: query
+      description: 'Company is listed on the Warsaw Stock Exchange (GPW / NewConnect). `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterGpwCapMin:
+      name: gpw_cap_min
+      in: query
+      description: 'Minimum market capitalisation, in `currency`.'
+      schema:
+        type: number
+    CompanyFilterGpwCapMax:
+      name: gpw_cap_max
+      in: query
+      description: 'Maximum market capitalisation, in `currency`.'
+      schema:
+        type: number
+    CompanyFilterKrz:
+      name: krz
+      in: query
+      description: 'Active entry in the National Debtors Register (KRZ): bankruptcy or restructuring proceedings. `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterLiquidation:
+      name: liquidation
+      in: query
+      description: 'Company is in liquidation. `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterSanctions:
+      name: sanctions
+      in: query
+      description: 'Company is on a sanctions list (EU, UN, US, UK, MSWiA). `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterFilingsOverdue:
+      name: filings_overdue
+      in: query
+      description: 'The deadline for the latest financial statement has passed and it has not been filed. `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterFilingsLate:
+      name: filings_late
+      in: query
+      description: 'At least one of the last five financial statements was filed late or not at all. `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterAudited:
+      name: audited
+      in: query
+      description: 'The latest financial statement was audited. `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterEcommerce:
+      name: ecommerce
+      in: query
+      description: 'The company website runs an online shop (Shopify, WooCommerce, PrestaShop, Shoper, IdoSell, Magento). `yes` = only matching companies, `no` = only non-matching.'
+      schema:
+        type: string
+        enum:
+        - yes
+        - no
+    CompanyFilterWebTech:
+      name: web_tech
+      in: query
+      description: 'Website technologies, comma-separated, any of them, e.g. `wordpress,shopify,cloudflare`.'
+      schema:
+        type: string
+    CompanyFilterOfferCpv:
+      name: offer_cpv
+      in: query
+      description: 'Offer from the company website: 2-digit CPV division, e.g. `45` (construction work).'
+      schema:
+        type: string
+    CompanyFilterEmailStatus:
+      name: email_status
+      in: query
+      description: '`ok` = only companies whose e-mail address was verified (MX record and mailbox check).'
+      schema:
+        type: string
+        enum:
+        - ok
+    CompanyFilterWebsiteStatus:
+      name: website_status
+      in: query
+      description: '`all` = with `has_website=true`, include websites that currently do not respond (default: working websites only).'
+      schema:
+        type: string
+        enum:
+        - all
