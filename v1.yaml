@@ -3173,9 +3173,10 @@ paths:
     get:
       tags:
       - Registers
-      summary: Fines imposed by KNF and UODO
+      summary: Fines imposed by KNF, UODO, UKE and the European Commission
       description: 'Administrative fines imposed on the company by the Polish Financial Supervision Authority (KNF) and the President
-        of the Personal Data Protection Office (UODO): date, authority, short case description and full description, amount in PLN,
+        of the Personal Data Protection Office (UODO), the President of the Office of Electronic Communications (UKE) and the European
+        Commission (antitrust and cartel decisions, amount_eur): date, authority, short case description and full description, amount in PLN,
         decision status (KNF only: first_instance / final / reduced / annulled) and source link. UOKiK decisions are available from
         `/companies/krs/{krs}/competition-decisions`. Same data as MCP `get_company_penalties`. One request = one API call from the monthly quota.
 
@@ -3225,7 +3226,142 @@ paths:
                   reduced on appeal, annulled = decision annulled. UODO entries come from the authority''s announcements (decisions themselves are anonymised);
                   the company is matched by name to KRS. date may be null when the authority list gives no exact date (some KNF fines) — year then holds the decision
                   year.'
-                source: KNF — wykaz kar nałożonych przez KNF; UODO — komunikaty Prezesa UODO (uodo.gov.pl)
+                source: KNF — wykaz kar nałożonych przez KNF; UODO — komunikaty Prezesa UODO (uodo.gov.pl); UKE — komunikaty Prezesa UKE (uke.gov.pl); Komisja Europejska — otwarte dane DG COMP
+  /companies/krs/{krs}/bonds:
+    get:
+      tags:
+      - Registers
+      summary: Bonds listed on Catalyst
+      description: 'Bonds of the company currently listed on Catalyst (GPW and BondSpot): code, series, ISIN, market, outstanding value and currency,
+        nominal value, interest terms (base rate + margin or fixed, in PL/EN/DE), current coupon, maturity date and collateral. Nearest maturity first.
+
+        Same data as MCP `get_company_bonds`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: '0000253077'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Listed bond series (bonds null when none).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                krs: '0000253077'
+                registry_number: '0000253077'
+                nip: '8992562750'
+                bonds:
+                  items:
+                  - code: DVL1227
+                    isin: PLO112300069
+                    series: DVL1227OZ9
+                    market: GPW ASO
+                    outstanding_value: 160000000
+                    currency: PLN
+                    nominal: 1000
+                    secured: false
+                    rate_label:
+                      pl: WIBOR 3M + 3,4%
+                      en: WIBOR 3M + 3.4%
+                      de: WIBOR 3M + 3,4%
+                    current_rate: 7.27
+                    maturity_date: '2027-12-08'
+                    source_url: https://obligacje.pl/pl/obligacja/DVL1227
+                  - code: DVL0528
+                    isin: PLO112300077
+                    series: DVL0528OZ10
+                    market: GPW ASO
+                    outstanding_value: 100000000
+                    currency: PLN
+                    nominal: 1000
+                    secured: false
+                    rate_label:
+                      pl: WIBOR 3M + 3%
+                      en: WIBOR 3M + 3%
+                      de: WIBOR 3M + 3%
+                    current_rate: 6.92
+                    maturity_date: '2028-05-19'
+                    source_url: https://obligacje.pl/pl/obligacja/DVL0528
+                note: 'Bonds currently listed on Catalyst (GPW and BondSpot), nearest maturity first. outstanding_value = value of the issue in trading, in currency;
+                  rate_label = interest terms (variable: base rate + margin, or fixed); current_rate = coupon for the current interest period in %; secured =
+                  whether the issue is secured. Issuers matched by ISIN prefix (listed shares) or by name to KRS. Refreshed weekly, new series daily.'
+                source: Catalyst (GPW, BondSpot) — terms of issue from obligacje.pl, list of listed bonds from biznesradar.pl
+  /companies/krs/{krs}/current-reports:
+    get:
+      tags:
+      - Registers
+      summary: ESPI/EBI current reports
+      description: 'Current reports (ESPI and EBI) of a company listed on GPW or NewConnect from the last two years: publication date and time,
+        kind, title in Polish and link to the full text, newest first (up to 100), with the total number of reports.
+
+        Same data as MCP `get_company_current_reports`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: '0000253077'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Current reports (current_reports null when the company publishes none).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                krs: '0000253077'
+                registry_number: '0000253077'
+                nip: '8992562750'
+                current_reports:
+                  total: 222
+                  items:
+                  - id: 9241777
+                    published_at: 2026-12-15T11:20
+                    kind: espi
+                    title: Rejestracja w Krajowym Depozycie Papierów Wartościowych obligacji na okaziciela Develia S.A.
+                    url: https://www.bankier.pl/wiadomosc/DEVELIA-Rejestracja-w-Krajowym-Depozycie-Papierow-Wartosciowych-obligacji-na-okaziciela-Develia-S-A-9241777.html
+                  - id: 9241241
+                    published_at: 2026-12-11T13:54
+                    kind: espi
+                    title: Nabycie nieruchomości przez spółkę zależną od Emitenta
+                    url: https://www.bankier.pl/wiadomosc/DEVELIA-Nabycie-nieruchomosci-przez-spoke-zalezna-od-Emitenta-9241241.html
+                note: 'Current reports of a listed company from the last two years, newest first: publication time (Europe/Warsaw), kind (espi = regulated reports
+                  under MAR and the Offering Act; ebi = NewConnect / Catalyst reports), title in Polish as published, link to the full text. total = number of
+                  reports in the last two years.'
+                source: ESPI/EBI — current reports as published on bankier.pl
   /companies/krs/{krs}/building-permits:
     get:
       tags:
@@ -7116,12 +7252,15 @@ components:
             - `watchlist.financials_updated` — KRS (RDF) — new financial statement
             - `watchlist.filing_overdue` — KRS (RDF) — statement not filed on time
             - `watchlist.stock_market` — GPW — quarterly results, dividend
+            - `watchlist.bonds` — Catalyst — new listed bond series
+            - `watchlist.current_reports` — ESPI/EBI current reports of a listed company
             - `watchlist.real_estate` — KRS (RDF) — land, buildings and investment property in a new balance sheet (`previous` = the earlier one)
             - `watchlist.insolvency` — KRZ — insolvency and restructuring proceedings
             - `watchlist.court_gazette` — MSiG notices
             - `watchlist.secured_liabilities` — pledges, mortgages from financial statements
             - `watchlist.sanctions` — sanctions lists
             - `watchlist.competition_decision` — UOKiK decisions
+            - `watchlist.penalties` — fines imposed by KNF, UODO, UKE or the European Commission
             - `watchlist.product_recalls` — GIF decisions, GIS warnings
             - `watchlist.financial_supervision` — KNF registers
             - `watchlist.public_tenders` — BZP notices
@@ -7153,12 +7292,15 @@ components:
           - watchlist.financials_updated
           - watchlist.filing_overdue
           - watchlist.stock_market
+          - watchlist.bonds
+          - watchlist.current_reports
           - watchlist.real_estate
           - watchlist.insolvency
           - watchlist.court_gazette
           - watchlist.secured_liabilities
           - watchlist.sanctions
           - watchlist.competition_decision
+          - watchlist.penalties
           - watchlist.product_recalls
           - watchlist.financial_supervision
           - watchlist.public_tenders
