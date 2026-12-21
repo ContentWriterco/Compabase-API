@@ -5,7 +5,7 @@
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1-orange)](v1.yaml)
 [![Free Tier](https://img.shields.io/badge/Free_Tier-100_req%2Fmo-brightgreen)](https://compabase.com/api-keys)
 
-**Compabase** is a developer-first REST API to search, filter, and analyze over **3 million Polish companies** from the **KRS (Krajowy Rejestr Sądowy – National Court Register)** and **CEIDG (Centralna Ewidencja i Informacja o Działalności Gospodarczej)**. Access normalized company profiles, multi-year financial statements (P&L, balance sheet, ratios), KRS ownership structures, management roles, peer rankings, company connections and watchlists, plus <!-- registers:start -->43 public-register datasets: financial filings (RDF), company news, media mentions, sanctions and PEP lists, GPW listings, NFZ contracts, capital groups (GLEIF), NFZ waiting lists, beneficial owners (CRBR), court gazette notices (MSiG), energy licences (URE), EU funds projects, EU direct-management grants (FTS), KNF licences, insolvency proceedings (KRZ), state aid (SUDOP), real estate, CIT returns (Ministry of Finance), CAP agricultural payments, requests for quotation (Baza Konkurencyjności), patents and utility models (UPRP), product recalls, healthcare providers (RPWDL), telecom register (UKE), administrative fines, bonds, current reports, building permits, EU and KPO grant applications, public benefit status (OPP), rail punctuality (PKP PLK), trademarks (UPRP), articles of association (RAR), public contracts (CRU), procurement appeal rulings (KIO), places of business, UOKiK decisions, housing prices, company website facts, secured liabilities, public tenders (BZP), road transport licences (KREPTD), waste register (BDO)<!-- registers:end --> – all from a single consistent JSON API.
+**Compabase** is a developer-first REST API to search, filter, and analyze over **3 million Polish companies** from the **KRS (Krajowy Rejestr Sądowy – National Court Register)** and **CEIDG (Centralna Ewidencja i Informacja o Działalności Gospodarczej)**. Access normalized company profiles, multi-year financial statements (P&L, balance sheet, ratios), KRS ownership structures, management roles, peer rankings, company connections and watchlists, plus <!-- registers:start -->51 public-register datasets: financial filings (RDF), company news, media mentions, sanctions and PEP lists, GPW listings, NFZ contracts, capital groups (GLEIF), NFZ waiting lists, beneficial owners (CRBR), court gazette notices (MSiG), energy licences (URE), EU funds projects, EU direct-management grants (FTS), KNF licences, insolvency proceedings (KRZ), state aid (SUDOP), real estate, CIT returns (Ministry of Finance), CAP agricultural payments, requests for quotation (Baza Konkurencyjności), patents and utility models (UPRP), product recalls, healthcare providers (RPWDL), telecom register (UKE), administrative fines, bonds, emissions, medicinal products, food products, industrial designs, aeo, geological concessions, investment support, state ownership, current reports, building permits, EU and KPO grant applications, public benefit status (OPP), rail punctuality (PKP PLK), trademarks (UPRP), articles of association (RAR), public contracts (CRU), procurement appeal rulings (KIO), places of business, UOKiK decisions, housing prices, company website facts, secured liabilities, public tenders (BZP), road transport licences (KREPTD), waste register (BDO)<!-- registers:end --> – all from a single consistent JSON API.
 
 ![Compabase API Data Flow](sankey-chart.png)
 
@@ -124,6 +124,14 @@ curl "https://compabase.com/api/v1/companies/krs/0000028860" \
 | `GET` | `/companies/krs/{krs}/telecom-register` | Telecommunications register entry (UKE) |
 | `GET` | `/companies/krs/{krs}/penalties` | Fines imposed by KNF, UODO, UKE and the European Commission |
 | `GET` | `/companies/krs/{krs}/bonds` | Bonds listed on Catalyst |
+| `GET` | `/companies/krs/{krs}/emissions` | CO2 emissions (EU ETS) |
+| `GET` | `/companies/krs/{krs}/medicinal-products` | Medicinal products (URPL) |
+| `GET` | `/companies/krs/{krs}/food-products` | Food supplements and special foods (GIS) |
+| `GET` | `/companies/krs/{krs}/industrial-designs` | Industrial designs (UPRP) |
+| `GET` | `/companies/krs/{krs}/aeo` | Authorised Economic Operator (AEO) |
+| `GET` | `/companies/krs/{krs}/geological-concessions` | Geological concessions |
+| `GET` | `/companies/krs/{krs}/investment-support` | Support decisions (Polish Investment Zone) |
+| `GET` | `/companies/krs/{krs}/state-ownership` | State Treasury shareholding |
 | `GET` | `/companies/krs/{krs}/current-reports` | ESPI/EBI current reports |
 | `GET` | `/companies/krs/{krs}/building-permits` | Building permits (GUNB) |
 | `GET` | `/companies/krs/{krs}/grant-applications` | Grant applications (EU funds, KPO) |
@@ -150,6 +158,10 @@ curl "https://compabase.com/api/v1/companies/krs/0000028860" \
 | `GET` | `/ceidg/nip/{nip}/healthcare` | Healthcare activity (RPWDL) (sole proprietorship) |
 | `GET` | `/ceidg/nip/{nip}/telecom-register` | Telecommunications register (UKE) (sole proprietorship) |
 | `GET` | `/ceidg/nip/{nip}/building-permits` | Building permits (GUNB) (sole proprietorship) |
+| `GET` | `/ceidg/nip/{nip}/emissions` | CO2 emissions (EU ETS) (by NIP) |
+| `GET` | `/ceidg/nip/{nip}/industrial-designs` | Industrial designs (UPRP) (by NIP) |
+| `GET` | `/ceidg/nip/{nip}/aeo` | Authorised Economic Operator (AEO) (by NIP) |
+| `GET` | `/ceidg/nip/{nip}/investment-support` | Support decisions (Polish Investment Zone) (by NIP) |
 | `GET` | `/ceidg/nip/{nip}/patents` | Patents and utility models (UPRP) (sole proprietorship) |
 | `GET` | `/ceidg/nip/{nip}/purchase-inquiries` | Requests for quotation (Baza Konkurencyjności) (sole proprietorship) |
 | `GET` | `/ceidg/nip/{nip}/competition-decisions` | Decisions of the President of UOKiK (sole proprietorship) |
@@ -170,6 +182,7 @@ curl "https://compabase.com/api/v1/companies/krs/0000028860" \
 | `GET` | `/persons/{personId}/connections` | Company connections for a person |
 | `GET` | `/usage` | Monthly quota usage for this API key |
 | `GET` | `/companies/krs/{krs}/rankings` | Company rankings |
+| `GET` | `/niches/{naics}` | Niche market overview |
 | `GET` | `/financial-stats` | Financial benchmarks |
 | `GET` | `/ceidg/nip/{nip}/public-aid` | Public aid (SUDOP) (by NIP) |
 | `GET` | `/ceidg/nip/{nip}/eu-funds` | EU funds (by NIP) |
