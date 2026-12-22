@@ -1745,7 +1745,7 @@ paths:
       - News
       summary: Company in the media
       description: 'Articles about the company in Polish news media: more than 4,000 national, business, trade and local news sites monitored
-        every 15 minutes (archive from January 2026). Only articles with the company named in the headline; every match is checked by an AI model,
+        every 15 minutes (archive from January 2026). Only articles about the company (named in the headline or the main subject of the text); every match is checked by an AI model,
         which rejects name clashes, advertising and business directories.
 
         One item = one story, newest first: the same story on several sites is merged (`url`, `source` (site name) and `source_domain` = the best-known site, `published_at`
@@ -1873,7 +1873,7 @@ paths:
                     source: RMF24
                     source_domain: rmf24.pl
                     published_at: '2026-12-03'
-                note: Articles from more than 4,000 Polish news sites (national, business, trade and local) where the company is named in the headline,
+                note: Articles from more than 4,000 Polish news sites (national, business, trade and local) about the company (named in the headline or the main subject of the text),
                   newest story first. …
                 source: Compabase media monitoring (Polish news sites; archive from January 2026)
         '404':
