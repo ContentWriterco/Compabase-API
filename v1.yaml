@@ -4572,7 +4572,7 @@ paths:
                   source_url: https://sse.lodz.pl/bip/informacje/decyzje-o-wsparciu/
                 note: 'Support decisions for new investments (Polish Investment Zone, CIT/PIT exemption) from the lists of valid decisions published by special
                   economic zone managers: decision number, date, maximum (and minimum) public aid in PLN. listed = still on the zone''s list of valid decisions.
-                  Coverage: Łódź, Suwałki and Kostrzyn-Słubice zones (other zones are being added).'
+                  Coverage: Łódź, Suwałki, Kostrzyn-Słubice, Wałbrzych and Kraków Technology Park zones (other zones are being added).'
                 source: Special economic zone managers — lists of support decisions (art. 32(3) of the Act on supporting new investments)
   /companies/krs/{krs}/state-ownership:
     get:
@@ -7099,7 +7099,7 @@ paths:
                   source_url: https://sse.lodz.pl/bip/informacje/decyzje-o-wsparciu/
                 note: 'Support decisions for new investments (Polish Investment Zone, CIT/PIT exemption) from the lists of valid decisions published by special
                   economic zone managers: decision number, date, maximum (and minimum) public aid in PLN. listed = still on the zone''s list of valid decisions.
-                  Coverage: Łódź, Suwałki and Kostrzyn-Słubice zones (other zones are being added).'
+                  Coverage: Łódź, Suwałki, Kostrzyn-Słubice, Wałbrzych and Kraków Technology Park zones (other zones are being added).'
                 source: Special economic zone managers — lists of support decisions (art. 32(3) of the Act on supporting new investments)
   /ceidg/nip/{nip}/patents:
     get:
