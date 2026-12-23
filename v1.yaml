@@ -4451,6 +4451,109 @@ paths:
                   effective_on = date the authorisation took effect; authority = code of the issuing revenue administration office. Only holders who agreed
                   to publication are listed. A strong signal of regular export/import.'
                 source: European Commission AEO database (EOS)
+  /companies/krs/{krs}/excise-register:
+    get:
+      tags:
+      - Registers
+      summary: 'Excise register: coal and gas intermediaries'
+      description: 'Whether the company is on the official lists of intermediary coal entities (PPW) or intermediary gas entities (PPG) published on PUESC by the National
+        Revenue Administration. Tax warehouses and alcohol, fuel or tobacco permits are not covered.
+
+
+        Same data as MCP `get_company_excise_register`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: '0001098042'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Excise list entries (excise_register null when none).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                krs: '0001098042'
+                registry_number: '0001098042'
+                nip: '1133130015'
+                excise_register:
+                - kind: coal
+                  list_updated_on: '2026-12-22'
+                - kind: gas
+                  list_updated_on: '2026-12-16'
+                note: 'Lists of intermediary coal entities (coal, PPW) and intermediary gas entities (gas, PPG) published on PUESC; list_updated_on = date of the published
+                  list.'
+                source: PUESC, National Revenue Administration (KAS)
+  /companies/krs/{krs}/professional-registers:
+    get:
+      tags:
+      - Registers
+      summary: 'Professional registers: tax advisers, audit firms, notaries'
+      description: 'Entries in professional registers: tax adviser and company authorised to provide tax advice (KIDP), audit firm (PIBR), notary office (list of the
+        Minister of Justice in Monitor Polski). The registers carry no NIP, so entries are linked only when the match is unambiguous.
+
+
+        Same data as MCP `get_company_professional_registers`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: krs
+        in: path
+        required: true
+        schema:
+          type: string
+        description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
+        example: '0000175477'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Professional register entries (professional_registers null when none).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                krs: '0000175477'
+                registry_number: '0000175477'
+                nip: '6770052970'
+                professional_registers:
+                - register: tax_adviser_company
+                  register_no: '10'
+                  is_active: true
+                  registered_on: null
+                  struck_off_on: null
+                  auditors_count: null
+                  court_district: null
+                  source_url: https://kidp.pl/storage/files/podmioty/rejestr_uprawnionych_podmiotow.pdf
+                note: 'register = tax_adviser | tax_adviser_company | audit_firm | notary_office; is_active = false when struck off.'
+                source: National Chamber of Tax Advisers (KIDP), Polish Chamber of Statutory Auditors (PIBR), Monitor Polski (notary offices)
   /companies/krs/{krs}/geological-concessions:
     get:
       tags:
@@ -7048,6 +7151,107 @@ paths:
                   effective_on = date the authorisation took effect; authority = code of the issuing revenue administration office. Only holders who agreed
                   to publication are listed. A strong signal of regular export/import.'
                 source: European Commission AEO database (EOS)
+  /ceidg/nip/{nip}/excise-register:
+    get:
+      tags:
+      - Registers
+      summary: 'Excise register: coal and gas intermediaries (by NIP)'
+      description: 'Whether the company is on the official lists of intermediary coal entities (PPW) or intermediary gas entities (PPG) published on PUESC by the National
+        Revenue Administration. Tax warehouses and alcohol, fuel or tobacco permits are not covered.
+
+
+        Same data as MCP `get_company_excise_register`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP (sole proprietorship or any company).
+        example: '1133130015'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Excise list entries (excise_register null when none).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '1133130015'
+                registry_number: '0001098042'
+                excise_register:
+                - kind: coal
+                  list_updated_on: '2026-12-22'
+                - kind: gas
+                  list_updated_on: '2026-12-16'
+                note: 'Lists of intermediary coal entities (coal, PPW) and intermediary gas entities (gas, PPG) published on PUESC; list_updated_on = date of the published
+                  list.'
+                source: PUESC, National Revenue Administration (KAS)
+  /ceidg/nip/{nip}/professional-registers:
+    get:
+      tags:
+      - Registers
+      summary: 'Professional registers: tax advisers, audit firms, notaries (by NIP)'
+      description: 'Entries in professional registers: tax adviser and company authorised to provide tax advice (KIDP), audit firm (PIBR), notary office (list of the
+        Minister of Justice in Monitor Polski). The registers carry no NIP, so entries are linked only when the match is unambiguous.
+
+
+        Same data as MCP `get_company_professional_registers`. One request = one API call from the monthly quota.
+
+        '
+      security:
+      - ApiKeyAuth: []
+      - BearerAuth: []
+      parameters:
+      - name: nip
+        in: path
+        required: true
+        schema:
+          type: string
+        description: 10-digit NIP (sole proprietorship or any company).
+        example: '6770052970'
+      responses:
+        '200':
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/X-RateLimit-Limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/X-RateLimit-Remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/X-RateLimit-Reset'
+          description: Professional register entries (professional_registers null when none).
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+              example:
+                nip: '6770052970'
+                registry_number: '0000175477'
+                professional_registers:
+                - register: tax_adviser_company
+                  register_no: '10'
+                  is_active: true
+                  registered_on: null
+                  struck_off_on: null
+                  auditors_count: null
+                  court_district: null
+                  source_url: https://kidp.pl/storage/files/podmioty/rejestr_uprawnionych_podmiotow.pdf
+                note: 'register = tax_adviser | tax_adviser_company | audit_firm | notary_office; is_active = false when struck off.'
+                source: National Chamber of Tax Advisers (KIDP), Polish Chamber of Statutory Auditors (PIBR), Monitor Polski (notary offices)
   /ceidg/nip/{nip}/investment-support:
     get:
       tags:
