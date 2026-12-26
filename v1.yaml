@@ -4473,7 +4473,7 @@ paths:
         schema:
           type: string
         description: KRS input is normalized by stripping non-digits and left-padding to 10 digits.
-        example: '0001098042'
+        example: '0000125856'
       responses:
         '200':
           headers:
@@ -4490,14 +4490,24 @@ paths:
                 type: object
                 additionalProperties: true
               example:
-                krs: '0001098042'
-                registry_number: '0001098042'
-                nip: '1133130015'
+                krs: '0000125856'
+                registry_number: '0000125856'
+                nip: '6280000977'
                 excise_register:
                 - kind: coal
+                  is_active: true
+                  addresses:
+                  - 32-540 Trzebinia, Fabryczna 22
+                  - 38-460 Jedlicze, Tytusa Trzecieskiego 14
                   list_updated_on: '2026-12-22'
+                  removed_on: null
                 - kind: gas
+                  is_active: true
+                  addresses:
+                  - 32-540 Trzebinia, Fabryczna 22
+                  - 38-460 Jedlicze, Tytusa Trzecieskiego 14
                   list_updated_on: '2026-12-16'
+                  removed_on: null
                 note: 'Lists of intermediary coal entities (coal, PPW) and intermediary gas entities (gas, PPG) published on PUESC; list_updated_on = date of the published
                   list.'
                 source: PUESC, National Revenue Administration (KAS)
@@ -4549,7 +4559,9 @@ paths:
                   is_active: true
                   registered_on: null
                   struck_off_on: null
+                  address: ul. Jabłonowskich 8, 31-114 Kraków
                   auditors_count: null
+                  sustainability_auditors_count: null
                   court_district: null
                   source_url: https://kidp.pl/storage/files/podmioty/rejestr_uprawnionych_podmiotow.pdf
                 note: 'register = tax_adviser | tax_adviser_company | audit_firm | notary_office; is_active = false when struck off.'
@@ -7173,7 +7185,7 @@ paths:
         schema:
           type: string
         description: 10-digit NIP (sole proprietorship or any company).
-        example: '1133130015'
+        example: '6280000977'
       responses:
         '200':
           headers:
@@ -7190,13 +7202,23 @@ paths:
                 type: object
                 additionalProperties: true
               example:
-                nip: '1133130015'
-                registry_number: '0001098042'
+                nip: '6280000977'
+                registry_number: '0000125856'
                 excise_register:
                 - kind: coal
+                  is_active: true
+                  addresses:
+                  - 32-540 Trzebinia, Fabryczna 22
+                  - 38-460 Jedlicze, Tytusa Trzecieskiego 14
                   list_updated_on: '2026-12-22'
+                  removed_on: null
                 - kind: gas
+                  is_active: true
+                  addresses:
+                  - 32-540 Trzebinia, Fabryczna 22
+                  - 38-460 Jedlicze, Tytusa Trzecieskiego 14
                   list_updated_on: '2026-12-16'
+                  removed_on: null
                 note: 'Lists of intermediary coal entities (coal, PPW) and intermediary gas entities (gas, PPG) published on PUESC; list_updated_on = date of the published
                   list.'
                 source: PUESC, National Revenue Administration (KAS)
@@ -7247,7 +7269,9 @@ paths:
                   is_active: true
                   registered_on: null
                   struck_off_on: null
+                  address: ul. Jabłonowskich 8, 31-114 Kraków
                   auditors_count: null
+                  sustainability_auditors_count: null
                   court_district: null
                   source_url: https://kidp.pl/storage/files/podmioty/rejestr_uprawnionych_podmiotow.pdf
                 note: 'register = tax_adviser | tax_adviser_company | audit_firm | notary_office; is_active = false when struck off.'
@@ -10945,7 +10969,7 @@ components:
             - `watchlist.purchase_inquiries` — Baza Konkurencyjności — requests for quotation published by the company
             - `watchlist.public_aid` — SUDOP state aid, ARiMR agricultural payments, Polish Investment Zone support decisions
             - `watchlist.eu_funds` — EU-funded projects, European Commission grants (FTS)
-            - `watchlist.licenses` — URE, BDO, KREPTD (road transport), UKE (telecom), RPWDL (healthcare), KRAZ (employment agencies), AEO (customs), geological concessions (Ministry of Climate)
+            - `watchlist.licenses` — URE, BDO, KREPTD (road transport), UKE (telecom), RPWDL (healthcare), KRAZ (employment agencies), AEO (customs), geological concessions (Ministry of Climate), excise lists of coal and gas intermediaries (PUESC), professional registers (tax advisers, audit firms, notaries)
             - `watchlist.facilities` — new places of business in BDO (plants, warehouses, shops, depots), pharmacies and schools run by the company
             - `watchlist.nfz` — NFZ contracts
             - `watchlist.company_news` — news from the company website
